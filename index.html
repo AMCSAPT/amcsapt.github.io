@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://amcsapt.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="AMCSAPT &amp; Trupe Chorelly &amp; Cia — Muriaé/MG" />
-  <meta property="og:description" content="Espetáculos de circo-teatro, oficinas circenses gratuitas, equipe, matérias de imprensa e Portal da Transparência." />
+  <meta property="og:description" content="Espetáculos gratuitos de circo-teatro, oficinas circenses, equipe, matérias de imprensa e Portal da Transparência." />
   <meta property="og:url" content="https://amcsapt.github.io/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,8 +30,10 @@
         "taxID": "63.312.820/0001-39",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "Rua Santa Marcelina, 181, Bairro Santa Terezinha",
           "addressLocality": "Muriaé",
           "addressRegion": "MG",
+          "postalCode": "36889-260",
           "addressCountry": "BR"
         },
         "sameAs": [
@@ -251,7 +253,7 @@
       padding-bottom: 8px; border-bottom: 1px solid var(--border);
     }
     .hero-stat-line:last-child { border-bottom: 0; padding-bottom: 0; }
-    .hero-stat-line span { color: var(--ink-soft); }
+    .hero-stat-line span { color: var(--ink-soft); flex-shrink: 0; }
     .hero-stat-line strong { text-align: right; }
 
     /* Logos Bar */
@@ -281,7 +283,7 @@
     section.block.alt { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 24px; }
     .section-head h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.2; margin: 0 0 8px; }
-    .section-head p { margin: 0; color: var(--ink-soft); max-width: 66ch; }
+    .section-head p { margin: 0; color: var(--ink-soft); max-width: 72ch; }
 
     /* Grids & Cards */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -593,8 +595,8 @@
             <div class="hero-card-body">
               <div class="hero-stat-line"><span>CNPJ AMCSAPT</span><strong id="card-cnpj"></strong></div>
               <div class="hero-stat-line"><span>Utilidade Pública</span><strong id="card-up"></strong></div>
-              <div class="hero-stat-line"><span>Formato Atual</span><strong id="card-atuacao"></strong></div>
-              <div class="hero-stat-line"><span>Ponto de Cultura</span><strong>Trupe Chorelly &amp; Cia (Edital nº 05/2026)</strong></div>
+              <div class="hero-stat-line"><span>Sede Administrativa</span><strong id="card-endereco"></strong></div>
+              <div class="hero-stat-line"><span>Atuação Cultural</span><strong>Itinerante (escolas, praças, teatros, CRAS e APAE)</strong></div>
             </div>
           </aside>
         </div>
@@ -621,14 +623,14 @@
       </div>
     </section>
 
-    <!-- Quem Somos (AMCSAPT + Trupe Chorelly & Cia de forma enxuta e real) -->
+    <!-- Quem Somos -->
     <section class="block alt" id="quem-somos">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Atuação Atual · Itinerante em Muriaé/MG e Região</span>
+            <span class="eyebrow">Atuação Atual · Sede Administrativa e Ações Itinerantes</span>
             <h2>O que fazemos hoje</h2>
-            <p>Nosso trabalho atual concentra-se em espetáculos gratuitos de circo-teatro e oficinas circenses realizados em escolas públicas, praças, teatros, CRAS, APAE e espaços parceiros, sem sede física fixa no momento.</p>
+            <p id="quem-somos-intro"></p>
           </div>
           <a href="#transparencia" class="btn btn-outline btn-sm">Ver Estatuto e Documentos</a>
         </div>
@@ -680,7 +682,7 @@
               <li><strong>Célia Regina do Carmo Gomes</strong><span>2ª Conselheira Fiscal · Associada Fundadora ratificada</span></li>
             </ul>
             <p class="lgpd-note" style="margin-top:12px;">
-              <strong>Expansão futura:</strong> o Estatuto Social da AMCSAPT prevê ampliação para outras linguagens culturais e ações sociais quando a associação conquistar sede fixa e novos parceiros.
+              <strong>Expansão futura:</strong> o Estatuto Social da AMCSAPT prevê ampliação para outras linguagens culturais e ações sociais conforme a associação conquistar espaço próprio para atendimento ao público e novos parceiros.
             </p>
           </article>
         </div>
@@ -838,8 +840,9 @@
                 </p>
               </div>
               <div>
-                <strong>Área de Atuação</strong>
-                <p id="contact-atuacao"></p>
+                <strong>Sede Administrativa (Escritório)</strong>
+                <p id="contact-endereco"></p>
+                <p style="font-size:0.82rem; color:var(--ink-soft); margin-top:3px;" id="contact-atuacao"></p>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:4px;">
                 <a id="btn-wa-direct" href="https://wa.me/5532988109756" target="_blank" rel="noopener" class="btn btn-accent btn-sm">WhatsApp AMCSAPT / Chorelly</a>
@@ -893,7 +896,7 @@
         <div>
           <strong style="font-size:1.08rem; color:#fff; display:block; margin-bottom:8px;">AMCSAPT &amp; Trupe Chorelly &amp; Cia</strong>
           <p style="margin:0 0 8px; font-size:0.85rem;">Associação Movimento Cultural &amp; Social Arte para Todos · CNPJ 63.312.820/0001-39 · Utilidade Pública Municipal (Lei nº 7.809/2026).</p>
-          <p style="margin:0; font-size:0.82rem; color:#94A3B8;" id="footer-atuacao">Atuação itinerante em Muriaé/MG e região (sem sede física fixa no momento).</p>
+          <p style="margin:0; font-size:0.82rem; color:#94A3B8;" id="footer-endereco"></p>
         </div>
         <div>
           <strong style="color:#fff; display:block; margin-bottom:8px;">Seções</strong>
@@ -918,7 +921,7 @@
 
       <div class="footer-bottom">
         <span>© <span id="footer-year">2026</span> AMCSAPT — Associação Movimento Cultural &amp; Social Arte para Todos.</span>
-        <span>Portal Estático · WCAG AA · VLibras · Versão <span id="footer-ver">4.0</span></span>
+        <span>Portal Estático · WCAG AA · VLibras · Versão <span id="footer-ver">4.1</span></span>
       </div>
     </div>
   </footer>
@@ -972,7 +975,7 @@
         <button class="modal-close" type="button" onclick="closeModal('modal-lgpd')" aria-label="Fechar">✕</button>
       </div>
       <div class="modal-body">
-        <p><strong>Controladora:</strong> Associação Movimento Cultural &amp; Social Arte para Todos (AMCSAPT), CNPJ 63.312.820/0001-39, Muriaé/MG.</p>
+        <p><strong>Controladora:</strong> Associação Movimento Cultural &amp; Social Arte para Todos (AMCSAPT), CNPJ 63.312.820/0001-39, com sede administrativa na Rua Santa Marcelina, nº 181, Bairro Santa Terezinha, CEP 36889-260, Muriaé/MG.</p>
         <p><strong>Sem cookies de rastreamento:</strong> Este site estático não instala rastreadores comerciais. Dados informados no formulário de contato são usados apenas para atendimento via WhatsApp ou e-mail institucional.</p>
         <p><strong>Documentos e imagens:</strong> Em conformidade com a Lei nº 13.709/2018 (LGPD) e o Art. 31, inciso VI, do Estatuto Social Consolidado, dados pessoais sensíveis não são expostos em páginas públicas, e registros de imagem de crianças e adolescentes observam autorização legal.</p>
         <p><strong>Canal de atendimento LGPD:</strong> <a href="mailto:amcsapt51@gmail.com">amcsapt51@gmail.com</a> · Telefone: (32) 98810-9756.</p>
@@ -1005,7 +1008,7 @@
         <!-- Tab 1: Geral -->
         <div class="cms-panel active" id="cms-geral">
           <div class="cms-box">
-            <h3>Capa, Logos e Contatos Oficiais</h3>
+            <h3>Capa, Logos, Sede Administrativa e Textos Iniciais</h3>
             <div class="grid-3">
               <div>
                 <label for="c-hero-img">Imagem de Capa Principal (Hero)</label>
@@ -1024,11 +1027,13 @@
               <div><label for="c-email">E-mail Oficial</label><input id="c-email" type="email" /></div>
               <div><label for="c-tel">Telefone AMCSAPT / Chorelly</label><input id="c-tel" type="text" /></div>
               <div><label for="c-rom-tel">Telefone Romário</label><input id="c-rom-tel" type="text" /></div>
-              <div><label for="c-atuacao">Área / Formato de Atuação (ou Sede futura)</label><input id="c-atuacao" type="text" /></div>
-              <div><label for="c-htitle">Título Principal da Capa</label><input id="c-htitle" type="text" /></div>
+              <div><label for="c-end">Sede Administrativa (Escritório)</label><input id="c-end" type="text" /></div>
+              <div><label for="c-atuacao">Formato / Área de Atuação</label><input id="c-atuacao" type="text" /></div>
               <div><label for="c-up">Lei de Utilidade Pública</label><input id="c-up" type="text" /></div>
             </div>
-            <div><label for="c-hsub">Texto de Apresentação da Capa</label><textarea id="c-hsub"></textarea></div>
+            <div><label for="c-htitle">Título Principal da Capa</label><input id="c-htitle" type="text" /></div>
+            <div><label for="c-hsub">Subtítulo da Capa</label><textarea id="c-hsub"></textarea></div>
+            <div><label for="c-intro-qs">Texto da Seção "O que fazemos hoje"</label><textarea id="c-intro-qs"></textarea></div>
             <div><button class="btn btn-primary btn-sm" type="button" id="btn-save-geral">Salvar Identidade e Imagens</button></div>
           </div>
         </div>
@@ -1218,12 +1223,12 @@
   </script>
 
   <script id="app-script">
-    const STORAGE_KEY = 'amcsapt_portal_data_v4';
+    const STORAGE_KEY = 'amcsapt_portal_data_v4_1';
 
     /*__CMS_DATA_START__*/
     const DEFAULT_DATA = {
   "meta": {
-    "version": "4.0",
+    "version": "4.1",
     "updatedAt": "2026-12-11",
     "siteUrl": "https://amcsapt.github.io/"
   },
@@ -1236,7 +1241,9 @@
     "fundacao": "03/10/2025 (CNPJ em 22/10/2025)",
     "estatutoConsolidado": "Aprovado em AGE de 05/12/2026",
     "mandato": "03/10/2025 a 03/10/2028",
-    "atuacaoLocal": "Atuação itinerante em Muriaé/MG e região (sem sede física fixa no momento)",
+    "endereco": "Rua Santa Marcelina, nº 181, Bairro Santa Terezinha, CEP 36889-260, Muriaé/MG",
+    "atuacaoLocal": "Atuação itinerante em escolas públicas, praças, teatros, CRAS, APAE e espaços parceiros em Muriaé/MG e região",
+    "introQuemSomos": "Nossa atuação atual concentra-se na realização de espetáculos gratuitos de circo-teatro e oficinas circenses em Muriaé/MG e região. A AMCSAPT mantém sede administrativa (escritório) na Rua Santa Marcelina, nº 181, Bairro Santa Terezinha, CEP 36889-260, Muriaé/MG. Como ainda não dispomos de espaço físico próprio para atendimento ao público, todas as apresentações e oficinas ocorrem de forma itinerante em escolas públicas, praças, teatros, CRAS, APAE e instituições parceiras.",
     "email": "amcsapt51@gmail.com",
     "telefoneDisplay": "(32) 98810-9756",
     "whatsappDigits": "5532988109756",
@@ -1255,7 +1262,7 @@
     "heroImage": "",
     "heroTag": "AMCSAPT (Lei nº 7.809/2026) · Trupe Chorelly & Cia (Ponto de Cultura)",
     "heroTitle": "AMCSAPT e Trupe Chorelly & Cia",
-    "heroSubtitle": "Espetáculos de circo-teatro, comicidade e oficinas circenses gratuitas em Muriaé/MG e região. Atuação itinerante em escolas públicas, praças, teatros, CRAS, APAE e distritos rurais."
+    "heroSubtitle": "Espetáculos gratuitos de circo-teatro, comicidade e oficinas circenses em Muriaé/MG e região. Sede administrativa no Bairro Santa Terezinha e atuação artística itinerante em escolas públicas, praças, teatros, CRAS, APAE e instituições parceiras."
   },
   "metrics": [
     {
@@ -1286,17 +1293,17 @@
     },
     {
       "title": "Associação AMCSAPT e Transparência",
-      "desc": "Associação civil sem fins lucrativos (CNPJ 63.312.820/0001-39) criada para formalizar e dar transparência às ações culturais do grupo. Outras áreas previstas em estatuto serão ativadas futuramente, conforme conquista de sede e adesão de novos parceiros."
+      "desc": "Associação civil sem fins lucrativos (CNPJ 63.312.820/0001-39), com sede administrativa em Muriaé/MG, dedicada à gestão e transparência das ações culturais. Outras áreas previstas em estatuto serão ativadas gradualmente, conforme conquista de espaço próprio e novos parceiros."
     }
   ],
   "trupe": {
     "nome": "Trupe Chorelly & Cia",
     "subtitulo": "Trupe de circo-teatro · Certificada como Ponto de Cultura (Edital nº 05/2026 — Cultura Viva)",
-    "resumo": "Fundada em outubro de 2014 em Muriaé/MG por Jeferson Leandro do Carmo (Palhaço Chorelly), a Trupe Chorelly & Cia atua com comicidade, circulação de espetáculos gratuitos e formação de novos artistas. Atualmente desenvolve suas atividades de forma itinerante em espaços públicos, escolas e instituições parceiras.",
+    "resumo": "Fundada em outubro de 2014 em Muriaé/MG por Jeferson Leandro do Carmo (Palhaço Chorelly), a Trupe Chorelly & Cia atua com comicidade, circulação de espetáculos gratuitos e formação de novos artistas. As apresentações e oficinas acontecem de forma itinerante em espaços públicos, escolas e instituições parceiras.",
     "citacao": "O circo não morre — ele se reinventa nas mãos de quem acredita no poder de um sorriso.",
     "autorCitacao": "Chorelly",
     "releaseCurto": "A Trupe Chorelly & Cia é uma trupe de circo-teatro de Muriaé (MG), fundada em 2014 por Jeferson Leandro do Carmo (Palhaço Chorelly) e certificada como Ponto de Cultura pelo Edital nº 05/2026 (Cultura Viva). Atua de forma itinerante com comicidade, circulação de espetáculos gratuitos e oficinas circenses. Entre as aprovações em editais públicos estão o 1º lugar estadual no Edital FEC 08/2025 – Minas em Cena (Picadeiro da Alegria) e o 4º lugar estadual na Lei Paulo Gustavo MG.",
-    "releaseLongo": "Fundada em outubro de 2014 em Muriaé (MG) por Jeferson Leandro do Carmo (Palhaço Chorelly — DRT 0007202/MG e DRT 0014395/MG), a Trupe Chorelly & Cia é uma trupe de circo-teatro certificada como Ponto de Cultura (Edital nº 05/2026 — Cultura Viva) e articulada institucionalmente com a AMCSAPT (Associação Movimento Cultural & Social Arte para Todos, CNPJ 63.312.820/0001-39, Utilidade Pública Municipal pela Lei nº 7.809/2026). Sem sede fixa no momento, o coletivo realiza suas ações de forma itinerante em escolas públicas, teatros, APAE, CRAS, praças e distritos rurais de Muriaé e da Zona da Mata mineira, atuando com espetáculos cômicos e oficinas circenses. Seu repertório inclui projetos executados pelas Leis Alcyr Pires Vermelho, Aldir Blanc, Paulo Gustavo (4º lugar estadual), PNAB (Circo da Inclusão, Aventuras no Picadeiro, Projeto Brinkantes e As Aventuras de Fofoquynha — estes dois últimos sob proponência de Romário da Silva Ferreira) e Fundo Estadual de Cultura — FEC 08/2025 (1º lugar estadual com Picadeiro da Alegria)."
+    "releaseLongo": "Fundada em outubro de 2014 em Muriaé (MG) por Jeferson Leandro do Carmo (Palhaço Chorelly — DRT 0007202/MG e DRT 0014395/MG), a Trupe Chorelly & Cia é uma trupe de circo-teatro certificada como Ponto de Cultura (Edital nº 05/2026 — Cultura Viva) e articulada institucionalmente com a AMCSAPT (Associação Movimento Cultural & Social Arte para Todos, CNPJ 63.312.820/0001-39, Utilidade Pública Municipal pela Lei nº 7.809/2026). Com sede administrativa em Muriaé/MG e atuação artística itinerante, o coletivo realiza espetáculos cômicos e oficinas circenses em escolas públicas, teatros, APAE, CRAS, praças e distritos rurais de Muriaé e da Zona da Mata mineira. Seu repertório inclui projetos executados pelas Leis Alcyr Pires Vermelho, Aldir Blanc, Paulo Gustavo (4º lugar estadual), PNAB (Circo da Inclusão, Aventuras no Picadeiro, Projeto Brinkantes e As Aventuras de Fofoquynha — estes dois últimos sob proponência de Romário da Silva Ferreira) e Fundo Estadual de Cultura — FEC 08/2025 (1º lugar estadual com Picadeiro da Alegria)."
   },
   "projetos": [
     {
@@ -1901,7 +1908,7 @@
       "id": "ag-5",
       "data": "Até 30/04/2027",
       "titulo": "1ª Assembleia Geral Ordinária AMCSAPT (Prestação de Contas 2026)",
-      "local": "Muriaé/MG · Formato Híbrido (local a definir)",
+      "local": "Sede Administrativa AMCSAPT / Formato Híbrido",
       "entrada": "Associados"
     }
   ]
@@ -2001,7 +2008,8 @@
       document.getElementById('hero-subtitle').textContent = o.heroSubtitle;
       document.getElementById('card-cnpj').textContent = o.cnpj;
       document.getElementById('card-up').textContent = o.utilidadePublica;
-      document.getElementById('card-atuacao').textContent = o.atuacaoLocal;
+      document.getElementById('card-endereco').textContent = o.endereco;
+      document.getElementById('quem-somos-intro').textContent = o.introQuemSomos;
 
       const heroBox = document.getElementById('hero-visual-box');
       const oldImg = heroBox.querySelector('img');
@@ -2047,11 +2055,12 @@
       document.getElementById('btn-wa-romario').href = `https://wa.me/${o.romarioWhatsappDigits}`;
       document.getElementById('contact-email-link').textContent = o.email;
       document.getElementById('contact-email-link').href = `mailto:${o.email}`;
-      document.getElementById('contact-atuacao').textContent = o.atuacaoLocal;
-      document.getElementById('footer-atuacao').textContent = o.atuacaoLocal + '.';
+      document.getElementById('contact-endereco').textContent = o.endereco;
+      document.getElementById('contact-atuacao').textContent = o.atuacaoLocal + '.';
+      document.getElementById('footer-endereco').textContent = `Sede administrativa (escritório): ${o.endereco} · Atuação artística itinerante.`;
       document.getElementById('release-curto-box').textContent = t.releaseCurto;
       document.getElementById('release-longo-box').textContent = t.releaseLongo;
-      document.getElementById('footer-ver').textContent = state.meta.version || '4.0';
+      document.getElementById('footer-ver').textContent = state.meta.version || '4.1';
     }
 
     function renderProjects() {
@@ -2363,10 +2372,12 @@
       document.getElementById('c-email').value = o.email;
       document.getElementById('c-tel').value = o.telefoneDisplay;
       document.getElementById('c-rom-tel').value = o.romarioTelDisplay;
+      document.getElementById('c-end').value = o.endereco;
       document.getElementById('c-atuacao').value = o.atuacaoLocal;
       document.getElementById('c-htitle').value = o.heroTitle;
       document.getElementById('c-up').value = o.utilidadePublica;
       document.getElementById('c-hsub').value = o.heroSubtitle;
+      document.getElementById('c-intro-qs').value = o.introQuemSomos;
       document.getElementById('cm-curto').value = state.trupe.releaseCurto;
       document.getElementById('cm-longo').value = state.trupe.releaseLongo;
       renderCMSLists();
@@ -2648,11 +2659,13 @@
       state.org.whatsappDigits = '55' + state.org.telefoneDisplay.replace(/\D/g, '').replace(/^55/, '');
       state.org.romarioTelDisplay = document.getElementById('c-rom-tel').value.trim();
       state.org.romarioWhatsappDigits = '55' + state.org.romarioTelDisplay.replace(/\D/g, '').replace(/^55/, '');
+      state.org.endereco = document.getElementById('c-end').value.trim();
       state.org.atuacaoLocal = document.getElementById('c-atuacao').value.trim();
       state.org.heroTitle = document.getElementById('c-htitle').value.trim();
       state.org.utilidadePublica = document.getElementById('c-up').value.trim();
       state.org.heroSubtitle = document.getElementById('c-hsub').value.trim();
-      saveState('Identidade e contatos salvos!');
+      state.org.introQuemSomos = document.getElementById('c-intro-qs').value.trim();
+      saveState('Identidade e textos salvos!');
     });
 
     document.getElementById('cp-logo-upload').addEventListener('change', async e => {
