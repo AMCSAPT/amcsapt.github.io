@@ -559,23 +559,6 @@
       cursor: pointer; min-height: 34px;
     }
     .clowns-motion-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .trupe-motion-box {
-      margin-top: 14px; border-radius: 14px; overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.28);
-      background: rgba(0, 0, 0, 0.28);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-    }
-    .trupe-motion-box img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-    .trupe-motion-caption {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 12px; font-size: 0.78rem; color: rgba(255, 255, 255, 0.94);
-      background: rgba(0, 0, 0, 0.36);
-    }
-    .trupe-motion-caption button {
-      background: rgba(255, 255, 255, 0.16); color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.38); border-radius: 999px;
-      padding: 4px 11px; font-size: 0.74rem; font-weight: 700; cursor: pointer; min-height: 32px;
-    }
     @media (max-width: 560px) {
       .clowns-motion-card { flex-direction: column; align-items: stretch; }
       .clowns-motion-frame { width: 100%; height: 164px; }
@@ -1182,13 +1165,6 @@
                 <blockquote id="trupe-quote"></blockquote>
                 <cite id="trupe-quote-author"></cite>
               </div>
-              <div class="trupe-motion-box">
-                <img id="trupe-clowns-gif" alt="Os dois palhaços da Trupe Chorelly e Cia em movimento cômico" />
-                <div class="trupe-motion-caption">
-                  <span>🎪 Chorelly &amp; Fofoquynha em movimento</span>
-                  <button type="button" class="js-toggle-clowns-anim" aria-pressed="false">⏸ Pausar</button>
-                </div>
-              </div>
               <div class="trupe-clown-stage" aria-hidden="true">
                 <img id="trupe-clown-fofo" alt="" />
                 <img id="trupe-clown-chor" alt="" />
@@ -1462,7 +1438,7 @@
 
       <div class="footer-bottom">
         <span id="secret-admin-trigger" title="Direitos institucionais">© <span id="footer-year">2026</span> Associação Arte para Todos — Associação Movimento Cultural &amp; Social Arte para Todos.</span>
-        <span>Portal Estático · ABNT NBR 17225 · WCAG AA · VLibras · Versão <span id="footer-ver">5.4</span></span>
+        <span>Portal Estático · ABNT NBR 17225 · WCAG AA · VLibras · Versão <span id="footer-ver">5.5</span></span>
       </div>
     </div>
   </footer>
@@ -1736,7 +1712,7 @@
             <div><label for="c-trupe-res">Texto de Apresentação da Trupe Chorelly &amp; Cia</label><textarea id="c-trupe-res"></textarea></div>
             <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
             <h4 style="margin:0 0 8px; color:var(--brand); font-size:0.95rem;">🎵 Trilha Sonora de Fundo (Opcional — ABNT / Direitos Autorais)</h4>
-            <p class="small-note" style="margin:0 0 10px;">Sem reprodução automática (conforme ABNT NBR 17225:2025). Para manter o site leve, suba o MP3 na pasta <code>audio/</code> do GitHub Pages (ex.: <code>./audio/trilha.mp3</code>) usando apenas música própria ou em domínio público/CC0.</p>
+            <p class="small-note" style="margin:0 0 10px;">Sem reprodução automática (ABNT NBR 17225:2025). Suba <code>ciranda_de_todos.m4a</code> e <code>palco_de_partilha.m4a</code> na pasta <code>audio/</code> ou direto na raiz do GitHub Pages (o player encontra nos dois lugares).</p>
             <div style="margin-bottom:10px;">
               <label style="display:inline-flex; align-items:center; gap:8px; font-weight:700; cursor:pointer;">
                 <input id="c-audio-ativo" type="checkbox" style="width:auto;" /> Exibir botão de Trilha Sonora no topo do site
@@ -2036,7 +2012,7 @@
   </script>
 
   <script id="app-script">
-    const STORAGE_KEY = 'arte_para_todos_portal_v5_4';
+    const STORAGE_KEY = 'arte_para_todos_portal_v5_5';
     const VISITOR_THEME_KEY = 'arte_para_todos_visitor_theme_v5';
     const VISITOR_CLOWNS_KEY = 'arte_para_todos_visitor_clowns_v5';
     const ADMIN_SESSION_KEY = 'arte_para_todos_admin_session_v5';
@@ -2044,7 +2020,7 @@
     /*__CMS_DATA_START__*/
     const DEFAULT_DATA = {
   "meta": {
-    "version": "5.4",
+    "version": "5.5",
     "updatedAt": "2026-12-12",
     "siteUrl": "https://amcsapt.github.io/"
   },
@@ -2871,7 +2847,7 @@
     "titulo": "Ciranda de Todos",
     "src2": "./audio/palco_de_partilha.m4a",
     "titulo2": "Palco de Partilha",
-    "credito": "Trilha oficial da Associação Arte para Todos · Ciranda de Todos & Palco de Partilha (com trilha acústica integrada de reserva)",
+    "credito": "Trilha oficial da Associação Arte para Todos · Ciranda de Todos & Palco de Partilha",
     "volume": 0.45
   }
 };
@@ -3899,7 +3875,7 @@
         const el = clone.querySelector('#' + id);
         if (el) el.innerHTML = '';
       });
-      ['hero-clown-fofo','hero-clown-chor','trupe-clown-fofo','trupe-clown-chor','footer-clown-fofo','footer-clown-chor','hero-clowns-gif','trupe-clowns-gif'].forEach(id => {
+      ['hero-clown-fofo','hero-clown-chor','trupe-clown-fofo','trupe-clown-chor','footer-clown-fofo','footer-clown-chor','hero-clowns-gif'].forEach(id => {
         const el = clone.querySelector('#' + id);
         if (el) el.removeAttribute('src');
       });
@@ -4313,28 +4289,23 @@
       reader.readAsText(file);
     });
     document.getElementById('btn-reset-all').addEventListener('click', () => {
-      if (!confirm('Restaurar o conteúdo original da versão 5.4?')) return;
+      if (!confirm('Restaurar o conteúdo original da versão 5.5?')) return;
       localStorage.removeItem(STORAGE_KEY);
       state = deepClone(DEFAULT_DATA);
       renderAll(); fillCMSForms(); updateStorageMeter();
-      showToast('Padrão v5.4 restaurado.');
+      showToast('Padrão v5.5 restaurado.');
     });
 
-    /* ===== ANIMAÇÃO DOS DOIS PALHAÇOS (COM CONTROLE ABNT NBR 17225:2025) ===== */
+    /* ===== ANIMAÇÃO DOS DOIS PALHAÇOS — SOMENTE 1 NO TOPO (COM PAUSA ABNT NBR 17225) ===== */
     let clownsAnimPaused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function syncClownsAnimation() {
       const assets = state.themeAssets || DEFAULT_DATA.themeAssets || {};
       const src = clownsAnimPaused ? (assets.clownsGifPoster || assets.clownsGif || '') : (assets.clownsGif || assets.clownsGifPoster || '');
-      ['hero-clowns-gif', 'trupe-clowns-gif'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && src) el.src = src;
-      });
+      const el = document.getElementById('hero-clowns-gif');
+      if (el && src) el.src = src;
       document.querySelectorAll('.js-toggle-clowns-anim').forEach(btn => {
         btn.setAttribute('aria-pressed', clownsAnimPaused ? 'true' : 'false');
-        const isCompact = btn.closest('.trupe-motion-caption');
-        btn.textContent = clownsAnimPaused
-          ? (isCompact ? '▶ Animar' : '▶ Animar palhaços')
-          : (isCompact ? '⏸ Pausar' : '⏸ Pausar animação');
+        btn.textContent = clownsAnimPaused ? '▶ Animar palhaços' : '⏸ Pausar animação';
       });
     }
     document.querySelectorAll('.js-toggle-clowns-anim').forEach(btn => {
@@ -4344,7 +4315,7 @@
       });
     });
 
-    /* ===== TRILHA SONORA COM PLAYLIST (2 MÚSICAS) + ACÚSTICA SUAVE DE RESERVA (ABNT NBR 17225) ===== */
+    /* ===== TRILHA SONORA OFICIAL — SOMENTE AS 2 MÚSICAS (SEM VALSA, SEM AUTOPLAY — ABNT NBR 17225) ===== */
     const bgAudioEl = document.getElementById('site-bg-audio');
     const musicWrapEl = document.getElementById('music-control-wrap');
     const btnMusicToggle = document.getElementById('btn-music-toggle');
@@ -4359,188 +4330,71 @@
     const musicStatusEl = document.getElementById('music-status');
     let musicVolume = 0.45;
     let musicMuted = false;
-    let musicMode = 'none'; // 'none' | 'file' | 'synth'
     let currentTrackIdx = 0;
+    let playAttemptId = 0;
+
+    function buildCandidates(primarySrc, defaultBase, extraNames) {
+      const list = [];
+      const add = u => { if (u && !list.includes(u)) list.push(u); };
+      if (primarySrc) {
+        add(primarySrc);
+        if (primarySrc.startsWith('./audio/')) {
+          add('./' + primarySrc.slice('./audio/'.length));
+        } else if (primarySrc.startsWith('./') && !primarySrc.slice(2).includes('/')) {
+          add('./audio/' + primarySrc.slice(2));
+        }
+        if (primarySrc.endsWith('.m4a')) {
+          const mp4 = primarySrc.replace(/\.m4a$/, '.mp4');
+          const mp3 = primarySrc.replace(/\.m4a$/, '.mp3');
+          add(mp4);
+          if (mp4.startsWith('./audio/')) add('./' + mp4.slice('./audio/'.length));
+          add(mp3);
+          if (mp3.startsWith('./audio/')) add('./' + mp3.slice('./audio/'.length));
+        }
+      }
+      if (defaultBase) {
+        ['.m4a', '.mp4', '.mp3'].forEach(ext => {
+          add('./audio/' + defaultBase + ext);
+          add('./' + defaultBase + ext);
+        });
+      }
+      (extraNames || []).forEach(n => {
+        add('./audio/' + n);
+        add('./' + n);
+      });
+      return list;
+    }
 
     function getPlaylist() {
       const au = state.audio || DEFAULT_DATA.audio;
       const list = [];
-      if ((au.src || '').trim()) {
-        list.push({ title: au.titulo || 'Ciranda de Todos', src: au.src.trim() });
+      const s1 = (au.src || './audio/ciranda_de_todos.m4a').trim();
+      const s2 = (au.src2 || './audio/palco_de_partilha.m4a').trim();
+      if (s1) {
+        list.push({
+          title: au.titulo || 'Ciranda de Todos',
+          candidates: buildCandidates(s1, 'ciranda_de_todos', [])
+        });
       }
-      if ((au.src2 || '').trim()) {
-        list.push({ title: au.titulo2 || 'Palco de Partilha', src: au.src2.trim() });
-      }
-      if (!list.length) {
-        list.push({ title: 'Valsa Suave do Picadeiro', src: '' });
+      if (s2) {
+        list.push({
+          title: au.titulo2 || 'Palco de Partilha',
+          candidates: buildCandidates(s2, 'palco_de_partilha', ['palco_de_partilha (1).mp4', 'palco_de_partilha%20(1).mp4'])
+        });
       }
       return list;
     }
 
-    /* Motor Acústico "Valsa Suave do Picadeiro" (Web Audio API):
-       Ativa automaticamente caso os arquivos .m4a ainda não tenham sido subidos na pasta audio/ do GitHub,
-       oferecendo uma melodia calma, quente e variada (32 compassos, piano aveludado + violão nylon + baixo acústico). */
-    const AcousticWaltz = (() => {
-      let ctx = null, masterGain = null, dryBus = null, wetBus = null, timer = null;
-      let isPlaying = false, barIndex = 0, nextBarTime = 0;
-      const BEAT = 60 / 80;
-      const BAR = BEAT * 3;
-      const m2f = m => 440 * Math.pow(2, (m - 69) / 12);
-      const SCORE = [
-        [53, [60, 64, 69], [[0, 72, 1.8, 0.55], [2, 74, 0.9, 0.45]]],
-        [57, [60, 64, 67], [[0, 76, 2.2, 0.58]]],
-        [50, [57, 60, 65], [[0, 74, 1.4, 0.52], [1.5, 72, 0.5, 0.42], [2, 69, 0.9, 0.48]]],
-        [46, [58, 62, 65], [[0, 70, 2.4, 0.54]]],
-        [48, [60, 64, 67], [[0, 69, 1.5, 0.50], [1.5, 70, 0.5, 0.42], [2, 72, 0.9, 0.50]]],
-        [53, [60, 65, 69], [[0, 69, 2.5, 0.52]]],
-        [55, [58, 62, 67], [[0, 67, 1.5, 0.48], [1.5, 69, 0.5, 0.42], [2, 70, 0.9, 0.48]]],
-        [48, [58, 62, 64], [[0, 72, 2.4, 0.50]]],
-        [53, [60, 64, 69], [[0, 77, 1.8, 0.56], [2, 76, 0.9, 0.46]]],
-        [57, [60, 64, 69], [[0, 72, 2.2, 0.52]]],
-        [50, [57, 62, 65], [[0, 74, 1.4, 0.54], [1.5, 76, 0.5, 0.45], [2, 77, 0.9, 0.52]]],
-        [55, [62, 65, 69], [[0, 74, 2.3, 0.50]]],
-        [46, [58, 62, 65], [[0, 72, 1.5, 0.52], [1.5, 70, 0.5, 0.44], [2, 69, 0.9, 0.48]]],
-        [48, [58, 64, 67], [[0, 67, 1.8, 0.48], [2, 69, 0.9, 0.45]]],
-        [53, [60, 64, 69], [[0, 65, 2.4, 0.52]]],
-        [53, [57, 60, 64], [[1, 69, 0.8, 0.36], [2, 72, 0.9, 0.42]]],
-        [46, [58, 62, 69], [[0, 74, 1.8, 0.55], [2, 77, 0.9, 0.50]]],
-        [48, [60, 64, 67], [[0, 76, 1.8, 0.54], [2, 72, 0.9, 0.46]]],
-        [57, [60, 64, 67], [[0, 74, 1.5, 0.50], [1.5, 72, 0.5, 0.42], [2, 69, 0.9, 0.48]]],
-        [50, [57, 60, 65], [[0, 69, 2.3, 0.50]]],
-        [55, [58, 62, 65], [[0, 70, 1.5, 0.52], [1.5, 72, 0.5, 0.44], [2, 74, 0.9, 0.50]]],
-        [48, [58, 64, 67], [[0, 72, 1.8, 0.50], [2, 70, 0.9, 0.44]]],
-        [53, [60, 65, 69], [[0, 69, 2.2, 0.52]]],
-        [52, [58, 64, 67], [[0, 67, 1.8, 0.44], [2, 69, 0.9, 0.42]]],
-        [50, [57, 60, 64], [[0, 72, 1.8, 0.50], [2, 69, 0.9, 0.44]]],
-        [55, [58, 62, 65], [[0, 70, 1.8, 0.50], [2, 69, 0.9, 0.42]]],
-        [48, [58, 62, 67], [[0, 67, 1.5, 0.48], [1.5, 69, 0.5, 0.42], [2, 72, 0.9, 0.48]]],
-        [53, [60, 64, 69], [[0, 76, 2.2, 0.54]]],
-        [46, [58, 62, 65], [[0, 74, 1.5, 0.52], [1.5, 72, 0.5, 0.44], [2, 70, 0.9, 0.46]]],
-        [55, [58, 62, 65], [[0, 69, 1.8, 0.48], [2, 67, 0.9, 0.42]]],
-        [48, [58, 62, 64], [[0, 69, 1.5, 0.46], [2, 67, 0.9, 0.42]]],
-        [53, [57, 60, 69], [[0, 65, 2.6, 0.50]]]
-      ];
-      function buildImpulse(audioCtx, durationSec, decay) {
-        const rate = audioCtx.sampleRate, len = Math.floor(rate * durationSec);
-        const buf = audioCtx.createBuffer(2, len, rate);
-        for (let ch = 0; ch < 2; ch++) {
-          const d = buf.getChannelData(ch);
-          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay) * 0.45;
-        }
-        return buf;
-      }
-      function ensureContext() {
-        if (ctx) return;
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        ctx = new AC();
-        const comp = ctx.createDynamicsCompressor();
-        comp.threshold.value = -16; comp.ratio.value = 3;
-        masterGain = ctx.createGain(); masterGain.gain.value = 0.0001;
-        dryBus = ctx.createGain(); dryBus.gain.value = 0.82;
-        wetBus = ctx.createGain(); wetBus.gain.value = 0.28;
-        const reverb = ctx.createConvolver(); reverb.buffer = buildImpulse(ctx, 2.1, 2.8);
-        const reverbLP = ctx.createBiquadFilter(); reverbLP.type = 'lowpass'; reverbLP.frequency.value = 1800;
-        dryBus.connect(comp); wetBus.connect(reverb); reverb.connect(reverbLP); reverbLP.connect(comp);
-        comp.connect(masterGain); masterGain.connect(ctx.destination);
-      }
-      function playFeltNote(midi, time, durSec, vel) {
-        if (!ctx) return;
-        const freq = m2f(midi);
-        const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator();
-        const g1 = ctx.createGain(), g2 = ctx.createGain(), env = ctx.createGain();
-        const lp = ctx.createBiquadFilter();
-        osc1.type = 'sine'; osc1.frequency.setValueAtTime(freq, time);
-        osc2.type = 'triangle'; osc2.frequency.setValueAtTime(freq * 2, time);
-        g1.gain.value = 0.86; g2.gain.value = 0.11;
-        lp.type = 'lowpass'; lp.frequency.setValueAtTime(1450, time);
-        lp.frequency.exponentialRampToValueAtTime(680, time + durSec + 0.35);
-        const peak = 0.24 * vel;
-        env.gain.setValueAtTime(0.0001, time);
-        env.gain.linearRampToValueAtTime(peak, time + 0.028);
-        env.gain.exponentialRampToValueAtTime(peak * 0.42, time + durSec * 0.65);
-        env.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.55);
-        osc1.connect(g1); g1.connect(lp); osc2.connect(g2); g2.connect(lp);
-        lp.connect(env); env.connect(dryBus); env.connect(wetBus);
-        osc1.start(time); osc2.start(time); osc1.stop(time + durSec + 0.6); osc2.stop(time + durSec + 0.6);
-      }
-      function playNylonPluck(midi, time, vel) {
-        if (!ctx) return;
-        const osc = ctx.createOscillator(), lp = ctx.createBiquadFilter(), env = ctx.createGain();
-        osc.type = 'triangle'; osc.frequency.setValueAtTime(m2f(midi), time);
-        lp.type = 'lowpass'; lp.frequency.setValueAtTime(1050, time);
-        lp.frequency.exponentialRampToValueAtTime(420, time + 0.9);
-        env.gain.setValueAtTime(0.0001, time);
-        env.gain.linearRampToValueAtTime(0.13 * vel, time + 0.015);
-        env.gain.exponentialRampToValueAtTime(0.0001, time + 1.15);
-        osc.connect(lp); lp.connect(env); env.connect(dryBus); env.connect(wetBus);
-        osc.start(time); osc.stop(time + 1.2);
-      }
-      function playWarmBass(midi, time, durSec) {
-        if (!ctx) return;
-        const osc = ctx.createOscillator(), lp = ctx.createBiquadFilter(), env = ctx.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(m2f(midi), time);
-        lp.type = 'lowpass'; lp.frequency.value = 320;
-        env.gain.setValueAtTime(0.0001, time);
-        env.gain.linearRampToValueAtTime(0.24, time + 0.035);
-        env.gain.exponentialRampToValueAtTime(0.0001, time + durSec);
-        osc.connect(lp); lp.connect(env); env.connect(dryBus);
-        osc.start(time); osc.stop(time + durSec + 0.05);
-      }
-      function scheduleBar(bar, t0) {
-        const [bass, chord, melody] = SCORE[bar % SCORE.length];
-        playWarmBass(bass, t0, BEAT * 2.4);
-        playNylonPluck(chord[0], t0 + BEAT * 0.5, 0.55);
-        chord.forEach((n, idx) => {
-          playNylonPluck(n, t0 + BEAT * 1.0 + idx * 0.028, 0.72);
-          playNylonPluck(n, t0 + BEAT * 2.0 + idx * 0.025, 0.56);
-        });
-        melody.forEach(([offset, midi, durBeats, vel]) => playFeltNote(midi, t0 + offset * BEAT, durBeats * BEAT, vel));
-      }
-      function tick() {
-        if (!isPlaying || !ctx) return;
-        while (nextBarTime < ctx.currentTime + 1.2) {
-          scheduleBar(barIndex, nextBarTime);
-          nextBarTime += BAR;
-          barIndex = (barIndex + 1) % SCORE.length;
-        }
-      }
-      function applyGain() {
-        if (!ctx || !masterGain) return;
-        const target = (!isPlaying || musicMuted) ? 0.0001 : Math.max(0.0001, musicVolume * 0.92);
-        masterGain.gain.setTargetAtTime(target, ctx.currentTime, 0.08);
-      }
-      return {
-        start() {
-          ensureContext();
-          if (!ctx) return false;
-          if (ctx.state === 'suspended') ctx.resume();
-          isPlaying = true; nextBarTime = ctx.currentTime + 0.08;
-          applyGain(); tick();
-          if (timer) clearInterval(timer);
-          timer = setInterval(tick, 350);
-          return true;
-        },
-        pause() {
-          isPlaying = false;
-          if (timer) { clearInterval(timer); timer = null; }
-          applyGain();
-        },
-        setVolume() { applyGain(); },
-        isPlaying() { return isPlaying; }
-      };
-    })();
-
     function isMusicPlaying() {
-      return (musicMode === 'file' && !bgAudioEl.paused && !bgAudioEl.ended) || (musicMode === 'synth' && AcousticWaltz.isPlaying());
+      return !bgAudioEl.paused && !bgAudioEl.ended && Boolean(bgAudioEl.currentSrc || bgAudioEl.getAttribute('src'));
     }
 
     function updateMusicUI() {
       const playing = isMusicPlaying();
       const list = getPlaylist();
       if (currentTrackIdx >= list.length) currentTrackIdx = 0;
-      const cur = list[currentTrackIdx];
-      document.getElementById('music-track-title').textContent = (musicMode === 'synth') ? 'Valsa Suave do Picadeiro (Acústica)' : cur.title;
+      const cur = list[currentTrackIdx] || { title: 'Ciranda de Todos' };
+      document.getElementById('music-track-title').textContent = cur.title;
       document.querySelectorAll('.music-track-btn').forEach(btn => {
         const idx = parseInt(btn.dataset.trackIdx, 10);
         btn.classList.toggle('active', idx === currentTrackIdx);
@@ -4562,20 +4416,19 @@
     }
 
     function stopAllMusic() {
+      playAttemptId++;
       if (!bgAudioEl.paused) bgAudioEl.pause();
-      if (AcousticWaltz.isPlaying()) AcousticWaltz.pause();
-      musicMode = 'none';
       updateMusicUI();
     }
 
     function renderMusicConfig() {
       const au = state.audio || DEFAULT_DATA.audio;
-      const show = au.ativo !== false;
+      const show = au.ativo !== false && getPlaylist().length > 0;
       musicWrapEl.style.display = show ? 'inline-flex' : 'none';
       if (!show) stopAllMusic();
       document.getElementById('music-credit').textContent = au.credito || '';
       const defVol = Math.round(((typeof au.volume === 'number' ? au.volume : 0.45) * 100));
-      if (musicMode === 'none') {
+      if (!isMusicPlaying() && !bgAudioEl.getAttribute('src')) {
         musicVolume = defVol / 100;
         bgAudioEl.volume = musicVolume;
         musicVolRange.value = String(defVol);
@@ -4584,63 +4437,71 @@
       updateMusicUI();
     }
 
-    function startBuiltInAcoustic(note) {
-      if (!bgAudioEl.paused) bgAudioEl.pause();
-      if (AcousticWaltz.start()) {
-        musicMode = 'synth';
-        musicStatusEl.style.color = 'var(--green)';
-        musicStatusEl.textContent = note || '🎵 Tocando trilha acústica suave (envie os arquivos .m4a na pasta audio/ para ouvir as duas faixas oficiais).';
-      } else {
-        musicStatusEl.style.color = 'var(--accent)';
-        musicStatusEl.textContent = 'Navegador sem suporte a áudio integrado.';
-      }
-      updateMusicUI();
+    function trySingleUrl(url, attemptId) {
+      return new Promise((resolve, reject) => {
+        if (attemptId !== playAttemptId) return reject(new Error('cancelled'));
+        let settled = false;
+        const cleanup = () => {
+          bgAudioEl.removeEventListener('playing', onPlay);
+          bgAudioEl.removeEventListener('error', onErr);
+        };
+        const onPlay = () => {
+          if (settled) return;
+          settled = true; cleanup(); resolve(url);
+        };
+        const onErr = () => {
+          if (settled) return;
+          settled = true; cleanup(); reject(new Error('load-error'));
+        };
+        bgAudioEl.addEventListener('playing', onPlay);
+        bgAudioEl.addEventListener('error', onErr);
+        bgAudioEl.src = url;
+        bgAudioEl.volume = musicVolume;
+        bgAudioEl.muted = musicMuted;
+        const p = bgAudioEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (!settled) { settled = true; cleanup(); resolve(url); }
+          }).catch(err => {
+            if (!settled) { settled = true; cleanup(); reject(err); }
+          });
+        }
+      });
     }
 
-    function playTrack(idx) {
+    async function playTrack(idx) {
       const list = getPlaylist();
+      if (!list.length) return;
       currentTrackIdx = ((idx % list.length) + list.length) % list.length;
       const track = list[currentTrackIdx];
-      if (AcousticWaltz.isPlaying()) AcousticWaltz.pause();
-      if (!track.src) {
-        startBuiltInAcoustic();
-        return;
-      }
-      bgAudioEl.src = track.src;
-      bgAudioEl.volume = musicVolume;
-      bgAudioEl.muted = musicMuted;
+      const myAttempt = ++playAttemptId;
       musicStatusEl.style.color = 'var(--ink-soft)';
       musicStatusEl.textContent = `Carregando "${track.title}"...`;
       updateMusicUI();
 
-      const p = bgAudioEl.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => {
-          musicMode = 'file';
+      for (const url of track.candidates) {
+        if (myAttempt !== playAttemptId) return;
+        try {
+          await trySingleUrl(url, myAttempt);
+          if (myAttempt !== playAttemptId) return;
           musicStatusEl.style.color = 'var(--green)';
           musicStatusEl.textContent = `🎵 Tocando agora: ${track.title}`;
           updateMusicUI();
-        }).catch(() => {
-          // Tenta fallback automático .mp4 se o usuário tiver subido o mp4 com mesmo nome na pasta audio/
-          if (track.src.endsWith('.m4a')) {
-            const altMp4 = track.src.replace(/\.m4a$/, '.mp4');
-            bgAudioEl.src = altMp4;
-            const p2 = bgAudioEl.play();
-            if (p2 && typeof p2.then === 'function') {
-              p2.then(() => {
-                musicMode = 'file';
-                musicStatusEl.style.color = 'var(--green)';
-                musicStatusEl.textContent = `🎵 Tocando agora: ${track.title}`;
-                updateMusicUI();
-              }).catch(() => startBuiltInAcoustic());
-              return;
-            }
-          }
-          startBuiltInAcoustic();
-        });
-      } else {
-        startBuiltInAcoustic();
+          return;
+        } catch (e) {
+          // Tenta o próximo caminho (pasta audio/ ou raiz do repositório)
+        }
       }
+
+      if (myAttempt !== playAttemptId) return;
+      bgAudioEl.removeAttribute('src');
+      bgAudioEl.load();
+      musicStatusEl.style.color = 'var(--accent)';
+      musicStatusEl.textContent = `Arquivo de "${track.title}" ainda não encontrado no GitHub. Suba ciranda_de_todos.m4a e palco_de_partilha.m4a na raiz do repositório ou na pasta audio/.`;
+      musicPopover.classList.add('open');
+      btnMusicPanel.setAttribute('aria-expanded', 'true');
+      showToast('Envie os 2 arquivos .m4a no GitHub para tocar!');
+      updateMusicUI();
     }
 
     function toggleMusicPlayback() {
@@ -4654,9 +4515,7 @@
     }
 
     bgAudioEl.addEventListener('ended', () => {
-      if (musicMode === 'file') {
-        playTrack(currentTrackIdx + 1);
-      }
+      playTrack(currentTrackIdx + 1);
     });
     bgAudioEl.addEventListener('play', updateMusicUI);
     bgAudioEl.addEventListener('pause', updateMusicUI);
@@ -4679,7 +4538,6 @@
     btnMusicMute.addEventListener('click', () => {
       musicMuted = !musicMuted;
       bgAudioEl.muted = musicMuted;
-      AcousticWaltz.setVolume();
       updateMusicUI();
     });
     musicVolRange.addEventListener('input', () => {
@@ -4687,7 +4545,6 @@
       musicVolume = v / 100;
       bgAudioEl.volume = musicVolume;
       if (v > 0 && musicMuted) { musicMuted = false; bgAudioEl.muted = false; }
-      AcousticWaltz.setVolume();
       musicVolLabel.textContent = v + '%';
       updateMusicUI();
     });
