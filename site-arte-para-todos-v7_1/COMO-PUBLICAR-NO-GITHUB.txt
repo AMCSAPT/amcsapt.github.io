@@ -1,0 +1,14 @@
+COMO PUBLICAR A VERSÃO 7.1 NO GITHUB PAGES (amcsapt.github.io)
+==============================================================
+
+SE VOCÊ JÁ SUBIU A PASTA imagens/ DA VERSÃO 7.0:
+1. Suba o novo index.html substituindo o anterior.
+2. Se quiser atualizar também os 6 cartazes EM BREVE (agora sem travessão/hífen) e a capa do WhatsApp (og-capa.jpg),
+   arraste também a pasta imagens/ junto no GitHub.
+
+SE AINDA NÃO SUBIU A VERSÃO 7.0:
+1. Abra https://github.com/AMCSAPT/amcsapt.github.io
+2. Clique em 'Add file' > 'Upload files'
+3. Selecione e arraste juntos: docs, imagens, index.html, robots.txt e sitemap.xml
+   (Deixe este arquivo de instruções de fora e NÃO apague a pasta audio/ no GitHub.)
+4. Clique em 'Commit changes' e aguarde 1 a 2 minutos.
