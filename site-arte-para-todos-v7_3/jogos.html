@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="cores-logo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogos no Picadeiro · Chorelly &amp; Fofoquynha | Associação Arte para Todos</title>
+  <meta name="description" content="5 jogos interativos em alta resolução com Palhaço Chorelly e Palhaço Fofoquynha para crianças e adultos: Super Picadeiro, Memória, Pega Estrelas, Quiz Cultural e Palavra Secreta." />
+  <link rel="canonical" href="https://amcsapt.github.io/jogos.html" />
+  <link rel="icon" type="image/webp" href="./imagens/institucional/logo-associacao.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root, html[data-theme="cores-logo"] {
+      --bg: #FDF9F3;
+      --surface: #FFFFFF;
+      --surface-alt: #F4EFE6;
+      --ink: #162026;
+      --ink-soft: #485662;
+      --border: #E5DCCD;
+      --primary: #186B78;
+      --primary-deep: #104E58;
+      --accent: #C2430A;
+      --accent-hover: #9E3406;
+      --gold: #E59A17;
+      --gold-soft: #FFF5DB;
+      --green: #1A7537;
+      --green-soft: #E8F7ED;
+      --topbar-bg: #11242B;
+      --ribbon: linear-gradient(90deg, #186B78 0%, #228B44 33%, #E59A17 67%, #E05A14 100%);
+      --shadow: 0 10px 28px rgba(22, 32, 38, 0.09);
+      --radius: 18px;
+      --base-size: 16px;
+    }
+    html[data-theme="noite-cultural"], html[data-theme="palhacos-escuro"], html[data-theme="neutro-escuro"] {
+      --bg: #0C171B;
+      --surface: #132329;
+      --surface-alt: #1A2F36;
+      --ink: #F4F2ED;
+      --ink-soft: #B4C7CE;
+      --border: #29444D;
+      --primary: #38B2C4;
+      --primary-deep: #258F9E;
+      --accent: #F2712C;
+      --accent-hover: #FF8747;
+      --gold: #F5B433;
+      --gold-soft: #30240E;
+      --green: #42B86A;
+      --green-soft: #112E1C;
+      --topbar-bg: #081013;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+    html[data-theme="alto-contraste"] {
+      --bg: #000000;
+      --surface: #0A0A0A;
+      --surface-alt: #161616;
+      --ink: #FFFFFF;
+      --ink-soft: #F5F5F5;
+      --border: #FFE600;
+      --primary: #FFE600;
+      --primary-deep: #FFD000;
+      --accent: #00F0FF;
+      --accent-hover: #66F7FF;
+      --gold: #FFE600;
+      --gold-soft: #1F1B00;
+      --green: #00FF88;
+      --green-soft: #002814;
+      --topbar-bg: #000000;
+      --ribbon: #FFE600;
+      --shadow: none;
+    }
+    html[data-theme="alto-contraste"] .btn-primary,
+    html[data-theme="alto-contraste"] .btn-accent,
+    html[data-theme="noite-cultural"] .btn-primary,
+    html[data-theme="palhacos-escuro"] .btn-primary { color: #0B1116 !important; }
+
+    * { box-sizing: border-box; }
+    html { font-size: var(--base-size); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    button { font-family: inherit; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    a { color: var(--primary); text-decoration: none; }
+
+    .color-ribbon { height: 5px; background: var(--ribbon); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    .topbar {
+      background: var(--topbar-bg);
+      color: #F4F1EC;
+      font-size: 0.82rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .topbar-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 8px 0;
+    }
+    .top-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tbtn {
+      background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700; min-height: 34px;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .tbtn:hover { background: rgba(255,255,255,0.22); text-decoration: none; }
+    .tbtn.active { background: #1A7537; border-color: #86EFAC; color: #FFFFFF; }
+
+    header.arcade-head {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .head-flex {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .head-brand { display: flex; align-items: center; gap: 12px; }
+    .head-brand img {
+      width: 48px; height: 48px; border-radius: 12px; background: #FFFFFF;
+      border: 2px solid var(--gold); padding: 2px; object-fit: contain;
+    }
+    .head-brand h1 {
+      font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      margin: 0; line-height: 1.15;
+    }
+    .head-brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+      border: 2px solid transparent; min-height: 42px; text-decoration: none !important;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-deep); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; min-height: 36px; border-radius: 10px; }
+
+    /* Audio Bar */
+    .audio-bar {
+      margin: 18px 0 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .audio-info { display: flex; align-items: center; gap: 10px; font-size: 0.86rem; }
+    .audio-info strong { color: var(--primary); }
+    .audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .vol-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--ink-soft); }
+    .vol-wrap input[type="range"] { width: 92px; accent-color: var(--primary); }
+
+    /* Game Selector Hub */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .game-tab {
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      color: var(--ink);
+      display: flex; flex-direction: column; gap: 6px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .game-tab:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .game-tab.active {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+      box-shadow: var(--shadow);
+    }
+    .badge-aud {
+      display: inline-block; width: fit-content; font-size: 0.7rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--ink); border: 1px solid var(--gold);
+    }
+    .badge-aud.kids { background: var(--green-soft); border-color: var(--green); }
+    .badge-aud.adults { background: color-mix(in srgb, var(--primary) 14%, transparent); border-color: var(--primary); }
+    .badge-aud.all { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: var(--accent); }
+    .game-tab strong { font-size: 0.96rem; line-height: 1.25; }
+    .game-tab span.desc { font-size: 0.78rem; color: var(--ink-soft); }
+
+    /* Stage Container */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(14px, 2.6vw, 26px);
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .game-panel { display: none; }
+    .game-panel.active { display: block; }
+    .stage-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .stage-head h2 {
+      font-family: 'Fraunces', Georgia, serif; margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+    }
+    .hud-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .hud-pill {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 5px 11px; font-size: 0.84rem; font-weight: 700;
+    }
+
+    /* High-Res Canvas Wrapper */
+    .canvas-shell {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #0E293B;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.16);
+      touch-action: none;
+    }
+    .canvas-shell canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Touch Controls for Mobile */
+    .touch-pad {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; max-width: 960px; margin: 12px auto 0;
+      user-select: none; -webkit-user-select: none;
+    }
+    .touch-group { display: flex; gap: 10px; }
+    .pad-btn {
+      width: 62px; height: 56px; border-radius: 14px;
+      background: var(--surface-alt); border: 2px solid var(--border);
+      color: var(--ink); font-size: 1.25rem; font-weight: 800;
+      display: grid; place-items: center; touch-action: manipulation;
+    }
+    .pad-btn.jump {
+      width: 112px; background: var(--accent); color: #FFFFFF; border-color: var(--accent);
+      font-size: 0.95rem;
+    }
+    .pad-btn:active { transform: scale(0.95); opacity: 0.9; }
+
+    /* Game 2: Memory Grid */
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 680px;
+      margin: 14px auto;
+    }
+    .mem-card {
+      aspect-ratio: 3 / 4;
+      background: var(--primary);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      position: relative;
+      display: grid; place-items: center;
+      padding: 8px;
+      color: #FFFFFF;
+      font-weight: 800;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .mem-card.flipped, .mem-card.matched {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--primary);
+    }
+    .mem-card.matched {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+    .mem-card .face-back { font-size: 1.7rem; }
+    .mem-card .face-front {
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; height: 100%;
+    }
+    .mem-card.flipped .face-back, .mem-card.matched .face-back { display: none; }
+    .mem-card.flipped .face-front, .mem-card.matched .face-front { display: flex; }
+    .mem-card .face-front img { height: 68%; width: auto; object-fit: contain; }
+    .mem-card .face-front .emoji-art { font-size: clamp(2rem, 5vw, 3rem); line-height: 1; }
+    .mem-card .face-front small { font-size: 0.75rem; text-align: center; line-height: 1.15; }
+
+    /* Game 4: Quiz */
+    .quiz-stage {
+      display: grid; grid-template-columns: 140px 1fr 140px; gap: 16px; align-items: center;
+      margin-top: 12px;
+    }
+    .host-box {
+      display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+    }
+    .host-box img {
+      height: 170px; width: auto; object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.2));
+    }
+    .host-bubble {
+      background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 12px;
+      padding: 8px 10px; font-size: 0.78rem; color: var(--ink); font-weight: 600;
+    }
+    .quiz-card {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; display: grid; gap: 12px;
+    }
+    .quiz-q { font-size: 1.06rem; font-weight: 800; margin: 0; }
+    .quiz-opts { display: grid; gap: 9px; }
+    .quiz-opt {
+      text-align: left; padding: 12px 14px; border-radius: 12px;
+      background: var(--surface); border: 2px solid var(--border); color: var(--ink);
+      font-weight: 600; font-size: 0.92rem; min-height: 46px;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+    .quiz-opt.correct { background: var(--green-soft); border-color: var(--green); }
+    .quiz-opt.wrong { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); border-color: var(--accent); }
+
+    /* Game 5: Palavra Secreta */
+    .word-layout {
+      display: grid; grid-template-columns: 1fr 290px; gap: 18px; align-items: start;
+      max-width: 820px; margin: 12px auto 0;
+    }
+    .word-board { display: grid; gap: 7px; max-width: 340px; margin: 0 auto; width: 100%; }
+    .word-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .word-cell {
+      aspect-ratio: 1 / 1; border-radius: 10px; border: 2px solid var(--border);
+      background: var(--surface-alt); display: grid; place-items: center;
+      font-size: 1.35rem; font-weight: 800; text-transform: uppercase;
+    }
+    .word-cell.hit { background: #1A7537; border-color: #1A7537; color: #FFFFFF; }
+    .word-cell.near { background: #C98208; border-color: #C98208; color: #FFFFFF; }
+    .word-cell.miss { background: #4B5563; border-color: #4B5563; color: #FFFFFF; }
+    .kbd { display: grid; gap: 6px; margin-top: 14px; }
+    .kbd-row { display: flex; justify-content: center; gap: 5px; flex-wrap: nowrap; }
+    .kbtn {
+      flex: 1; min-width: 26px; max-width: 44px; height: 44px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink);
+      font-weight: 800; font-size: 0.85rem; padding: 0;
+    }
+    .kbtn.wide { max-width: 78px; flex: 1.6; font-size: 0.76rem; }
+    .kbtn.hit { background: #1A7537; color: #FFFFFF; border-color: #1A7537; }
+    .kbtn.near { background: #C98208; color: #FFFFFF; border-color: #C98208; }
+    .kbtn.miss { background: #4B5563; color: #FFFFFF; border-color: #4B5563; opacity: 0.7; }
+
+    .note-box {
+      background: var(--surface-alt); border-left: 4px solid var(--primary);
+      border-radius: 12px; padding: 12px 14px; font-size: 0.84rem; color: var(--ink-soft);
+      margin-top: 14px;
+    }
+
+    footer.arcade-foot {
+      text-align: center; padding: 18px 16px 34px; font-size: 0.82rem; color: var(--ink-soft);
+    }
+
+    @media (max-width: 820px) {
+      .quiz-stage { grid-template-columns: 1fr; }
+      .host-box { flex-direction: row; justify-content: center; }
+      .host-box img { height: 96px; }
+      .word-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .mem-grid { gap: 8px; }
+      .pad-btn { width: 56px; height: 52px; }
+      .pad-btn.jump { width: 98px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" role="region" aria-label="Acessibilidade e retorno ao portal">
+    <div class="container topbar-inner">
+      <div><strong>Associação Arte para Todos</strong> · Espaço Jogos no Picadeiro</div>
+      <div class="top-controls">
+        <a href="./index.html" class="tbtn">← Voltar ao Portal</a>
+        <button type="button" class="tbtn" id="btn-f-dec" aria-label="Diminuir fonte">A↓</button>
+        <button type="button" class="tbtn" id="btn-f-rst" aria-label="Fonte padrão">A</button>
+        <button type="button" class="tbtn" id="btn-f-inc" aria-label="Aumentar fonte">A↑</button>
+        <button type="button" class="tbtn" id="btn-theme-cycle">🎨 Trocar Tema</button>
+      </div>
+    </div>
+  </div>
+  <div class="color-ribbon" aria-hidden="true"></div>
+
+  <header class="arcade-head">
+    <div class="container head-flex">
+      <div class="head-brand">
+        <img src="./imagens/institucional/logo-associacao.webp" alt="Logo Associação Arte para Todos" />
+        <div>
+          <h1>Jogos no Picadeiro · Chorelly &amp; Fofoquynha</h1>
+          <p>5 jogos em alta resolução para crianças e adultos · Sem cadastro, sem anúncios e com trilha exclusiva por jogo</p>
+        </div>
+      </div>
+      <a href="./index.html" class="btn btn-outline btn-sm">Ir para o Site Principal</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:4px;">
+    <!-- Controle Musical Exclusivo (5 Trilhas Suaves, Desligado por Padrão conforme ABNT NBR 17225) -->
+    <section class="audio-bar" aria-label="Controle de música e efeitos dos jogos">
+      <div class="audio-info">
+        <span style="font-size:1.3rem;" aria-hidden="true">🎵</span>
+        <div>
+          <strong>Trilha do jogo atual:</strong> <span id="music-now-name">Aventura na Lona (Super Picadeiro)</span>
+          <div style="font-size:0.75rem; color:var(--ink-soft);">Cada um dos 5 jogos tem música própria suave. Ative quando quiser ouvir.</div>
+        </div>
+      </div>
+      <div class="audio-controls">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-bgm" aria-pressed="false">▶ Ligar Música</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-sfx" aria-pressed="true">🔔 Efeitos: Ligados</button>
+        <label class="vol-wrap">Volume
+          <input type="range" id="vol-slider" min="5" max="80" value="35" aria-label="Volume da música dos jogos" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Seletor dos 5 Jogos -->
+    <nav class="hub-grid" aria-label="Escolher jogo">
+      <button type="button" class="game-tab active" data-game="mario">
+        <span class="badge-aud all">Crianças e Adultos · 1 ou 2 Jogadores</span>
+        <strong>1. Super Picadeiro</strong>
+        <span class="desc">Aventura clássica de plataforma com Chorelly &amp; Fofoquynha em 3 fases!</span>
+      </button>
+      <button type="button" class="game-tab" data-game="memoria">
+        <span class="badge-aud kids">Infantil</span>
+        <strong>2. Memória do Picadeiro</strong>
+        <span class="desc">Encontre os pares do Chorelly, Fofoquynha e equipamentos circenses.</span>
+      </button>
+      <button type="button" class="game-tab" data-game="estrelas">
+        <span class="badge-aud kids">Infantil</span>
+        <strong>3. Pega Estrelas</strong>
+        <span class="desc">Pegue estrelas, bambolês e pratinhos desviando das cascas de banana.</span>
+      </button>
+      <button type="button" class="game-tab" data-game="quiz">
+        <span class="badge-aud adults">Adultos</span>
+        <strong>4. Quiz do Picadeiro</strong>
+        <span class="desc">Desafios de cultura popular, circo e teatro com falas dos palhaços.</span>
+      </button>
+      <button type="button" class="game-tab" data-game="palavra">
+        <span class="badge-aud adults">Adultos</span>
+        <strong>5. Palavra Secreta</strong>
+        <span class="desc">Descubra a palavra cultural de 5 letras em até 6 tentativas.</span>
+      </button>
+    </nav>
+
+    <!-- Palco Principal dos Jogos -->
+    <section class="stage-card">
+      <!-- JOGO 1: SUPER PICADEIRO (ESTILO MARIO & LUIGI PARA CRIANÇAS E ADULTOS) -->
+      <div class="game-panel active" id="panel-mario">
+        <div class="stage-head">
+          <div>
+            <h2>Super Picadeiro: Chorelly &amp; Fofoquynha</h2>
+            <div style="font-size:0.83rem; color:var(--ink-soft);">Pule nos blocos premiados (?), colete estrelas, salte sobre obstáculos cômicos e chegue à bandeira do picadeiro!</div>
+          </div>
+          <div class="hud-bar">
+            <span class="hud-pill" id="m-hud-fase">Fase 1/3</span>
+            <span class="hud-pill" id="m-hud-pts">⭐ 0</span>
+            <span class="hud-pill" id="m-hud-vidas">❤️ 3</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm" id="m-mode-chor">Jogar com Chorelly (1P)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="m-mode-fofo">Jogar com Fofoquynha (1P)</button>
+          <button type="button" class="btn btn-accent btn-sm" id="m-mode-2p">2 Jogadores Juntos (Chorelly + Fofoquynha)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="m-btn-pause">⏸ Pausar</button>
+          <button type="button" class="btn btn-outline btn-sm" id="m-btn-restart">↻ Reiniciar Fase</button>
+        </div>
+
+        <div class="canvas-shell">
+          <canvas id="canvas-mario" width="960" height="540" aria-label="Jogo de plataforma Super Picadeiro com Chorelly e Fofoquynha"></canvas>
+        </div>
+
+        <div class="touch-pad" aria-label="Controles na tela para celular e tablet">
+          <div class="touch-group">
+            <button type="button" class="pad-btn" id="m-pad-left" aria-label="Mover para a esquerda">◀</button>
+            <button type="button" class="pad-btn" id="m-pad-right" aria-label="Mover para a direita">▶</button>
+          </div>
+          <div style="font-size:0.78rem; color:var(--ink-soft); text-align:center;">
+            <strong>PC:</strong> Chorelly (W A D ou Setas) · Modo 2P: Chorelly (W A D) e Fofoquynha (Setas)
+          </div>
+          <div class="touch-group">
+            <button type="button" class="pad-btn jump" id="m-pad-jump" aria-label="Pular">⬆ Pular</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOGO 2: MEMÓRIA DO PICADEIRO (INFANTIL) -->
+      <div class="game-panel" id="panel-memoria">
+        <div class="stage-head">
+          <div>
+            <h2>Memória do Picadeiro</h2>
+            <div style="font-size:0.83rem; color:var(--ink-soft);">Vire duas cartas por vez e encontre os pares do Chorelly, do Fofoquynha e dos elementos do circo.</div>
+          </div>
+          <div class="hud-bar">
+            <span class="hud-pill" id="mem-moves">Jogadas: 0</span>
+            <span class="hud-pill" id="mem-pairs">Pares: 0/4</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <button type="button" class="btn btn-primary btn-sm" id="mem-easy">Fácil (8 cartas)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="mem-med">Médio (12 cartas)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="mem-reset">↻ Embaralhar</button>
+        </div>
+        <div id="mem-msg" class="note-box" style="margin:0 0 12px; display:none;"></div>
+        <div class="mem-grid" id="mem-grid" aria-live="polite"></div>
+      </div>
+
+      <!-- JOGO 3: PEGA ESTRELAS NO PICADEIRO (INFANTIL) -->
+      <div class="game-panel" id="panel-estrelas">
+        <div class="stage-head">
+          <div>
+            <h2>Pega Estrelas no Picadeiro</h2>
+            <div style="font-size:0.83rem; color:var(--ink-soft);">Arraste o dedo (ou use as setas) para pegar estrelas, bambolês e pratinhos e desviar das cascas de banana!</div>
+          </div>
+          <div class="hud-bar">
+            <span class="hud-pill" id="s-hud-pts">⭐ 0</span>
+            <span class="hud-pill" id="s-hud-best">🏆 Recorde: 0</span>
+            <span class="hud-pill" id="s-hud-vidas">❤️ 3</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button type="button" class="btn btn-primary btn-sm" id="s-pick-chor">Jogar com Chorelly</button>
+          <button type="button" class="btn btn-outline btn-sm" id="s-pick-fofo">Jogar com Fofoquynha</button>
+          <button type="button" class="btn btn-accent btn-sm" id="s-btn-start">▶ Começar / Reiniciar</button>
+          <button type="button" class="btn btn-outline btn-sm" id="s-btn-pause">⏸ Pausar</button>
+        </div>
+        <div class="canvas-shell" style="max-width:860px;">
+          <canvas id="canvas-estrelas" width="860" height="500" aria-label="Jogo Pega Estrelas no Picadeiro"></canvas>
+        </div>
+      </div>
+
+      <!-- JOGO 4: QUIZ DO PICADEIRO E CULTURA POPULAR (ADULTOS) -->
+      <div class="game-panel" id="panel-quiz">
+        <div class="stage-head">
+          <div>
+            <h2>Quiz do Picadeiro e da Cultura Popular</h2>
+            <div style="font-size:0.83rem; color:var(--ink-soft);">Teste seus conhecimentos sobre circo brasileiro, palhaçaria, teatro e cultura mineira com Chorelly e Fofoquynha.</div>
+          </div>
+          <div class="hud-bar">
+            <span class="hud-pill" id="q-hud-num">Pergunta 1/10</span>
+            <span class="hud-pill" id="q-hud-pts">Acertos: 0</span>
+          </div>
+        </div>
+        <div class="quiz-stage">
+          <div class="host-box">
+            <img src="./imagens/temas/palhaco-chorelly.png" alt="Palhaço Chorelly" />
+            <div class="host-bubble" id="q-say-chor">Pronto para entrar no picadeiro do saber?</div>
+          </div>
+          <div class="quiz-card" id="quiz-card"></div>
+          <div class="host-box">
+            <img src="./imagens/temas/palhaco-fofoquynha.png" alt="Palhaço Fofoquynha" />
+            <div class="host-bubble" id="q-say-fofo">Eu aposto que você acerta quase tudo!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOGO 5: PALAVRA SECRETA DO PICADEIRO (ADULTOS) -->
+      <div class="game-panel" id="panel-palavra">
+        <div class="stage-head">
+          <div>
+            <h2>Palavra Secreta do Picadeiro</h2>
+            <div style="font-size:0.83rem; color:var(--ink-soft);">Descubra a palavra de 5 letras ligada ao circo, teatro ou cultura em até 6 tentativas. Verde = posição certa · Amarelo = existe em outro lugar.</div>
+          </div>
+          <div class="hud-bar">
+            <span class="hud-pill" id="w-hud-win">Vitórias: 0</span>
+            <button type="button" class="btn btn-outline btn-sm" id="w-btn-hint">💡 Pedir Dica</button>
+            <button type="button" class="btn btn-primary btn-sm" id="w-btn-new">↻ Nova Palavra</button>
+          </div>
+        </div>
+        <div class="word-layout">
+          <div>
+            <div class="word-board" id="word-board" aria-label="Tabuleiro da Palavra Secreta"></div>
+            <div class="kbd" id="word-kbd" aria-label="Teclado virtual"></div>
+          </div>
+          <div style="display:grid; gap:12px;">
+            <div class="quiz-card" style="text-align:center;">
+              <div style="display:flex; justify-content:center; gap:14px;">
+                <img src="./imagens/temas/palhaco-chorelly.png" alt="Chorelly" style="height:112px; width:auto;" />
+                <img src="./imagens/temas/palhaco-fofoquynha.png" alt="Fofoquynha" style="height:112px; width:auto;" />
+              </div>
+              <div id="w-status" style="font-weight:700; font-size:0.9rem;">Digite uma palavra de 5 letras e aperte Enter!</div>
+              <div id="w-hint-box" style="font-size:0.82rem; color:var(--ink-soft);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>Privacidade e Proteção Infantil (LGPD e ECA Digital):</strong> Todos os jogos rodam diretamente no seu navegador, sem coleta de dados pessoais, sem cadastro e sem anúncios. As músicas só tocam quando você clica em <em>Ligar Música</em> (ABNT NBR 17225).
+      </div>
+    </section>
+  </main>
+
+  <footer class="arcade-foot">
+    Associação Arte para Todos &amp; Trupe Chorelly &amp; Cia · Muriaé/MG · <a href="./index.html">Voltar ao Portal Institucional</a>
+  </footer>
+
+  <script>
+    /* ==================== 1. TEMA & ACESSIBILIDADE ==================== */
+    const THEME_LIST = ['cores-logo', 'noite-cultural', 'alto-contraste'];
+    (function syncTheme() {
+      let t = 'cores-logo';
+      try {
+        const saved = localStorage.getItem('arte_para_todos_visitor_theme_v5');
+        if (saved) t = saved;
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+
+    let fSize = 16;
+    document.getElementById('btn-f-dec').onclick = () => { fSize = Math.max(14, fSize - 1); document.documentElement.style.setProperty('--base-size', fSize + 'px'); };
+    document.getElementById('btn-f-rst').onclick = () => { fSize = 16; document.documentElement.style.setProperty('--base-size', '16px'); };
+    document.getElementById('btn-f-inc').onclick = () => { fSize = Math.min(20, fSize + 1); document.documentElement.style.setProperty('--base-size', fSize + 'px'); };
+    document.getElementById('btn-theme-cycle').onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'cores-logo';
+      const idx = THEME_LIST.indexOf(cur);
+      const next = THEME_LIST[(idx + 1) % THEME_LIST.length];
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('arte_para_todos_visitor_theme_v5', next); } catch (e) {}
+    };
+
+    /* ==================== 2. MOTOR MUSICAL EXCLUSIVO (5 TRILHAS SUAVES, NÃO ENJOATIVAS) ==================== */
+    const MusicEngine = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let bgmOn = false;
+      let sfxOn = true;
+      let volume = 0.35;
+      let timer = null;
+      let step = 0;
+      let currentGame = 'mario';
+
+      // Frequências em Hz
+      const N = {
+        C3:130.81, D3:146.83, E3:164.81, F3:174.61, G3:196.00, A3:220.00, B3:246.94,
+        C4:261.63, D4:293.66, E4:329.63, F4:349.23, Fs4:369.99, G4:392.00, A4:440.00, Bb4:466.16, B4:493.88,
+        C5:523.25, D5:587.33, E5:659.25, F5:698.46, Fs5:739.99, G5:783.99, A5:880.00
+      };
+
+      // 5 composições distintas de 32 passos (Seção A + Seção B) com timbres macios e filtro passa-baixas
+      const TRACKS = {
+        mario: {
+          name: 'Aventura na Lona (Super Picadeiro)',
+          bpm: 118,
+          wave: 'triangle',
+          cutoff: 1650,
+          melody: [
+            N.G4, N.B4, N.D5, 0, N.E5, N.D5, N.B4, 0,
+            N.C5, N.E5, N.G5, 0, N.Fs5, N.E5, N.D5, 0,
+            N.E5, 0, N.D5, N.B4, N.C5, N.B4, N.A4, 0,
+            N.B4, N.D5, N.A4, N.B4, N.G4, 0, 0, 0
+          ],
+          bass: [
+            N.G3, 0, N.D3, 0, N.G3, 0, N.B3, 0,
+            N.C3, 0, N.G3, 0, N.D3, 0, N.A3, 0,
+            N.E3, 0, N.B3, 0, N.C3, 0, N.G3, 0,
+            N.D3, 0, N.A3, 0, N.G3, 0, N.D3, 0
+          ]
+        },
+        memoria: {
+          name: 'Ciranda de Marimba (Memória)',
+          bpm: 92,
+          wave: 'sine',
+          cutoff: 1300,
+          melody: [
+            N.F4, 0, N.A4, N.C5, 0, N.A4, N.G4, 0,
+            N.Bb4, 0, N.A4, N.G4, N.F4, 0, 0, 0,
+            N.C5, 0, N.Bb4, N.A4, 0, N.G4, N.A4, 0,
+            N.G4, N.F4, N.E4, N.G4, N.F4, 0, 0, 0
+          ],
+          bass: [
+            N.F3, 0, 0, 0, N.C3, 0, 0, 0,
+            N.G3, 0, 0, 0, N.C3, 0, 0, 0,
+            N.A3, 0, 0, 0, N.Bb4/2, 0, 0, 0,
+            N.C3, 0, N.G3, 0, N.F3, 0, 0, 0
+          ]
+        },
+        estrelas: {
+          name: 'Chuva de Estrelas (Pega Estrelas)',
+          bpm: 108,
+          wave: 'triangle',
+          cutoff: 1500,
+          melody: [
+            N.C5, N.E5, N.G5, 0, N.E5, N.C5, N.D5, 0,
+            N.A4, N.C5, N.F5, 0, N.E5, N.D5, N.C5, 0,
+            N.G4, N.B4, N.D5, N.F5, N.E5, 0, N.C5, 0,
+            N.D5, N.E5, N.D5, N.B4, N.C5, 0, 0, 0
+          ],
+          bass: [
+            N.C3, 0, N.G3, 0, N.A3, 0, N.E3, 0,
+            N.F3, 0, N.C3, 0, N.G3, 0, N.D3, 0,
+            N.G3, 0, N.D3, 0, N.C3, 0, N.A3, 0,
+            N.F3, 0, N.G3, 0, N.C3, 0, 0, 0
+          ]
+        },
+        quiz: {
+          name: 'Bastidores em Jazz (Quiz Cultural)',
+          bpm: 88,
+          wave: 'sine',
+          cutoff: 1150,
+          melody: [
+            N.Fs4, 0, N.A4, 0, N.D5, N.B4, N.A4, 0,
+            N.G4, 0, N.B4, 0, N.E5, N.D5, N.B4, 0,
+            N.A4, 0, N.Fs4, N.G4, N.A4, 0, N.B4, 0,
+            N.G4, N.Fs4, N.E4, 0, N.D4, 0, 0, 0
+          ],
+          bass: [
+            N.D3, 0, N.A3, 0, N.B3, 0, N.Fs4/2, 0,
+            N.G3, 0, N.D3, 0, N.A3, 0, N.E3, 0,
+            N.D3, 0, N.A3, 0, N.G3, 0, N.B3, 0,
+            N.A3, 0, N.E3, 0, N.D3, 0, 0, 0
+          ]
+        },
+        palavra: {
+          name: 'Caderno de Poesia (Palavra Secreta)',
+          bpm: 82,
+          wave: 'sine',
+          cutoff: 1050,
+          melody: [
+            N.A4, 0, N.C5, 0, N.E5, 0, N.D5, 0,
+            N.C5, 0, N.B4, N.A4, N.G4, 0, 0, 0,
+            N.F4, 0, N.A4, 0, N.C5, 0, N.B4, 0,
+            N.A4, N.G4, N.E4, 0, N.A4, 0, 0, 0
+          ],
+          bass: [
+            N.A3, 0, 0, 0, N.E3, 0, 0, 0,
+            N.F3, 0, 0, 0, N.C3, 0, 0, 0,
+            N.F3, 0, 0, 0, N.G3, 0, 0, 0,
+            N.E3, 0, 0, 0, N.A3, 0, 0, 0
+          ]
+        }
+      };
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          ctx = new AC();
+          masterGain = ctx.createGain();
+          masterGain.gain.value = volume;
+          masterGain.connect(ctx.destination);
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        return true;
+      }
+
+      function playTone(freq, dur, type, vol, cutoff) {
+        if (!ctx || !freq) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(cutoff || 1400, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(filt);
+        filt.connect(gain);
+        gain.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + dur + 0.03);
+      }
+
+      function tick() {
+        if (!bgmOn || !ctx) return;
+        const tr = TRACKS[currentGame] || TRACKS.mario;
+        const idx = step % tr.melody.length;
+        const mFreq = tr.melody[idx];
+        const bFreq = tr.bass[idx];
+        const beatSec = 60 / tr.bpm / 2;
+        if (mFreq) playTone(mFreq, beatSec * 1.65, tr.wave, 0.22, tr.cutoff);
+        if (bFreq) playTone(bFreq, beatSec * 2.1, 'sine', 0.17, 700);
+        step++;
+      }
+
+      function restartLoop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        const tr = TRACKS[currentGame] || TRACKS.mario;
+        document.getElementById('music-now-name').textContent = tr.name;
+        if (!bgmOn) return;
+        if (!ensureCtx()) return;
+        const ms = Math.round((60 / tr.bpm / 2) * 1000);
+        timer = setInterval(tick, ms);
+      }
+
+      function sfx(kind) {
+        if (!sfxOn) return;
+        if (!ensureCtx()) return;
+        if (kind === 'jump') { playTone(380, 0.11, 'triangle', 0.22, 1800); setTimeout(() => playTone(560, 0.12, 'triangle', 0.18, 1900), 45); }
+        else if (kind === 'coin') { playTone(660, 0.1, 'sine', 0.24, 2200); setTimeout(() => playTone(987, 0.18, 'sine', 0.22, 2400), 65); }
+        else if (kind === 'stomp') { playTone(260, 0.12, 'triangle', 0.28, 900); setTimeout(() => playTone(420, 0.1, 'sine', 0.18, 1400), 50); }
+        else if (kind === 'hurt') { playTone(240, 0.18, 'triangle', 0.26, 700); setTimeout(() => playTone(165, 0.24, 'triangle', 0.24, 600), 100); }
+        else if (kind === 'win') {
+          [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'triangle', 0.24, 2200), i * 110));
+        } else if (kind === 'flip') { playTone(480, 0.08, 'sine', 0.16, 1500); }
+      }
+
+      return {
+        setGame(g) { currentGame = g; step = 0; restartLoop(); },
+        toggleBgm() {
+          bgmOn = !bgmOn;
+          const b = document.getElementById('btn-bgm');
+          b.setAttribute('aria-pressed', bgmOn ? 'true' : 'false');
+          b.textContent = bgmOn ? '⏸ Pausar Música' : '▶ Ligar Música';
+          restartLoop();
+        },
+        toggleSfx() {
+          sfxOn = !sfxOn;
+          const b = document.getElementById('btn-sfx');
+          b.setAttribute('aria-pressed', sfxOn ? 'true' : 'false');
+          b.textContent = sfxOn ? '🔔 Efeitos: Ligados' : '🔕 Efeitos: Mudo';
+        },
+        setVolume(v) {
+          volume = Math.max(0.05, Math.min(0.8, v));
+          if (masterGain) masterGain.gain.value = volume;
+        },
+        sfx
+      };
+    })();
+
+    document.getElementById('btn-bgm').onclick = () => MusicEngine.toggleBgm();
+    document.getElementById('btn-sfx').onclick = () => MusicEngine.toggleSfx();
+    document.getElementById('vol-slider').oninput = e => MusicEngine.setVolume((parseInt(e.target.value, 10) || 35) / 100);
+
+    /* ==================== 3. CARREGAMENTO DOS DESENHOS EM ALTA RESOLUÇÃO ==================== */
+    const SPRITES = { chorelly: new Image(), fofoquynha: new Image(), ready: 0 };
+    SPRITES.chorelly.src = './imagens/temas/palhaco-chorelly.png';
+    SPRITES.fofoquynha.src = './imagens/temas/palhaco-fofoquynha.png';
+
+    function drawSpriteCrisp(ctx, img, cx, bottomY, targetH, facingRight, squashX = 1, squashY = 1) {
+      if (!img.complete || !img.naturalWidth) return;
+      const ratio = img.naturalWidth / img.naturalHeight;
+      const h = targetH * squashY;
+      const w = targetH * ratio * squashX;
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.translate(cx, bottomY);
+      if (!facingRight) ctx.scale(-1, 1);
+      ctx.drawImage(img, -w / 2, -h, w, h);
+      ctx.restore();
+    }
+
+    function setupHiDPI(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      canvas.width = Math.round(logicalW * dpr);
+      canvas.height = Math.round(logicalH * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return ctx;
+    }
+
+    /* ==================== 4. TROCA DE ABAS DOS 5 JOGOS ==================== */
+    let activeGame = 'mario';
+    document.querySelectorAll('.game-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeGame = btn.dataset.game;
+        document.querySelectorAll('.game-tab').forEach(x => x.classList.toggle('active', x === btn));
+        document.querySelectorAll('.game-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + activeGame));
+        MusicEngine.setGame(activeGame);
+      });
+    });
+
+    /* ==================== 5. JOGO 1: SUPER PICADEIRO (CHORELLY & FOFOQUYNHA · MARIO & LUIGI) ==================== */
+    const SuperPicadeiro = (() => {
+      const W = 960, H = 540, GROUND_Y = 466;
+      const canvas = document.getElementById('canvas-mario');
+      const ctx = setupHiDPI(canvas, W, H);
+      let mode = 'chorelly'; // 'chorelly' | 'fofoquynha' | '2p'
+      let levelIdx = 0;
+      let paused = false;
+      let score = 0;
+      let lives = 3;
+      let bannerMsg = '';
+      let bannerTimer = 0;
+      let camX = 0;
+      let players = [];
+      let platforms = [];
+      let boxes = [];
+      let coins = [];
+      let enemies = [];
+      let springs = [];
+      let particles = [];
+      let goalX = 2750;
+      const keys = {};
+
+      const LEVELS = [
+        {
+          name: 'Fase 1: Praça de Muriaé',
+          sky1: '#38BDF8', sky2: '#E0F2FE', ground: '#228B44', dirt: '#8B5A2B', goalX: 2700,
+          plats: [
+            [320, 360, 150, 24], [580, 300, 150, 24], [910, 350, 170, 24],
+            [1260, 290, 150, 24], [1560, 355, 160, 24], [1880, 295, 180, 24], [2240, 345, 170, 24]
+          ],
+          boxes: [[375, 250], [635, 190], [975, 240], [1315, 180], [1945, 185], [2300, 235]],
+          springs: [820, 1780],
+          enemies: [
+            { x: 520, minX: 430, maxX: 740, vx: 1.5, kind: 'bola' },
+            { x: 1120, minX: 1020, maxX: 1360, vx: -1.7, kind: 'banana' },
+            { x: 1680, minX: 1500, maxX: 1840, vx: 1.8, kind: 'bola' },
+            { x: 2150, minX: 2020, maxX: 2420, vx: -1.9, kind: 'banana' }
+          ]
+        },
+        {
+          name: 'Fase 2: Lona do Picadeiro',
+          sky1: '#1E3A5F', sky2: '#3B82A6', ground: '#C2430A', dirt: '#7C2D12', goalX: 2950,
+          plats: [
+            [280, 355, 140, 24], [520, 275, 150, 24], [820, 340, 140, 24], [1080, 255, 150, 24],
+            [1400, 330, 170, 24], [1740, 265, 150, 24], [2060, 335, 160, 24], [2380, 270, 170, 24]
+          ],
+          boxes: [[330, 245], [575, 165], [1135, 145], [1465, 220], [1795, 155], [2445, 160]],
+          springs: [730, 1640, 2280],
+          enemies: [
+            { x: 460, minX: 360, maxX: 700, vx: 1.9, kind: 'bola' },
+            { x: 980, minX: 860, maxX: 1260, vx: -2.0, kind: 'banana' },
+            { x: 1560, minX: 1400, maxX: 1740, vx: 2.1, kind: 'bola' },
+            { x: 1960, minX: 1850, maxX: 2220, vx: -2.1, kind: 'banana' },
+            { x: 2560, minX: 2420, maxX: 2780, vx: 2.2, kind: 'bola' }
+          ]
+        },
+        {
+          name: 'Fase 3: Grande Teatro',
+          sky1: '#3B0D24', sky2: '#7C1D3D', ground: '#B45309', dirt: '#5C2B0C', goalX: 3150,
+          plats: [
+            [260, 350, 130, 24], [490, 275, 130, 24], [740, 220, 140, 24], [1030, 325, 150, 24],
+            [1320, 255, 140, 24], [1630, 330, 150, 24], [1930, 250, 150, 24], [2250, 320, 150, 24],
+            [2560, 245, 170, 24]
+          ],
+          boxes: [[305, 240], [790, 115], [1370, 145], [1985, 140], [2620, 135]],
+          springs: [660, 1540, 2460],
+          enemies: [
+            { x: 420, minX: 300, maxX: 640, vx: 2.1, kind: 'bola' },
+            { x: 960, minX: 820, maxX: 1200, vx: -2.2, kind: 'banana' },
+            { x: 1480, minX: 1320, maxX: 1700, vx: 2.3, kind: 'bola' },
+            { x: 1860, minX: 1720, maxX: 2140, vx: -2.3, kind: 'banana' },
+            { x: 2380, minX: 2200, maxX: 2680, vx: 2.4, kind: 'bola' },
+            { x: 2820, minX: 2700, maxX: 3000, vx: -2.3, kind: 'banana' }
+          ]
+        }
+      ];
+
+      function makePlayer(charName, x, ctrlSet) {
+        return {
+          char: charName, x, y: GROUND_Y, vx: 0, vy: 0, w: 36, h: 78,
+          onGround: true, facing: 1, coyote: 0, invuln: 0, ctrl: ctrlSet, anim: 0
+        };
+      }
+
+      function spawnParticles(x, y, color, count) {
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x, y,
+            vx: (Math.random() - 0.5) * 6,
+            vy: -Math.random() * 6 - 1.5,
+            size: 4 + Math.random() * 5,
+            color, life: 36 + Math.random() * 18
+          });
+        }
+      }
+
+      function loadLevel(idx, keepScore) {
+        levelIdx = idx % LEVELS.length;
+        const lv = LEVELS[levelIdx];
+        if (!keepScore) { score = 0; lives = 3; }
+        goalX = lv.goalX;
+        camX = 0;
+        platforms = lv.plats.map(p => ({ x: p[0], y: p[1], w: p[2], h: p[3] }));
+        boxes = lv.boxes.map(b => ({ x: b[0], y: b[1], w: 42, h: 42, hit: false, bump: 0 }));
+        springs = lv.springs.map(sx => ({ x: sx, y: GROUND_Y - 18, w: 42, h: 18, bounce: 0 }));
+        enemies = lv.enemies.map(e => ({ ...e, y: GROUND_Y, alive: true, r: 21 }));
+        coins = [];
+        for (let cx = 220; cx < goalX - 180; cx += 165) {
+          const cy = (cx % 330 === 0) ? 260 : 390;
+          coins.push({ x: cx, y: cy, got: false, kind: (cx % 495 === 0) ? 'bambole' : 'star' });
+        }
+        particles = [];
+        if (mode === '2p') {
+          players = [makePlayer('chorelly', 90, 'p1'), makePlayer('fofoquynha', 148, 'p2')];
+        } else {
+          players = [makePlayer(mode, 100, 'solo')];
+        }
+        bannerMsg = lv.name;
+        bannerTimer = 110;
+        updateHud();
+      }
+
+      function updateHud() {
+        document.getElementById('m-hud-fase').textContent = `Fase ${levelIdx + 1}/${LEVELS.length}`;
+        document.getElementById('m-hud-pts').textContent = `⭐ ${score}`;
+        document.getElementById('m-hud-vidas').textContent = `❤️ ${lives}`;
+      }
+
+      function getInput(ctrl) {
+        if (ctrl === 'solo') {
+          return {
+            left: keys['ArrowLeft'] || keys['KeyA'] || keys['TouchLeft'],
+            right: keys['ArrowRight'] || keys['KeyD'] || keys['TouchRight'],
+            jump: keys['ArrowUp'] || keys['KeyW'] || keys['Space'] || keys['TouchJump']
+          };
+        }
+        if (ctrl === 'p1') {
+          return {
+            left: keys['KeyA'] || keys['TouchLeft'],
+            right: keys['KeyD'] || keys['TouchRight'],
+            jump: keys['KeyW'] || keys['Space'] || keys['TouchJump']
+          };
+        }
+        return {
+          left: keys['ArrowLeft'],
+          right: keys['ArrowRight'],
+          jump: keys['ArrowUp']
+        };
+      }
+
+      function stepPhysics() {
+        if (paused || activeGame !== 'mario') return;
+        if (bannerTimer > 0) bannerTimer--;
+
+        let leadX = 0;
+        for (const p of players) {
+          const inp = getInput(p.ctrl);
+          const accel = 0.65, maxSpd = 5.4;
+          if (inp.left) { p.vx = Math.max(-maxSpd, p.vx - accel); p.facing = -1; }
+          else if (inp.right) { p.vx = Math.min(maxSpd, p.vx + accel); p.facing = 1; }
+          else { p.vx *= 0.80; if (Math.abs(p.vx) < 0.1) p.vx = 0; }
+
+          if (p.onGround) p.coyote = 7; else if (p.coyote > 0) p.coyote--;
+          if (inp.jump && p.coyote > 0) {
+            p.vy = -13.2;
+            p.onGround = false;
+            p.coyote = 0;
+            MusicEngine.sfx('jump');
+          }
+
+          p.vy = Math.min(14, p.vy + 0.58);
+          p.x = Math.max(24, Math.min(goalX + 80, p.x + p.vx));
+          const prevY = p.y;
+          p.y += p.vy;
+          p.onGround = false;
+
+          if (p.y >= GROUND_Y) { p.y = GROUND_Y; p.vy = 0; p.onGround = true; }
+
+          // Platforms
+          for (const pl of platforms) {
+            if (p.x + p.w / 2 > pl.x && p.x - p.w / 2 < pl.x + pl.w) {
+              if (p.vy >= 0 && prevY <= pl.y + 8 && p.y >= pl.y) {
+                p.y = pl.y; p.vy = 0; p.onGround = true;
+              }
+            }
+          }
+
+          // Prize Boxes (?)
+          for (const b of boxes) {
+            if (b.bump > 0) b.bump--;
+            if (p.x + p.w / 2 > b.x && p.x - p.w / 2 < b.x + b.w) {
+              // Land on top
+              if (p.vy >= 0 && prevY <= b.y + 8 && p.y >= b.y) {
+                p.y = b.y; p.vy = 0; p.onGround = true;
+              }
+              // Hit from below
+              const headY = p.y - p.h;
+              const prevHeadY = prevY - p.h;
+              if (p.vy < 0 && prevHeadY >= b.y + b.h - 10 && headY <= b.y + b.h) {
+                p.y = b.y + b.h + p.h;
+                p.vy = 2;
+                if (!b.hit) {
+                  b.hit = true; b.bump = 10;
+                  score += 50;
+                  MusicEngine.sfx('coin');
+                  spawnParticles(b.x + 21, b.y, '#FBBF24', 12);
+                  updateHud();
+                }
+              }
+            }
+          }
+
+          // Springs
+          for (const sp of springs) {
+            if (sp.bounce > 0) sp.bounce--;
+            if (p.vy >= 0 && p.x + 18 > sp.x && p.x - 18 < sp.x + sp.w && p.y >= sp.y && prevY <= sp.y + 12) {
+              p.vy = -17.5;
+              p.onGround = false;
+              sp.bounce = 14;
+              MusicEngine.sfx('jump');
+              spawnParticles(sp.x + 21, sp.y, '#38BDF8', 8);
+            }
+          }
+
+          // Collectibles
+          for (const c of coins) {
+            if (!c.got && Math.hypot(p.x - c.x, (p.y - p.h * 0.5) - c.y) < 36) {
+              c.got = true;
+              score += (c.kind === 'bambole' ? 25 : 10);
+              MusicEngine.sfx('coin');
+              spawnParticles(c.x, c.y, c.kind === 'bambole' ? '#4ADE80' : '#FBBF24', 7);
+              updateHud();
+            }
+          }
+
+          // Enemies (comic obstacles)
+          if (p.invuln > 0) p.invuln--;
+          for (const en of enemies) {
+            if (!en.alive) continue;
+            const dx = Math.abs(p.x - en.x);
+            const dy = (p.y - en.y);
+            if (dx < 34 && p.y > en.y - 42 && p.y - p.h < en.y) {
+              if (p.vy > 0 && prevY <= en.y - 16) {
+                en.alive = false;
+                p.vy = -10.5;
+                score += 30;
+                MusicEngine.sfx('stomp');
+                spawnParticles(en.x, en.y - 16, '#FB7148', 14);
+                updateHud();
+              } else if (p.invuln === 0) {
+                lives--;
+                p.invuln = 75;
+                p.vy = -8;
+                MusicEngine.sfx('hurt');
+                updateHud();
+                if (lives <= 0) {
+                  bannerMsg = 'Ops! Vamos tentar de novo!';
+                  bannerTimer = 95;
+                  loadLevel(levelIdx, false);
+                  return;
+                }
+              }
+            }
+          }
+
+          if (Math.abs(p.vx) > 0.3 && p.onGround) p.anim += 0.25;
+          if (p.x > leadX) leadX = p.x;
+
+          // Goal flag!
+          if (p.x >= goalX) {
+            score += 150;
+            MusicEngine.sfx('win');
+            spawnParticles(goalX, GROUND_Y - 120, '#FBBF24', 32);
+            if (levelIdx + 1 < LEVELS.length) {
+              loadLevel(levelIdx + 1, true);
+              bannerMsg = `Parabéns! Bem vindo à ${LEVELS[levelIdx].name}!`;
+              bannerTimer = 130;
+            } else {
+              loadLevel(0, false);
+              bannerMsg = 'Grande Ovação! Você zerou o Super Picadeiro! 🎉';
+              bannerTimer = 160;
+            }
+            return;
+          }
+        }
+
+        // Enemies patrol
+        for (const en of enemies) {
+          if (!en.alive) continue;
+          en.x += en.vx;
+          if (en.x < en.minX || en.x > en.maxX) en.vx *= -1;
+        }
+
+        // Camera smooth follow
+        const targetCam = Math.max(0, Math.min(goalX - W + 220, leadX - W * 0.38));
+        camX += (targetCam - camX) * 0.12;
+
+        // Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.22; pt.life--;
+          if (pt.life <= 0) particles.splice(i, 1);
+        }
+      }
+
+      function render() {
+        const lv = LEVELS[levelIdx];
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, lv.sky1);
+        grad.addColorStop(1, lv.sky2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Parallax clouds & circus bunting
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        for (let i = 0; i < 9; i++) {
+          const cx = ((i * 290 - camX * 0.25) % (W + 260) + (W + 260)) % (W + 260) - 120;
+          const cy = 62 + (i % 3) * 34;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+          ctx.arc(cx + 24, cy - 8, 30, 0, Math.PI * 2);
+          ctx.arc(cx + 50, cy, 24, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Top bunting flags
+        const flagCols = ['#E59A17', '#E05A14', '#228B44', '#186B78'];
+        for (let x = -40; x < W + 40; x += 40) {
+          const ox = x - (camX * 0.35 % 40);
+          ctx.fillStyle = flagCols[Math.abs(Math.floor((x + camX * 0.35) / 40)) % 4];
+          ctx.beginPath();
+          ctx.moveTo(ox, 0); ctx.lineTo(ox + 40, 0); ctx.lineTo(ox + 20, 22); ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.save();
+        ctx.translate(-camX, 0);
+
+        // Ground
+        ctx.fillStyle = lv.dirt;
+        ctx.fillRect(camX - 40, GROUND_Y, W + 80, H - GROUND_Y);
+        ctx.fillStyle = lv.ground;
+        ctx.fillRect(camX - 40, GROUND_Y, W + 80, 16);
+
+        // Platforms
+        for (const pl of platforms) {
+          ctx.fillStyle = '#B8400B';
+          ctx.beginPath();
+          ctx.roundRect(pl.x, pl.y, pl.w, pl.h, 8);
+          ctx.fill();
+          ctx.fillStyle = '#F5B433';
+          ctx.fillRect(pl.x + 6, pl.y + 4, pl.w - 12, 5);
+        }
+
+        // Prize Boxes (?)
+        for (const b of boxes) {
+          const by = b.y - (b.bump > 0 ? Math.sin(b.bump * 0.3) * 8 : 0);
+          ctx.fillStyle = b.hit ? '#78716C' : '#F59E0B';
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(b.x, by, b.w, b.h, 8);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 22px Plus Jakarta Sans, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(b.hit ? '★' : '?', b.x + b.w / 2, by + 29);
+        }
+
+        // Springs
+        for (const sp of springs) {
+          const sh = sp.h + (sp.bounce > 0 ? 8 : 0);
+          ctx.fillStyle = '#38BDF8';
+          ctx.fillRect(sp.x, GROUND_Y - sh, sp.w, sh);
+          ctx.fillStyle = '#FBBF24';
+          ctx.fillRect(sp.x - 2, GROUND_Y - sh, sp.w + 4, 6);
+        }
+
+        // Collectibles
+        const t = performance.now() * 0.004;
+        for (const c of coins) {
+          if (c.got) continue;
+          const bob = Math.sin(t + c.x * 0.02) * 5;
+          if (c.kind === 'bambole') {
+            ctx.strokeStyle = '#4ADE80';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(c.x, c.y + bob, 14, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = '#FBBF24';
+            ctx.font = '24px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('⭐', c.x, c.y + bob + 8);
+          }
+        }
+
+        // Goal Flag
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(goalX, GROUND_Y - 190, 8, 190);
+        ctx.fillStyle = '#E05A14';
+        ctx.beginPath();
+        ctx.moveTo(goalX + 8, GROUND_Y - 188);
+        ctx.lineTo(goalX + 76, GROUND_Y - 160);
+        ctx.lineTo(goalX + 8, GROUND_Y - 132);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#FBBF24';
+        ctx.beginPath();
+        ctx.arc(goalX + 4, GROUND_Y - 192, 10, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Enemies
+        for (const en of enemies) {
+          if (!en.alive) continue;
+          ctx.font = '32px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(en.kind === 'bola' ? '🎪' : '🍌', en.x, en.y - 6);
+        }
+
+        // Players (Chorelly & Fofoquynha real PNG drawings!)
+        for (const p of players) {
+          if (p.invuln > 0 && Math.floor(p.invuln / 5) % 2 === 0) continue;
+          const img = p.char === 'chorelly' ? SPRITES.chorelly : SPRITES.fofoquynha;
+          const bob = p.onGround ? Math.abs(Math.sin(p.anim)) * 4 : 0;
+          const sy = p.onGround ? 1 : 1.04;
+          const sx = p.onGround ? 1 : 0.96;
+          drawSpriteCrisp(ctx, img, p.x, p.y - bob, 82, p.facing === 1, sx, sy);
+          if (mode === '2p') {
+            ctx.fillStyle = p.char === 'chorelly' ? '#FBBF24' : '#38BDF8';
+            ctx.font = '800 12px Plus Jakarta Sans, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(p.char === 'chorelly' ? 'P1' : 'P2', p.x, p.y - 88);
+          }
+        }
+
+        // Particles
+        for (const pt of particles) {
+          ctx.fillStyle = pt.color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+
+        // Banner overlay
+        if (bannerTimer > 0) {
+          ctx.fillStyle = 'rgba(14, 24, 34, 0.82)';
+          ctx.beginPath();
+          ctx.roundRect(W / 2 - 260, 26, 520, 48, 999);
+          ctx.fill();
+          ctx.fillStyle = '#F9CA59';
+          ctx.font = '800 18px Plus Jakarta Sans, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(bannerMsg, W / 2, 56);
+        }
+        if (paused) {
+          ctx.fillStyle = 'rgba(10, 16, 22, 0.6)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 32px Fraunces, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Jogo Pausado', W / 2, H / 2);
+        }
+      }
+
+      function loop() { stepPhysics(); render(); requestAnimationFrame(loop); }
+
+      window.addEventListener('keydown', e => {
+        if (activeGame === 'mario' && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) {
+          e.preventDefault();
+        }
+        keys[e.code] = true;
+      });
+      window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+      function bindTouch(id, keyName) {
+        const el = document.getElementById(id);
+        const on = e => { e.preventDefault(); keys[keyName] = true; };
+        const off = e => { e.preventDefault(); keys[keyName] = false; };
+        el.addEventListener('pointerdown', on);
+        el.addEventListener('pointerup', off);
+        el.addEventListener('pointerleave', off);
+        el.addEventListener('pointercancel', off);
+      }
+      bindTouch('m-pad-left', 'TouchLeft');
+      bindTouch('m-pad-right', 'TouchRight');
+      bindTouch('m-pad-jump', 'TouchJump');
+
+      function setMode(m) {
+        mode = m;
+        document.getElementById('m-mode-chor').className = 'btn btn-sm ' + (m === 'chorelly' ? 'btn-primary' : 'btn-outline');
+        document.getElementById('m-mode-fofo').className = 'btn btn-sm ' + (m === 'fofoquynha' ? 'btn-primary' : 'btn-outline');
+        document.getElementById('m-mode-2p').className = 'btn btn-sm ' + (m === '2p' ? 'btn-accent' : 'btn-outline');
+        loadLevel(0, false);
+      }
+      document.getElementById('m-mode-chor').onclick = () => setMode('chorelly');
+      document.getElementById('m-mode-fofo').onclick = () => setMode('fofoquynha');
+      document.getElementById('m-mode-2p').onclick = () => setMode('2p');
+      document.getElementById('m-btn-restart').onclick = () => loadLevel(levelIdx, true);
+      document.getElementById('m-btn-pause').onclick = () => {
+        paused = !paused;
+        document.getElementById('m-btn-pause').textContent = paused ? '▶ Continuar' : '⏸ Pausar';
+      };
+
+      loadLevel(0, false);
+      requestAnimationFrame(loop);
+    })();
+
+    /* ==================== 6. JOGO 2: MEMÓRIA DO PICADEIRO (INFANTIL) ==================== */
+    (() => {
+      const ITEMS = [
+        { id: 'chor', label: 'Palhaço Chorelly', img: './imagens/temas/palhaco-chorelly.png' },
+        { id: 'fofo', label: 'Palhaço Fofoquynha', img: './imagens/temas/palhaco-fofoquynha.png' },
+        { id: 'lona', label: 'Lona do Circo', emoji: '🎪' },
+        { id: 'bambole', label: 'Bambolê', emoji: '⭕' },
+        { id: 'estrela', label: 'Estrela do Palco', emoji: '⭐' },
+        { id: 'teatro', label: 'Teatro e Riso', emoji: '🎭' }
+      ];
+      let pairCount = 4, moves = 0, matched = 0, flipped = [], lock = false;
+
+      function startMem(pairs) {
+        pairCount = pairs;
+        moves = 0; matched = 0; flipped = []; lock = false;
+        document.getElementById('mem-msg').style.display = 'none';
+        document.getElementById('mem-moves').textContent = 'Jogadas: 0';
+        document.getElementById('mem-pairs').textContent = `Pares: 0/${pairCount}`;
+        document.getElementById('mem-easy').className = 'btn btn-sm ' + (pairs === 4 ? 'btn-primary' : 'btn-outline');
+        document.getElementById('mem-med').className = 'btn btn-sm ' + (pairs === 6 ? 'btn-primary' : 'btn-outline');
+
+        const deck = [...ITEMS.slice(0, pairCount), ...ITEMS.slice(0, pairCount)]
+          .sort(() => Math.random() - 0.5);
+
+        const grid = document.getElementById('mem-grid');
+        grid.innerHTML = '';
+        deck.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mem-card';
+          btn.dataset.id = item.id;
+          btn.setAttribute('aria-label', 'Virar carta da memória');
+          btn.innerHTML = `
+            <span class="face-back" aria-hidden="true">🎪</span>
+            <span class="face-front">
+              ${item.img ? `<img src="${item.img}" alt="${item.label}" />` : `<span class="emoji-art" aria-hidden="true">${item.emoji}</span>`}
+              <small>${item.label}</small>
+            </span>`;
+          btn.onclick = () => onFlip(btn);
+          grid.appendChild(btn);
+        });
+      }
+
+      function onFlip(card) {
+        if (lock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+        card.classList.add('flipped');
+        MusicEngine.sfx('flip');
+        flipped.push(card);
+        if (flipped.length === 2) {
+          moves++;
+          document.getElementById('mem-moves').textContent = `Jogadas: ${moves}`;
+          const [a, b] = flipped;
+          if (a.dataset.id === b.dataset.id) {
+            a.classList.add('matched'); b.classList.add('matched');
+            matched++;
+            flipped = [];
+            MusicEngine.sfx('coin');
+            document.getElementById('mem-pairs').textContent = `Pares: ${matched}/${pairCount}`;
+            if (matched === pairCount) {
+              MusicEngine.sfx('win');
+              const msg = document.getElementById('mem-msg');
+              msg.style.display = 'block';
+              msg.innerHTML = `<strong>Parabéns! 🎉</strong> Você encontrou todos os ${pairCount} pares em ${moves} jogadas! Chorelly e Fofoquynha aplaudem você!`;
+            }
+          } else {
+            lock = true;
+            setTimeout(() => {
+              a.classList.remove('flipped'); b.classList.remove('flipped');
+              flipped = []; lock = false;
+            }, 720);
+          }
+        }
+      }
+
+      document.getElementById('mem-easy').onclick = () => startMem(4);
+      document.getElementById('mem-med').onclick = () => startMem(6);
+      document.getElementById('mem-reset').onclick = () => startMem(pairCount);
+      startMem(4);
+    })();
+
+    /* ==================== 7. JOGO 3: PEGA ESTRELAS NO PICADEIRO (INFANTIL) ==================== */
+    (() => {
+      const W = 860, H = 500;
+      const canvas = document.getElementById('canvas-estrelas');
+      const ctx = setupHiDPI(canvas, W, H);
+      let charPick = 'chorelly';
+      let running = false, paused = false;
+      let px = W / 2, pts = 0, best = 0, lives = 3, tickCount = 0;
+      let drops = [];
+      const sKeys = {};
+
+      try { best = parseInt(localStorage.getItem('picadeiro_best_estrelas') || '0', 10) || 0; } catch (e) {}
+      document.getElementById('s-hud-best').textContent = `🏆 Recorde: ${best}`;
+
+      function resetEstrelas(autoRun) {
+        px = W / 2; pts = 0; lives = 3; drops = []; tickCount = 0;
+        running = !!autoRun; paused = false;
+        document.getElementById('s-hud-pts').textContent = '⭐ 0';
+        document.getElementById('s-hud-vidas').textContent = '❤️ 3';
+        document.getElementById('s-btn-pause').textContent = '⏸ Pausar';
+      }
+
+      function setPointer(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        const rel = (clientX - rect.left) / rect.width;
+        px = Math.max(46, Math.min(W - 46, rel * W));
+      }
+      canvas.addEventListener('pointerdown', e => { if (!running) resetEstrelas(true); setPointer(e.clientX); });
+      canvas.addEventListener('pointermove', e => { if (e.buttons > 0 || e.pointerType === 'touch') setPointer(e.clientX); });
+
+      window.addEventListener('keydown', e => { if (activeGame === 'estrelas') sKeys[e.code] = true; });
+      window.addEventListener('keyup', e => { sKeys[e.code] = false; });
+
+      function step() {
+        if (activeGame !== 'estrelas' || !running || paused) return;
+        if (sKeys['ArrowLeft'] || sKeys['KeyA']) px = Math.max(46, px - 7);
+        if (sKeys['ArrowRight'] || sKeys['KeyD']) px = Math.min(W - 46, px + 7);
+
+        tickCount++;
+        const spawnEvery = Math.max(24, 52 - Math.floor(pts / 40));
+        if (tickCount % spawnEvery === 0) {
+          const r = Math.random();
+          const kind = r < 0.24 ? 'banana' : (r < 0.55 ? 'star' : (r < 0.8 ? 'bambole' : 'pratinho'));
+          drops.push({
+            x: 44 + Math.random() * (W - 88), y: -24,
+            vy: 2.6 + Math.min(3.5, pts / 120) + Math.random() * 1.1,
+            kind
+          });
+        }
+
+        for (let i = drops.length - 1; i >= 0; i--) {
+          const d = drops[i];
+          d.y += d.vy;
+          if (Math.abs(d.x - px) < 46 && d.y > H - 122 && d.y < H - 24) {
+            drops.splice(i, 1);
+            if (d.kind === 'banana') {
+              lives--;
+              MusicEngine.sfx('hurt');
+              document.getElementById('s-hud-vidas').textContent = `❤️ ${lives}`;
+              if (lives <= 0) { running = false; }
+            } else {
+              pts += (d.kind === 'pratinho' ? 15 : 10);
+              MusicEngine.sfx('coin');
+              document.getElementById('s-hud-pts').textContent = `⭐ ${pts}`;
+              if (pts > best) {
+                best = pts;
+                document.getElementById('s-hud-best').textContent = `🏆 Recorde: ${best}`;
+                try { localStorage.setItem('picadeiro_best_estrelas', String(best)); } catch (e) {}
+              }
+            }
+          } else if (d.y > H + 30) {
+            drops.splice(i, 1);
+          }
+        }
+      }
+
+      function render() {
+        const g = ctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#0F2942'); g.addColorStop(1, '#186B78');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        // Spotlight
+        ctx.fillStyle = 'rgba(249, 202, 89, 0.10)';
+        ctx.beginPath();
+        ctx.moveTo(W / 2, 0); ctx.lineTo(W * 0.18, H); ctx.lineTo(W * 0.82, H); ctx.closePath();
+        ctx.fill();
+
+        // Floor
+        ctx.fillStyle = '#B8400B';
+        ctx.fillRect(0, H - 34, W, 34);
+        ctx.fillStyle = '#F5B433';
+        ctx.fillRect(0, H - 34, W, 6);
+
+        // Drops
+        ctx.font = '32px sans-serif';
+        ctx.textAlign = 'center';
+        for (const d of drops) {
+          const ico = d.kind === 'banana' ? '🍌' : (d.kind === 'star' ? '⭐' : (d.kind === 'bambole' ? '⭕' : '🍽️'));
+          ctx.fillText(ico, d.x, d.y);
+        }
+
+        // Player sprite
+        const img = charPick === 'chorelly' ? SPRITES.chorelly : SPRITES.fofoquynha;
+        drawSpriteCrisp(ctx, img, px, H - 28, 108, true);
+
+        if (!running) {
+          ctx.fillStyle = 'rgba(10, 18, 26, 0.72)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 28px Fraunces, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(lives <= 0 ? `Fim de rodada! Você fez ${pts} pontos!` : 'Toque na tela ou clique em Começar!', W / 2, H / 2 - 10);
+          ctx.font = '600 16px Plus Jakarta Sans, sans-serif';
+          ctx.fillStyle = '#F9CA59';
+          ctx.fillText('Pegue ⭐ ⭕ 🍽️ e desvie das 🍌', W / 2, H / 2 + 24);
+        }
+      }
+
+      function loop() { step(); render(); requestAnimationFrame(loop); }
+      document.getElementById('s-pick-chor').onclick = () => {
+        charPick = 'chorelly';
+        document.getElementById('s-pick-chor').className = 'btn btn-primary btn-sm';
+        document.getElementById('s-pick-fofo').className = 'btn btn-outline btn-sm';
+      };
+      document.getElementById('s-pick-fofo').onclick = () => {
+        charPick = 'fofoquynha';
+        document.getElementById('s-pick-fofo').className = 'btn btn-primary btn-sm';
+        document.getElementById('s-pick-chor').className = 'btn btn-outline btn-sm';
+      };
+      document.getElementById('s-btn-start').onclick = () => resetEstrelas(true);
+      document.getElementById('s-btn-pause').onclick = () => {
+        if (!running) return;
+        paused = !paused;
+        document.getElementById('s-btn-pause').textContent = paused ? '▶ Continuar' : '⏸ Pausar';
+      };
+      resetEstrelas(false);
+      requestAnimationFrame(loop);
+    })();
+
+    /* ==================== 8. JOGO 4: QUIZ DO PICADEIRO (ADULTOS) ==================== */
+    (() => {
+      const QUESTIONS = [
+        {
+          q: 'Na tradição clássica da palhaçaria, qual é a dupla mais famosa que sustenta o jogo cômico?',
+          opts: ['Palhaço Branco e Palhaço Augusto', 'Mágico e Equilibrista', 'Mestre de Obras e Cantor', 'Ventríloquo e Bailarino'],
+          ans: 0,
+          exp: 'O Palhaço Branco representa a autoridade elegante, enquanto o Augusto traz o improviso, o tropeço e o riso popular.'
+        },
+        {
+          q: 'Qual grande artista negro brasileiro é reconhecido como um dos fundadores do circo e teatro no país?',
+          opts: ['Benjamim de Oliveira', 'Machado de Assis', 'Santos Dumont', 'Carlos Drummond'],
+          ans: 0,
+          exp: 'Nascido em Minas Gerais (Pará de Minas), Benjamim de Oliveira revolucionou o circo e teatro brasileiro.'
+        },
+        {
+          q: 'O que caracteriza o formato de Circo e Teatro popular brasileiro?',
+          opts: ['Apenas peças silenciosas', 'União de números circenses, comicidade e encenação teatral', 'Somente filmes projetados', 'Apenas corridas esportivas'],
+          ans: 1,
+          exp: 'O circo e teatro combina a proximidade do picadeiro com dramaturgia, comédias populares e música.'
+        },
+        {
+          q: 'Qual é o papel tradicional do Mestre de Pista em um espetáculo circense?',
+          opts: ['Vender ingressos fora da lona', 'Conduzir o ritmo do espetáculo, anunciar números e interagir com os palhaços', 'Cuidar apenas do estacionamento', 'Pintar cartazes após o show'],
+          ans: 1,
+          exp: 'O Mestre de Pista é o elo entre a plateia e os artistas, conduzindo o ritmo e servindo de escada cômica.'
+        },
+        {
+          q: 'Em qual política pública brasileira nascem os Pontos de Cultura certificados?',
+          opts: ['Política Nacional de Cultura Viva', 'Código de Trânsito Brasileiro', 'Estatuto do Torcedor', 'Lei da Informática'],
+          ans: 0,
+          exp: 'A Política Nacional de Cultura Viva (Lei nº 13.018/2014) reconhece e fortalece coletivos como Pontos de Cultura.'
+        },
+        {
+          q: 'Na cultura popular mineira, qual festejo tradicional celebra a visita dos Reis Magos com cantoria e palhaços?',
+          opts: ['Folia de Reis', 'Oktoberfest', 'Frevo de Rua', 'Boi Bumbá do Norte'],
+          ans: 0,
+          exp: 'A Folia de Reis é patrimônio cultural de Minas Gerais e tem nos palhaços figuras centrais de proteção e versos.'
+        },
+        {
+          q: 'Qual recurso garante acessibilidade comunicacional para pessoas surdas em espetáculos culturais?',
+          opts: ['Fumaça cênica', 'Intérprete de Libras', 'Luz estroboscópica', 'Som mais grave'],
+          ans: 1,
+          exp: 'A tradução em Libras (Língua Brasileira de Sinais) amplia o acesso de pessoas surdas às apresentações.'
+        },
+        {
+          q: 'Para qual público é voltada principalmente a audiodescrição em espetáculos?',
+          opts: ['Pessoas cegas ou com baixa visão', 'Apenas músicos', 'Somente fotógrafos', 'Apenas crianças de até 2 anos'],
+          ans: 0,
+          exp: 'A audiodescrição narra ações, figurinos, expressões e cenários para pessoas com deficiência visual.'
+        },
+        {
+          q: 'Qual equipamento circense trabalha equilíbrio dinâmico elevando a altura do artista em cortejos e oficinas?',
+          opts: ['Perna de pau', 'Microfone sem fio', 'Refletor de LED', 'Cortina de veludo'],
+          ans: 0,
+          exp: 'A perna de pau é clássica em cortejos populares, oficinas circenses e espetáculos de rua.'
+        },
+        {
+          q: 'O que significa a sigla MROSC nas parcerias entre poder público e associações culturais?',
+          opts: ['Marco Regulatório das Organizações da Sociedade Civil', 'Manual Rápido de Obras em Cidades', 'Mapa Regional de Oficinas de Som', 'Movimento de Rádios Comunitárias'],
+          ans: 0,
+          exp: 'A Lei nº 13.019/2014 (MROSC) rege a transparência e as parcerias entre o Estado e associações sem fins lucrativos.'
+        }
+      ];
+
+      let idx = 0, hits = 0, answered = false;
+
+      function renderQuiz() {
+        const card = document.getElementById('quiz-card');
+        document.getElementById('q-hud-pts').textContent = `Acertos: ${hits}`;
+        if (idx >= QUESTIONS.length) {
+          const title = hits >= 9 ? 'Estrela Máxima do Picadeiro!' : (hits >= 6 ? 'Mestre de Pista!' : 'Aprendiz do Riso!');
+          document.getElementById('q-hud-num').textContent = 'Concluído';
+          document.getElementById('q-say-chor').textContent = `Que espetáculo! Você acertou ${hits} de ${QUESTIONS.length}!`;
+          document.getElementById('q-say-fofo').textContent = 'Aplausos da plateia inteira para você!';
+          MusicEngine.sfx('win');
+          card.innerHTML = `
+            <h3 style="margin:0; font-family:Fraunces,serif; font-size:1.35rem;">🏆 ${title}</h3>
+            <p style="margin:0;">Você acertou <strong>${hits} de ${QUESTIONS.length}</strong> perguntas sobre circo, teatro e cultura popular.</p>
+            <div><button type="button" class="btn btn-primary btn-sm" id="q-restart">↻ Jogar Novamente</button></div>`;
+          document.getElementById('q-restart').onclick = () => { idx = 0; hits = 0; answered = false; renderQuiz(); };
+          return;
+        }
+        const item = QUESTIONS[idx];
+        document.getElementById('q-hud-num').textContent = `Pergunta ${idx + 1}/${QUESTIONS.length}`;
+        card.innerHTML = `
+          <p class="quiz-q">${item.q}</p>
+          <div class="quiz-opts" id="q-opts"></div>
+          <div id="q-exp" style="font-size:0.86rem; color:var(--ink-soft); display:none;"></div>
+          <div id="q-next-wrap" style="display:none;"><button type="button" class="btn btn-accent btn-sm" id="q-next">Próxima Pergunta →</button></div>`;
+        const box = document.getElementById('q-opts');
+        item.opts.forEach((opt, oi) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'quiz-opt';
+          b.textContent = opt;
+          b.onclick = () => {
+            if (answered) return;
+            answered = true;
+            box.querySelectorAll('button').forEach((btn, bi) => {
+              btn.disabled = true;
+              if (bi === item.ans) btn.classList.add('correct');
+              else if (bi === oi) btn.classList.add('wrong');
+            });
+            if (oi === item.ans) {
+              hits++;
+              MusicEngine.sfx('coin');
+              document.getElementById('q-say-chor').textContent = 'Acertou em cheio! Respeitável público, uma salva de palmas!';
+              document.getElementById('q-say-fofo').textContent = 'Essa você tirou de letra!';
+            } else {
+              MusicEngine.sfx('hurt');
+              document.getElementById('q-say-chor').textContent = 'Quase lá! No picadeiro a gente aprende brincando!';
+              document.getElementById('q-say-fofo').textContent = 'Relaxa, na próxima você brilha!';
+            }
+            document.getElementById('q-hud-pts').textContent = `Acertos: ${hits}`;
+            const exp = document.getElementById('q-exp');
+            exp.style.display = 'block';
+            exp.innerHTML = `<strong>Curiosidade:</strong> ${item.exp}`;
+            document.getElementById('q-next-wrap').style.display = 'block';
+            document.getElementById('q-next').onclick = () => { idx++; answered = false; renderQuiz(); };
+          };
+          box.appendChild(b);
+        });
+      }
+      renderQuiz();
+    })();
+
+    /* ==================== 9. JOGO 5: PALAVRA SECRETA DO PICADEIRO (ADULTOS) ==================== */
+    (() => {
+      const WORDS = [
+        { w: 'PALCO', h: 'Onde os artistas se apresentam no teatro.' },
+        { w: 'CIRCO', h: 'Arte milenar de lona, alegria e picadeiro.' },
+        { w: 'RISOS', h: 'O melhor retorno da plateia para um palhaço.' },
+        { w: 'TRUPE', h: 'Grupo artístico itinerante que viaja com espetáculos.' },
+        { w: 'PISTA', h: 'Centro do picadeiro onde acontece a cena.' },
+        { w: 'HUMOR', h: 'Matéria prima da comicidade.' },
+        { w: 'FESTA', h: 'Celebração popular cheia de música e cores.' },
+        { w: 'MAGIA', h: 'Encanto que toma conta da plateia.' },
+        { w: 'LUZES', h: 'Iluminam o espetáculo e os artistas.' },
+        { w: 'CORES', h: 'Alegria visual nos figurinos e bandeirinhas.' },
+        { w: 'PRACA', h: 'Espaço público aberto onde o povo se reúne.' },
+        { w: 'DANCA', h: 'Expressão corporal guiada pelo ritmo.' },
+        { w: 'RITMO', h: 'Cadência da música e da cena.' },
+        { w: 'ARTES', h: 'Conjunto de expressões criativas e culturais.' },
+        { w: 'SONHO', h: 'O que move quem acredita na cultura.' },
+        { w: 'SALTO', h: 'Movimento ágil no ar.' },
+        { w: 'ARENA', h: 'Formato circular que aproxima o público.' },
+        { w: 'POEMA', h: 'Texto em versos cheio de sensibilidade.' }
+      ];
+      let secret = WORDS[0], row = 0, col = 0, grid = [], done = false, wins = 0;
+
+      function startWord() {
+        secret = WORDS[Math.floor(Math.random() * WORDS.length)];
+        row = 0; col = 0; done = false;
+        grid = Array.from({ length: 6 }, () => Array(5).fill(''));
+        document.getElementById('w-status').textContent = 'Digite uma palavra de 5 letras e aperte Enter!';
+        document.getElementById('w-hint-box').textContent = '';
+        buildBoard();
+        buildKbd();
+      }
+
+      function buildBoard() {
+        const b = document.getElementById('word-board');
+        b.innerHTML = '';
+        for (let r = 0; r < 6; r++) {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'word-row';
+          for (let c = 0; c < 5; c++) {
+            const cell = document.createElement('div');
+            cell.className = 'word-cell';
+            cell.id = `wc-${r}-${c}`;
+            rowEl.appendChild(cell);
+          }
+          b.appendChild(rowEl);
+        }
+      }
+
+      function buildKbd() {
+        const rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+        const kbd = document.getElementById('word-kbd');
+        kbd.innerHTML = '';
+        rows.forEach((letters, ri) => {
+          const rEl = document.createElement('div');
+          rEl.className = 'kbd-row';
+          if (ri === 2) {
+            const ent = document.createElement('button');
+            ent.type = 'button'; ent.className = 'kbtn wide'; ent.textContent = 'ENTER';
+            ent.onclick = submitWord;
+            rEl.appendChild(ent);
+          }
+          for (const ch of letters) {
+            const k = document.createElement('button');
+            k.type = 'button'; k.className = 'kbtn'; k.id = 'wk-' + ch; k.textContent = ch;
+            k.onclick = () => addLetter(ch);
+            rEl.appendChild(k);
+          }
+          if (ri === 2) {
+            const bk = document.createElement('button');
+            bk.type = 'button'; bk.className = 'kbtn wide'; bk.textContent = '⌫';
+            bk.onclick = delLetter;
+            rEl.appendChild(bk);
+          }
+          kbd.appendChild(rEl);
+        });
+      }
+
+      function addLetter(ch) {
+        if (done || col >= 5) return;
+        grid[row][col] = ch;
+        document.getElementById(`wc-${row}-${col}`).textContent = ch;
+        col++;
+      }
+
+      function delLetter() {
+        if (done || col <= 0) return;
+        col--;
+        grid[row][col] = '';
+        document.getElementById(`wc-${row}-${col}`).textContent = '';
+      }
+
+      function submitWord() {
+        if (done) return;
+        if (col < 5) {
+          document.getElementById('w-status').textContent = 'Complete as 5 letras antes de enviar!';
+          return;
+        }
+        const guess = grid[row].join('');
+        const target = secret.w.split('');
+        const res = Array(5).fill('miss');
+        for (let i = 0; i < 5; i++) {
+          if (guess[i] === target[i]) { res[i] = 'hit'; target[i] = null; }
+        }
+        for (let i = 0; i < 5; i++) {
+          if (res[i] === 'hit') continue;
+          const ti = target.indexOf(guess[i]);
+          if (ti !== -1) { res[i] = 'near'; target[ti] = null; }
+        }
+        for (let i = 0; i < 5; i++) {
+          document.getElementById(`wc-${row}-${i}`).classList.add(res[i]);
+          const kb = document.getElementById('wk-' + guess[i]);
+          if (kb && !kb.classList.contains('hit')) kb.classList.add(res[i]);
+        }
+        if (guess === secret.w) {
+          done = true; wins++;
+          MusicEngine.sfx('win');
+          document.getElementById('w-hud-win').textContent = `Vitórias: ${wins}`;
+          document.getElementById('w-status').textContent = `🎉 Acertou! A palavra era ${secret.w}!`;
+          return;
+        }
+        row++; col = 0;
+        if (row >= 6) {
+          done = true;
+          MusicEngine.sfx('hurt');
+          document.getElementById('w-status').textContent = `Fim das tentativas! A palavra era ${secret.w}.`;
+        } else {
+          MusicEngine.sfx('flip');
+          document.getElementById('w-status').textContent = `Tentativa ${row + 1} de 6. Continue!`;
+        }
+      }
+
+      window.addEventListener('keydown', e => {
+        if (activeGame !== 'palavra') return;
+        if (e.key === 'Enter') submitWord();
+        else if (e.key === 'Backspace') delLetter();
+        else if (/^[a-zA-Z]$/.test(e.key)) addLetter(e.key.toUpperCase());
+      });
+
+      document.getElementById('w-btn-hint').onclick = () => {
+        document.getElementById('w-hint-box').textContent = `💡 Dica do Fofoquynha: ${secret.h}`;
+      };
+      document.getElementById('w-btn-new').onclick = startWord;
+      startWord();
+    })();
+  </script>
+</body>
+</html>

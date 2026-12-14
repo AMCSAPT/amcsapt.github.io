@@ -1,0 +1,12 @@
+COMO PUBLICAR A VERSÃO 7.3 (COM OS 5 JOGOS NO PICADEIRO) NO GITHUB PAGES
+========================================================================
+
+OPÇÃO RÁPIDA (se você já subiu a pasta imagens/ da v7.2):
+1. Abra https://github.com/AMCSAPT/amcsapt.github.io
+2. Clique em 'Add file' > 'Upload files'.
+3. Arraste estes 3 arquivos para a pasta principal: index.html, jogos.html e sitemap.xml
+4. Clique em 'Commit changes' e aguarde 1 a 2 minutos.
+
+OPÇÃO COMPLETA (pacote inteiro):
+Extraia o zip e suba docs, imagens, index.html, jogos.html, robots.txt e sitemap.xml
+(sem apagar a pasta audio/ nem o arquivo googleb3df6648d2604157.html).
