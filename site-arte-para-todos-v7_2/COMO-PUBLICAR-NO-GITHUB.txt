@@ -1,0 +1,15 @@
+COMO PUBLICAR A VERSÃO 7.2 (REDESENHADA E OTIMIZADA) NO GITHUB PAGES
+====================================================================
+
+IMPORTANTE: desta vez, suba TANTO o index.html QUANTO a pasta imagens/
+(pois os 6 cartazes EM BREVE e a capa og-capa.jpg foram redesenhados).
+
+PASSO A PASSO NO COMPUTADOR:
+1. Extraia (descompacte) o arquivo site-arte-para-todos-v7_2.zip.
+2. Abra https://github.com/AMCSAPT/amcsapt.github.io
+3. Clique em 'Add file' > 'Upload files'.
+4. Selecione e arraste juntos: docs, imagens, index.html, robots.txt e sitemap.xml
+   (Deixe apenas este arquivo COMO-PUBLICAR-NO-GITHUB.txt de fora.)
+   (NÃO apague a pasta audio/ que já está no GitHub.)
+5. Clique em 'Commit changes' e aguarde 1 a 2 minutos.
+6. Abra https://amcsapt.github.io/ e atualize a página (Ctrl+F5 no PC ou puxando para baixo no celular).

@@ -9,7 +9,7 @@
   <link rel="icon" id="dynamic-favicon" type="image/webp" href="./imagens/institucional/logo-associacao.webp" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Associação Arte para Todos &amp; Trupe Chorelly &amp; Cia · Muriaé/MG" />
-  <meta property="og:description" content="Espetáculos de circo e teatro, oficinas circenses gratuitas (editais, emendas e parcerias) e particulares, equipe, imprensa e Portal da Transparência." />
+  <meta property="og:description" content="Espetáculos circenses, teatro, oficinas gratuitas (editais, emendas e parcerias) e particulares, equipe, imprensa e Portal da Transparência." />
   <meta property="og:url" content="https://amcsapt.github.io/" />
   <meta property="og:image" content="https://amcsapt.github.io/imagens/institucional/og-capa.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -962,6 +962,87 @@
     @media (max-width: 768px) {
       .a11y-btn, .filter-btn, .tab-btn, .btn-sm, .mobile-toggle, .nav-mobile a { min-height: 44px; }
     }
+
+    /* === v7.2 MELHORIAS MOBILE, GALERIA PAGINADA, CONTRATAÇÃO E TABELA EM CARDS === */
+    .hire-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .hire-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--accent);
+    }
+    .hire-card:nth-child(2) { border-top-color: var(--primary); }
+    .hire-card:nth-child(3) { border-top-color: var(--green); }
+    .hire-card h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+    .hire-card p { margin: 0; font-size: 0.89rem; color: var(--ink-soft); flex: 1; }
+    .hire-tag { font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); }
+
+    .gallery-more-bar {
+      margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+    }
+    .gallery-count-txt { font-size: 0.84rem; color: var(--ink-soft); font-weight: 600; width: 100%; text-align: center; }
+
+    .back-top-btn {
+      position: fixed; right: 18px; bottom: 76px; z-index: 840;
+      width: 44px; height: 44px; border-radius: 999px;
+      background: var(--primary); color: #FFFFFF; border: 2px solid var(--surface);
+      font-size: 1.05rem; font-weight: 800; box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      display: none; align-items: center; justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .back-top-btn.show { display: inline-flex; }
+    .back-top-btn:hover { background: var(--primary-deep); transform: translateY(-2px); }
+
+    #quem-somos-intro { display: grid; gap: 10px; max-width: 76ch; }
+    #quem-somos-intro p { margin: 0; color: var(--ink-soft); }
+
+    footer.site-footer { padding-bottom: 84px; }
+
+    @media (max-width: 980px) {
+      .hire-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      /* Cabeçalho mobile compacto (ABNT NBR 17060) */
+      .header-inner { min-height: 60px; gap: 8px; }
+      .brand { gap: 8px; min-width: 0; flex: 1; }
+      .brand-mark { width: 38px; height: 38px; border-radius: 10px; }
+      .brand-text { min-width: 0; }
+      .brand-text strong { font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .brand-text span { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mobile-toggle { padding: 7px 11px; font-size: 0.84rem; flex-shrink: 0; }
+
+      /* Respiro lateral sutil para reduzir conflito com botão VLibras */
+      .container { padding-left: 16px; padding-right: 18px; }
+
+      /* Botões flutuantes compactos no celular */
+      .wa-float { right: 12px; bottom: 14px; padding: 10px 12px; opacity: 0.95; }
+      .back-top-btn { right: 12px; bottom: 68px; width: 42px; height: 42px; }
+
+      /* Tabela do Portal da Transparência em formato Cards no celular (zero corte horizontal!) */
+      .table-wrap { overflow-x: visible; background: transparent; border: 0; }
+      .table-wrap table { min-width: 0; display: block; width: 100%; }
+      .table-wrap thead {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+      }
+      .table-wrap tbody { display: grid; gap: 12px; }
+      .table-wrap tr {
+        display: grid; gap: 8px; padding: 14px;
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 14px; box-shadow: var(--shadow-sm);
+      }
+      .table-wrap td {
+        display: grid; gap: 3px; padding: 0 0 8px; border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+      .table-wrap td:last-child { border-bottom: 0; padding-bottom: 0; }
+      .table-wrap td::before {
+        content: attr(data-label);
+        font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+        letter-spacing: 0.04em; color: var(--primary);
+      }
+      .table-wrap .status-pill { justify-self: start; white-space: normal; }
+    }
   </style>
 </head>
 <body>
@@ -1027,7 +1108,7 @@
           </div>
           <div class="brand-text">
             <strong id="brand-sigla">Associação Arte para Todos</strong>
-            <span>Trupe Chorelly &amp; Cia · Circo e Teatro e Oficinas · Muriaé/MG</span>
+            <span>Circo, Teatro e Oficinas · Muriaé/MG</span>
           </div>
         </a>
 
@@ -1036,6 +1117,7 @@
           <a href="#projetos">Projetos</a>
           <a href="#galeria-geral">Galeria</a>
           <a href="#equipe">Equipe</a>
+          <a href="#contratacao">Contratar</a>
           <a href="#imprensa">Imprensa</a>
           <a href="#transparencia">Transparência</a>
           <a href="#contato" class="nav-cta">Contato &amp; Orçamentos</a>
@@ -1047,6 +1129,7 @@
       <nav class="nav-mobile" id="nav-mobile" aria-label="Menu mobile">
         <a href="#quem-somos">Quem Somos</a>
         <a href="#projetos">Espetáculos e Oficinas</a>
+        <a href="#contratacao">Shows e Oficinas Particulares</a>
         <a href="#galeria-geral">Galeria de Imagens</a>
         <a href="#equipe">Equipe &amp; Contabilidade</a>
         <a href="#imprensa">Imprensa, Releases e Agenda</a>
@@ -1079,7 +1162,7 @@
               </div>
               <div class="clowns-motion-info">
                 <strong>🎪 Palhaços em Movimento · Chorelly &amp; Fofoquynha</strong>
-                <span>Alegria, comicidade e circo e teatro direto de Muriaé/MG para escolas, praças, teatros e eventos.</span>
+                <span>Alegria, comicidade, circo e teatro direto de Muriaé/MG para escolas, praças, teatros e eventos.</span>
                 <button type="button" class="clowns-motion-btn js-toggle-clowns-anim" aria-pressed="false">⏸ Pausar animação</button>
               </div>
             </div>
@@ -1100,7 +1183,7 @@
             <div class="hero-visual" id="hero-visual-box">
               <div class="hero-visual-overlay">
                 <h2 id="hero-card-title">Associação Arte para Todos · Trupe Chorelly &amp; Cia</h2>
-                <p id="hero-cover-hint">Espetáculos de circo e teatro e oficinas circenses · Muriaé/MG</p>
+                <p id="hero-cover-hint">Espetáculos circenses, teatro e oficinas · Muriaé/MG</p>
               </div>
             </div>
             <div class="hero-card-body">
@@ -1141,7 +1224,7 @@
           <div>
             <span class="eyebrow green">Atuação Atual · Projetos Gratuitos (Editais/Emendas) &amp; Contratações Particulares</span>
             <h2>O que fazemos hoje</h2>
-            <p id="quem-somos-intro"></p>
+            <div id="quem-somos-intro"></div>
           </div>
           <a href="#transparencia" class="btn btn-outline btn-sm">Ver Estatuto e Documentos</a>
         </div>
@@ -1161,6 +1244,7 @@
                 <a id="link-tt-trupe" href="https://www.tiktok.com/@chorellyltda1" target="_blank" rel="noopener" class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff;">TikTok (@chorellyltda1)</a>
                 <a id="link-ig1-trupe" href="https://www.instagram.com/romariovictorio7/" target="_blank" rel="noopener" class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff;">Instagram @romariovictorio7</a>
                 <a id="link-ig2-trupe" href="https://www.instagram.com/fofoquynhaa/" target="_blank" rel="noopener" class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff;">Instagram @fofoquynhaa</a>
+                <a id="link-tt2-trupe" href="https://www.tiktok.com/@romariovictorio1" target="_blank" rel="noopener" class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff;">TikTok @romariovictorio1</a>
               </div>
             </div>
             <div>
@@ -1195,7 +1279,7 @@
         </div>
 
         <p class="lgpd-note" style="margin:0 0 18px;">
-          <strong>Esclarecimento sobre Proponência e Trajetória:</strong> A <strong>Associação Arte para Todos</strong> não é proponente jurídica de nenhum dos projetos listados abaixo. <strong>Jeferson Leandro do Carmo</strong> (fundador da Trupe Chorelly &amp; Cia) e <strong>Romário da Silva Ferreira</strong> (integrante da Trupe Chorelly &amp; Cia) atuam na mesma trupe e são fundadores da Associação. Romário inscreveu como <strong>Pessoa Física (CPF)</strong> todos os projetos <em>Brinkantes</em>, <em>As Aventuras de Fofoquynha</em> e <em>Onde o Circo Faz Morada</em>; Jeferson também entrou como <strong>Pessoa Física (CPF)</strong> em seus projetos, com <strong>exceção do Edital FEC 08/2026 (Minas em Cena · A Praça é o Picadeiro)</strong>, aprovado para estruturação e fortalecimento da Trupe Chorelly &amp; Cia. Todo esse acervo compõe o currículo histórico que deu origem à Associação.
+          <strong>Nota sobre Proponência:</strong> A <strong>Associação Arte para Todos</strong> não é a proponente jurídica dos projetos abaixo. <strong>Romário da Silva Ferreira</strong> é proponente (CPF) dos projetos <em>Brinkantes</em>, <em>As Aventuras de Fofoquynha</em> e <em>Onde o Circo Faz Morada</em>; <strong>Jeferson Leandro do Carmo</strong> é proponente dos demais (em CPF, com exceção do Edital FEC 08/2026 · <em>A Praça é o Picadeiro</em>). Todo o acervo integra o histórico dos fundadores.
         </p>
 
         <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filtrar projetos"></div>
@@ -1203,8 +1287,23 @@
       </div>
     </section>
 
+    <!-- Contratação Particular / Privativa -->
+    <section class="block alt" id="contratacao">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Atendimento Privativo · Orçamento Direto</span>
+            <h2>Contrate Shows e Oficinas Particulares</h2>
+            <p>Além dos projetos gratuitos viabilizados por editais e parcerias, levamos espetáculos cômicos e oficinas circenses sob contratação para escolas particulares, empresas, prefeituras e eventos em Muriaé e região.</p>
+          </div>
+          <a href="#contato" class="btn btn-accent btn-sm">Solicitar Orçamento</a>
+        </div>
+        <div class="hire-grid" id="hire-grid"></div>
+      </div>
+    </section>
+
     <!-- Galeria Geral -->
-    <section class="block alt" id="galeria-geral">
+    <section class="block" id="galeria-geral">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1220,7 +1319,7 @@
     </section>
 
     <!-- Equipe & Assessoria Contábil -->
-    <section class="block" id="equipe">
+    <section class="block alt" id="equipe">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1236,7 +1335,7 @@
     </section>
 
     <!-- Imprensa, Mídia Kit e Agenda -->
-    <section class="block alt" id="imprensa">
+    <section class="block" id="imprensa">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1275,7 +1374,7 @@
     </section>
 
     <!-- Perguntas Frequentes (FAQ) -->
-    <section class="block" id="faq">
+    <section class="block alt" id="faq">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1290,7 +1389,7 @@
     </section>
 
     <!-- Portal da Transparência -->
-    <section class="block alt" id="transparencia">
+    <section class="block" id="transparencia">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1320,7 +1419,7 @@
     </section>
 
     <!-- Contato e Redes Sociais -->
-    <section class="block" id="contato">
+    <section class="block alt" id="contato">
       <div class="container">
         <div class="section-head">
           <div>
@@ -1424,6 +1523,7 @@
           <div style="display:grid; gap:6px; font-size:0.85rem;">
             <a href="#quem-somos">Quem Somos</a>
             <a href="#projetos">Espetáculos e Oficinas</a>
+        <a href="#contratacao">Shows e Oficinas Particulares</a>
             <a href="#galeria-geral">Galeria de Imagens</a>
             <a href="#equipe">Equipe &amp; Contabilidade</a>
             <a href="#imprensa">Matérias na Imprensa</a>
@@ -1446,10 +1546,13 @@
 
       <div class="footer-bottom">
         <span id="secret-admin-trigger" title="Direitos institucionais">© <span id="footer-year">2026</span> Associação Arte para Todos · Associação Movimento Cultural &amp; Social Arte para Todos.</span>
-        <span>Portal Estático · ABNT NBR 17225 · WCAG AA · VLibras · Versão <span id="footer-ver">7.1</span></span>
+        <span>Portal Estático · ABNT NBR 17225 · WCAG AA · VLibras · Versão <span id="footer-ver">7.2</span></span>
       </div>
     </div>
   </footer>
+
+  <!-- Botão Voltar ao Topo -->
+  <button type="button" id="btn-back-top" class="back-top-btn" aria-label="Voltar ao topo da página" title="Voltar ao topo">↑</button>
 
   <!-- Floating WhatsApp Quick Contact -->
   <a id="wa-float-btn" class="wa-float" href="https://wa.me/5532988109756?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Associa%C3%A7%C3%A3o%20Arte%20para%20Todos!" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
@@ -1468,7 +1571,7 @@
       </div>
       <div class="modal-body">
         <div>
-          <div class="theme-group-title">Temas Coloridos (Inspirados na Logo e no Circo e Teatro)</div>
+          <div class="theme-group-title">Temas Coloridos (Inspirados na Logo, no Circo e no Teatro)</div>
           <div class="theme-grid">
             <button class="theme-card" type="button" data-pick-theme="cores-logo">
               <div class="theme-swatches">
@@ -2021,7 +2124,7 @@
   </script>
 
   <script id="app-script">
-    const STORAGE_KEY = 'arte_para_todos_portal_v7_1';
+    const STORAGE_KEY = 'arte_para_todos_portal_v7_2';
     const VISITOR_THEME_KEY = 'arte_para_todos_visitor_theme_v5';
     const VISITOR_CLOWNS_KEY = 'arte_para_todos_visitor_clowns_v5';
     const ADMIN_SESSION_KEY = 'arte_para_todos_admin_session_v5';
@@ -2029,7 +2132,7 @@
     /*__CMS_DATA_START__*/
     const DEFAULT_DATA = {
   "meta": {
-    "version": "7.1",
+    "version": "7.2",
     "updatedAt": "2026-12-14",
     "siteUrl": "https://amcsapt.github.io/"
   },
@@ -2061,9 +2164,9 @@
     "heroImage": "./imagens/institucional/capa-principal.webp",
     "heroTag": "Associação Arte para Todos (Lei nº 7.809/2026) · Trupe Chorelly & Cia (Ponto de Cultura)",
     "heroTitle": "Associação Arte para Todos e Trupe Chorelly & Cia",
-    "heroSubtitle": "Espetáculos de circo e teatro, comicidade e oficinas circenses em Muriaé/MG e região. Ações gratuitas executadas por meio de editais públicos, emendas parlamentares e parcerias, além de shows e oficinas particulares/privativas sob contratação. Sede administrativa no Bairro Santa Terezinha.",
+    "heroSubtitle": "Espetáculos circenses, teatro, comicidade e oficinas em Muriaé/MG e região. Realizamos ações gratuitas por meio de editais públicos, emendas parlamentares e parcerias, além de shows e oficinas particulares sob contratação.",
     "endereco": "Rua Santa Marcelina, nº 181, Bairro Santa Terezinha, CEP 36889 260, Muriaé/MG",
-    "introQuemSomos": "Nossa atuação atual está focada na realização de espetáculos de circo e teatro e oficinas circenses em Muriaé/MG e região, tanto em ações gratuitas viabilizadas por editais públicos, leis de incentivo, emendas parlamentares e parcerias, acontecendo de forma itinerante em escolas públicas, praças, teatros, CRAS de bairros periféricos e distritos rurais, APAE e espaços parceiros, quanto em espetáculos e oficinas particulares/privativas sob contratação pela Trupe Chorelly & Cia. Esclarecimento institucional sobre proponência: a Associação Arte para Todos (fundada em outubro de 2025) não é a proponente jurídica de nenhum dos projetos culturais listados neste portal. Tanto Jeferson Leandro do Carmo (fundador da Trupe Chorelly & Cia) quanto Romário da Silva Ferreira (integrante da Trupe Chorelly & Cia) pertencem à Trupe e são fundadores da Associação. Romário submeteu como pessoa física (CPF) todas as edições do Projeto Brinkantes, o 2º Festival Circense Brinkantes, As Aventuras de Fofoquynha e Onde o Circo Faz Morada; Jeferson também atuou como pessoa física (CPF) em seus projetos, com exceção do Edital FEC 08/2026: Minas em Cena (A Praça é o Picadeiro), aprovado para estruturação e fortalecimento da Trupe Chorelly & Cia. Todo esse acervo compõe o currículo histórico e coletivo dos fundadores que deu origem à formalização jurídica da Associação, cuja sede administrativa (escritório) funciona na Rua Santa Marcelina, nº 181, Bairro Santa Terezinha, CEP 36889 260, Muriaé/MG.",
+    "introQuemSomos": "Nossa atuação atual está focada na realização de espetáculos circenses, teatro e oficinas em Muriaé/MG e na Zona da Mata. Atuamos de forma itinerante em escolas públicas, praças, teatros, CRAS, APAE e distritos rurais com acesso gratuito viabilizado por editais, leis de incentivo, emendas parlamentares e parcerias, além de atender escolas particulares, empresas, prefeituras e eventos privativos sob contratação.\n\nA Associação Arte para Todos (CNPJ 63.312.820/0001-39, fundada em outubro de 2025) mantém sede administrativa na Rua Santa Marcelina, nº 181, Bairro Santa Terezinha, CEP 36889 260, Muriaé/MG, e reúne o currículo histórico e coletivo de seus fundadores no fortalecimento da cultura popular e inclusiva.",
     "nomeCurto": "Associação Arte para Todos",
     "romarioEmail": "fofoquynha@gmail.com",
     "romarioTiktok": "https://www.tiktok.com/@romariovictorio1",
@@ -2090,25 +2193,25 @@
   "frentesAtuais": [
     {
       "title": "Espetáculos Gratuitos (Editais, Emendas e Parcerias)",
-      "desc": "Circulação de espetáculos de circo e teatro com acesso gratuito e recursos de acessibilidade (Libras e audiodescrição em projetos contemplados) em escolas públicas, teatros, praças, APAE e CRAS, viabilizada por editais públicos, leis de incentivo, emendas parlamentares e parcerias."
+      "desc": "Circulação de espetáculos circenses e teatrais com acesso gratuito e recursos de acessibilidade (Libras e audiodescrição em projetos contemplados) em escolas públicas, teatros, praças, APAE e CRAS."
     },
     {
       "title": "Oficinas de Circo e Formação",
-      "desc": "Oficinas práticas e inclusivas de palhaçaria, perna de pau, bambolê, swing poi e jogos circenses (como o Projeto Brinkantes), realizadas gratuitamente por meio de editais, emendas e parcerias ou sob contratação."
+      "desc": "Oficinas práticas e inclusivas de palhaçaria, perna de pau, bambolê, swing poi e jogos circenses, realizadas gratuitamente por meio de editais, emendas e parcerias ou sob contratação."
     },
     {
       "title": "Shows e Oficinas Particulares / Privativas",
-      "desc": "Contratação direta da Trupe Chorelly & Cia para espetáculos cômicos, oficinas circenses e apresentações em escolas particulares, empresas, prefeituras, eventos comunitários e comemorações, com orçamento sob consulta."
+      "desc": "Contratação direta para espetáculos cômicos, oficinas circenses e apresentações em escolas particulares, empresas, prefeituras, eventos comunitários e comemorações, com orçamento sob consulta."
     }
   ],
   "trupe": {
     "nome": "Trupe Chorelly & Cia",
-    "subtitulo": "Trupe de circo e teatro · Certificada como Ponto de Cultura (Edital nº 05/2026: Cultura Viva)",
+    "subtitulo": "Trupe de circo e teatro · Certificada como Ponto de Cultura (Edital nº 05/2026 · Cultura Viva)",
     "resumo": "Fundada em outubro de 2014 em Muriaé/MG por Jeferson Leandro do Carmo (Palhaço Chorelly), a Trupe Chorelly & Cia atua com comicidade, circulação de espetáculos e formação de novos artistas. Realiza ações gratuitas viabilizadas por editais públicos, emendas parlamentares e parcerias, bem como shows e oficinas particulares/privativas sob contratação.",
     "citacao": "O circo não morre, ele se reinventa nas mãos de quem acredita no poder de um sorriso.",
     "autorCitacao": "Chorelly",
     "releaseCurto": "A Trupe Chorelly & Cia é uma trupe de circo e teatro de Muriaé (MG), fundada em 2014 por Jeferson Leandro do Carmo (Palhaço Chorelly) e certificada como Ponto de Cultura pelo Edital nº 05/2026 (Cultura Viva). Atua de forma itinerante com comicidade, circulação de espetáculos e oficinas circenses, executando ações gratuitas via editais públicos, emendas parlamentares e parcerias, além de apresentações e oficinas particulares sob contratação. Entre suas aprovações em editais estão o 1º lugar estadual no Edital FEC 08/2025: Minas em Cena (Picadeiro da Alegria) e o 4º lugar estadual na Lei Paulo Gustavo MG.",
-    "releaseLongo": "Fundada em outubro de 2014 em Muriaé (MG) por Jeferson Leandro do Carmo (Palhaço Chorelly: DRT 0007202/MG e DRT 0014395/MG), a Trupe Chorelly & Cia é uma trupe de circo e teatro certificada como Ponto de Cultura (Edital nº 05/2026: Cultura Viva) e articulada institucionalmente com a Associação Arte para Todos (Associação Movimento Cultural & Social Arte para Todos, CNPJ 63.312.820/0001-39, Utilidade Pública Municipal pela Lei nº 7.809/2026, com sede administrativa no Bairro Santa Terezinha, Muriaé/MG). Atua de forma itinerante em escolas públicas, teatros, APAE, CRAS, praças e distritos rurais de Muriaé e da Zona da Mata mineira, executando espetáculos e oficinas gratuitas por meio de editais públicos, leis de incentivo, emendas parlamentares e parcerias, além de atender escolas particulares, empresas, prefeituras e eventos sob contratação. Seu repertório reúne projetos executados e aprovados sob proponência de seus integrantes, Jeferson Leandro do Carmo (fundador da Trupe) e Romário da Silva Ferreira (integrante da Trupe, proponente em Pessoa Física de todas as edições do Projeto Brinkantes, do 2º Festival Circense Brinkantes, de As Aventuras de Fofoquynha e de Onde o Circo Faz Morada), nas Leis Alcyr Pires Vermelho, Aldir Blanc, Paulo Gustavo (4º lugar estadual), PNAB (municipal e estadual) e Fundo Estadual de Cultura (FEC) (1º lugar estadual em Minas em Cena 2025 com Picadeiro da Alegria e 1º lugar em Minas em Cena 2026 com A Praça é o Picadeiro)."
+    "releaseLongo": "Fundada em outubro de 2014 em Muriaé (MG) por Jeferson Leandro do Carmo (Palhaço Chorelly · DRT 0007202/MG e DRT 0014395/MG), a Trupe Chorelly & Cia é uma trupe de circo e teatro certificada como Ponto de Cultura (Edital nº 05/2026 · Cultura Viva) e articulada institucionalmente com a Associação Arte para Todos (Associação Movimento Cultural & Social Arte para Todos, CNPJ 63.312.820/0001-39, Utilidade Pública Municipal pela Lei nº 7.809/2026, com sede administrativa no Bairro Santa Terezinha, Muriaé/MG). Atua de forma itinerante em escolas públicas, teatros, APAE, CRAS, praças e distritos rurais de Muriaé e da Zona da Mata mineira, executando espetáculos e oficinas gratuitas por meio de editais públicos, leis de incentivo, emendas parlamentares e parcerias, além de atender escolas particulares, empresas, prefeituras e eventos sob contratação. Seu repertório reúne projetos executados e aprovados sob proponência de seus integrantes, Jeferson Leandro do Carmo e Romário da Silva Ferreira, nas Leis Alcyr Pires Vermelho, Aldir Blanc, Paulo Gustavo (4º lugar estadual), PNAB (municipal e estadual) e Fundo Estadual de Cultura, incluindo 1º lugar estadual em Minas em Cena 2025 (Picadeiro da Alegria) e 1º lugar em Minas em Cena 2026 (A Praça é o Picadeiro)."
   },
   "projetos": [
     {
@@ -2118,10 +2221,10 @@
       "eixo": "Espetáculos e Circulação",
       "status": "Realizado",
       "ano": "2026",
-      "edital": "Edital FEC 08/2025: Minas em Cena (1º Lugar Estadual · ID 2025.2508.0130)",
-      "resumo": "Espetáculo circense e teatral gratuito apresentado em 10 e 11 de setembro de 2026 em Muriaé, contemplado em 1º lugar no Edital FEC 08/2025: Minas em Cena.",
+      "edital": "Edital FEC 08/2025 · Minas em Cena (1º Lugar Estadual · ID 2025.2508.0130)",
+      "resumo": "Espetáculo circense e teatral gratuito apresentado em 10 e 11 de setembro de 2026 em Muriaé, contemplado em 1º lugar estadual no Edital FEC 08/2025 (Minas em Cena).",
       "detalhes": "Realizou três sessões gratuitas no Teatro Municipal Belmira Vilas Boas em 11/09/2026 (13h para rede municipal de ensino, 16h para idosos do CCI e 19h30 para o público geral) e apresentação de contrapartida em 10/09/2026 na Escola Municipal Gilberto José Tanus Braz, atendendo 226 pessoas. Projeto submetido como pessoa física por Jeferson Leandro do Carmo (fundador da Associação Arte para Todos), integrando o currículo artístico do coletivo Trupe Chorelly & Cia e de seus fundadores.",
-      "ficha": "Proponente (Pessoa Física (CPF)), Direção e Palhaço: Jeferson Leandro do Carmo (Palhaço Chorelly) · Elenco e Artistas: Romário da Silva Ferreira (Palhaço Fofoquynha), Palhaço Chicletão, Clown Marcos Almeida, Andrea de Oliveira Amaral (Mestre de Pista Tideia), Wantuil Oliveira da Cunha (Daru, Assistente de Pista) e Emilly (swing de lenço e swing flag) · Bailarinos: Regislayra, Romário, Kauê, Heitor e Wesley · Assistente de Apoio: Cláudia Rosângela Silva · Figurino e Cenografia: Célia Regina do Carmo Gomes · Som e Iluminação: Marcelo da Silva Santana e Fernando.",
+      "ficha": "Proponente (Pessoa Física, CPF), Direção e Palhaço: Jeferson Leandro do Carmo (Palhaço Chorelly) · Elenco e Artistas: Romário da Silva Ferreira (Palhaço Fofoquynha), Palhaço Chicletão, Clown Marcos Almeida, Andrea de Oliveira Amaral (Mestre de Pista Tideia), Wantuil Oliveira da Cunha (Daru, Assistente de Pista) e Emilly (swing de lenço e swing flag) · Bailarinos: Regislayra, Romário, Kauê, Heitor e Wesley · Assistente de Apoio: Cláudia Rosângela Silva · Figurino e Cenografia: Célia Regina do Carmo Gomes · Som e Iluminação: Marcelo da Silva Santana e Fernando.",
       "videoUrl": "https://www.youtube.com/@chorellyecia9756",
       "materias": [
         {
@@ -2137,67 +2240,67 @@
       "fotos": [
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-01.webp",
-          "caption": "Vista geral do teatro com elenco no palco e público na plateia"
+          "caption": "Vista geral do teatro com elenco no palco e público na plateia · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-02.webp",
-          "caption": "Apresentação circense com malabares com argolas no palco artista Marcos Almeida"
+          "caption": "Número circense com argolas no palco com o artista Marcos Almeida · Picadeiro da Alegria · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-03.webp",
-          "caption": "Interação cênica entre palhaço e apresentador no palco"
+          "caption": "Interação cênica entre palhaço e apresentador no palco · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-04.webp",
-          "caption": "Apresentação artística no palco com cenário circense swing de fitas Emilly"
+          "caption": "Apresentação artística de swing de fitas no palco com Emilly · Picadeiro da Alegria · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-05.webp",
-          "caption": "Número cênico com diabolo artista Marcos sob iluminação de palco"
+          "caption": "Número cênico com diabolô do artista Marcos Almeida sob iluminação de palco · Picadeiro da Alegria · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-06.webp",
-          "caption": "Cena de comicidade entre dois palhaços no palco com Chorelly e Chicletão"
+          "caption": "Cena de comicidade entre dois palhaços no palco com Chorelly e Chicletão · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-07.webp",
-          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Apresentação de dança com os bailarinos Regislayra, Romário, Kauê, Heitor e Wesley (Picadeiro da Alegria)"
+          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Apresentação de dança com os bailarinos Regislayra, Romário, Kauê, Heitor e Wesley (Picadeiro da Alegria) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-08.webp",
-          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Coreografia em cena com os bailarinos Regislayra, Romário, Kauê, Heitor e Wesley (Picadeiro da Alegria)"
+          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Coreografia em cena com os bailarinos Regislayra, Romário, Kauê, Heitor e Wesley (Picadeiro da Alegria) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-09.webp",
-          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Cena de palhaçaria com Palhaço Chorelly e Palhaço Chicletão (Picadeiro da Alegria)"
+          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Cena de palhaçaria com Palhaço Chorelly e Palhaço Chicletão (Picadeiro da Alegria) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-10.webp",
-          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Cena de comicidade com Palhaço Chorelly, Palhaço Chicletão e Clown Marcos Almeida (Picadeiro da Alegria)"
+          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Cena de comicidade com Palhaço Chorelly, Palhaço Chicletão e Clown Marcos Almeida (Picadeiro da Alegria) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-11.webp",
-          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Artista Emilly em apresentação de swing de lenço no palco (Picadeiro da Alegria)"
+          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Artista Emilly em apresentação de swing de lenço no palco (Picadeiro da Alegria) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-12.webp",
-          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Artista Emilly em apresentação de swing flag sob iluminação cênica (Picadeiro da Alegria)"
+          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Artista Emilly em apresentação de swing flag sob iluminação cênica (Picadeiro da Alegria) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-13.webp",
-          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Palhaço Fofoquynha (Romário da Silva Ferreira) em cena solo no palco (Picadeiro da Alegria)"
+          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Palhaço Fofoquynha (Romário da Silva Ferreira) em cena solo no palco (Picadeiro da Alegria) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-14.webp",
-          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Palhaço Fofoquynha e Wantuil (Daru, Assistente de Pista) em cena cômica no palco (Picadeiro da Alegria)"
+          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Palhaço Fofoquynha e Wantuil (Daru, Assistente de Pista) em cena cômica no palco (Picadeiro da Alegria) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-15.webp",
-          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Mestre de Pista Tideia, Palhaço Fofoquynha e Wantuil (Daru, Assistente de Pista) em cena (Picadeiro da Alegria)"
+          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Mestre de Pista Tideia, Palhaço Fofoquynha e Wantuil (Daru, Assistente de Pista) em cena (Picadeiro da Alegria) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/picadeiro-da-alegria/foto-16.webp",
-          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Assistente de Apoio Cláudia Rosângela Silva durante o espetáculo Picadeiro da Alegria"
+          "caption": "11/09/2026 · Teatro Municipal Belmira Vilas Boas (Muriaé/MG): Assistente de Apoio Cláudia Rosângela Silva durante o espetáculo Picadeiro da Alegria · Registro: Acervo do Projeto"
         }
       ]
     },
@@ -2208,8 +2311,8 @@
       "eixo": "Inclusão Social",
       "status": "Realizado",
       "ano": "2025",
-      "edital": "PNAB Edital 09/2024: Manutenção de Grupos, Espaços e Coletivos (ID 13030)",
-      "resumo": "Espetáculos gratuitos voltados à inclusão que atenderam mais de 800 pessoas em Muriaé, na APAE e na rede pública municipal.",
+      "edital": "PNAB Edital 09/2024 · Manutenção de Grupos, Espaços e Coletivos (ID 13030)",
+      "resumo": "Espetáculos gratuitos voltados à inclusão que atenderam mais de 800 pessoas em Muriaé, com sessões na APAE e na rede pública municipal.",
       "detalhes": "Em 25/11/2025 foram realizadas duas sessões gratuitas na APAE de Muriaé (manhã e tarde), atendendo mais de 600 pessoas entre educandos, familiares, professores e equipe técnica. Em 26/11/2025 o espetáculo realizou uma sessão na Escola Municipal Profª Terezinha Maria Oliveira Ribeiro (Terezinha Ribeiro de Carvalho), no Bairro São Cristóvão, atendendo mais de 250 pessoas.",
       "ficha": "Proponente, Direção e Palhaço Chorelly: Jeferson Leandro do Carmo · Elenco e Produção: Romário da Silva Ferreira (Palhaço Fofoquynha), Andrea de Oliveira Amaral (Mestre de Pista Tideia) e Cláudia Rosângela Silva · Fotografia e Vídeo: Elias Teixeira da Silva.",
       "videoUrl": "https://www.youtube.com/@chorellyecia9756",
@@ -2223,43 +2326,43 @@
       "fotos": [
         {
           "src": "./imagens/projetos/circo-da-inclusao/foto-01.webp",
-          "caption": "Elenco do Circo da Inclusão na APAE de Muriaé (da esq. para a dir.): Palhaço Fofoquynha (azul), Cláudia Rosângela Silva (vermelho), Mestre de Pista Tideia (Andrea de Oliveira Amaral) (verde) e Palhaço Chorelly (laranja)"
+          "caption": "Elenco do Circo da Inclusão na APAE de Muriaé (da esq. para a dir.): Palhaço Fofoquynha (de azul), Cláudia Rosângela Silva (de vermelho), Mestre de Pista Tideia (Andrea de Oliveira Amaral, de verde) e Palhaço Chorelly (de laranja) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/circo-da-inclusao/foto-02.webp",
-          "caption": "Palhaço Chorelly (Jeferson Leandro do Carmo) na condução do som e microfone durante a apresentação na APAE de Muriaé · Circo da Inclusão (2025)"
+          "caption": "Palhaço Chorelly (Jeferson Leandro do Carmo) na condução do som e microfone durante a apresentação na APAE de Muriaé · Circo da Inclusão (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/circo-da-inclusao/foto-03.webp",
-          "caption": "Público reunido na quadra da APAE de Muriaé para acompanhar as sessões gratuitas do projeto Circo da Inclusão (2025)"
+          "caption": "Público reunido na quadra da APAE de Muriaé para acompanhar as sessões gratuitas do projeto Circo da Inclusão (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/circo-da-inclusao/foto-04.webp",
-          "caption": "Vista geral do picadeiro e da plateia na quadra da APAE de Muriaé durante o espetáculo Circo da Inclusão (2025)"
+          "caption": "Vista geral do picadeiro e da plateia na quadra da APAE de Muriaé durante o espetáculo Circo da Inclusão (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/circo-da-inclusao/foto-05.webp",
-          "caption": "Palhaço Chorelly e Cláudia Rosângela Silva em momento de interação cênica com a plateia na APAE de Muriaé · Circo da Inclusão (2025)"
+          "caption": "Palhaço Chorelly e Cláudia Rosângela Silva em momento de interação cênica com a plateia na APAE de Muriaé · Circo da Inclusão (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/circo-da-inclusao/foto-06.webp",
-          "caption": "Cena de comicidade no picadeiro da APAE de Muriaé com Palhaço Chorelly, Cláudia Rosângela Silva e Mestre de Pista Tideia · Circo da Inclusão (2025)"
+          "caption": "Cena de comicidade no picadeiro da APAE de Muriaé com Palhaço Chorelly, Cláudia Rosângela Silva e Mestre de Pista Tideia · Circo da Inclusão (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/circo-da-inclusao/foto-07.webp",
-          "caption": "Diálogo cômico de Palhaço Chorelly e Cláudia Rosângela Silva com o público na APAE de Muriaé · Circo da Inclusão (2025)"
+          "caption": "Diálogo cômico de Palhaço Chorelly e Cláudia Rosângela Silva com o público na APAE de Muriaé · Circo da Inclusão (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/circo-da-inclusao/foto-08.webp",
-          "caption": "Participantes convidados ao picadeiro em número interativo com Cláudia Rosângela Silva, Palhaço Fofoquynha e Mestre de Pista Tideia na APAE de Muriaé"
+          "caption": "Participantes convidados ao picadeiro em número interativo com Cláudia Rosângela Silva, Palhaço Fofoquynha e Mestre de Pista Tideia na APAE de Muriaé · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/circo-da-inclusao/foto-09.webp",
-          "caption": "Registro coletivo de encerramento com o elenco (Mestre de Pista Tideia, Palhaço Fofoquynha, Cláudia Rosângela Silva e Palhaço Chorelly) e o público na APAE de Muriaé"
+          "caption": "Registro coletivo de encerramento com o elenco (Mestre de Pista Tideia, Palhaço Fofoquynha, Cláudia Rosângela Silva e Palhaço Chorelly) e o público na APAE de Muriaé · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/circo-da-inclusao/foto-10.webp",
-          "caption": "Sessão gratuita do Circo da Inclusão na Escola Municipal Profª Terezinha Maria Oliveira Ribeiro (Terezinha Ribeiro de Carvalho), Bairro São Cristóvão: Muriaé/MG (2025)"
+          "caption": "Sessão gratuita do Circo da Inclusão na Escola Municipal Profª Terezinha Maria Oliveira Ribeiro, Bairro São Cristóvão, Muriaé/MG (2025) · Registro: Acervo do Projeto"
         }
       ]
     },
@@ -2271,7 +2374,7 @@
       "status": "Realizado",
       "ano": "2025",
       "edital": "PNAB Edital nº 02/2024 Multilinguagens de Muriaé (1ª Edição)",
-      "resumo": "1ª edição das oficinas circenses gratuitas de 60 horas (palhaçaria, perna de pau, bambolê, swing poi e jogos circenses), realizada no CAIC sob proponência de pessoa física de Romário da Silva Ferreira.",
+      "resumo": "1ª edição das oficinas circenses gratuitas de 60 horas (palhaçaria, perna de pau, bambolê, swing poi e jogos circenses), realizada na E.M. Joaquim Ribeiro de Carvalho (CAIC).",
       "detalhes": "A 1ª edição ocorreu em julho e agosto de 2025 na E.M. Joaquim Ribeiro de Carvalho (CAIC), atendendo 84 participantes (69 alunos da escola e 15 da comunidade externa), sendo cerca de 30% com TEA, TDAH, Baixa Visão ou Deficiência Intelectual, com culminância em 12/08/2025. Projeto submetido como Pessoa Física (CPF) por Romário da Silva Ferreira (integrante da Trupe Chorelly & Cia e fundador da Associação Arte para Todos) e executado em conjunto com a equipe da Trupe. A Associação Arte para Todos não é a proponente jurídica deste edital. As novas edições aprovadas (CRAS Santa Terezinha e 2º Festival no CRAS do Porto / Teatro) possuem fichas dedicadas em \"Em Breve\".",
       "ficha": "Proponente e Coordenação: Romário da Silva Ferreira (Palhaço Fofoquynha) · Oficineiro Central: Jeferson Leandro do Carmo (Palhaço Chorelly) · Monitoria e Apoio: Andrea de Oliveira Amaral, Wantuil Oliveira da Cunha e voluntários.",
       "videoUrl": "https://www.youtube.com/@chorellyecia9756",
@@ -2285,43 +2388,43 @@
       "fotos": [
         {
           "src": "./imagens/projetos/projeto-brinkantes/foto-01.webp",
-          "caption": "Palhaço Chorelly (Jeferson Leandro do Carmo, oficineiro com figurino verde e amarelo) acompanhando crianças e jovens na vivência de perna de pau e bambolê · Projeto Brinkantes (2025)"
+          "caption": "Palhaço Chorelly (Jeferson Leandro do Carmo, oficineiro com figurino verde e amarelo) acompanhando crianças e jovens na vivência de perna de pau e bambolê · Projeto Brinkantes (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/projeto-brinkantes/foto-02.webp",
-          "caption": "Jeferson Leandro do Carmo (Palhaço Chorelly, camiseta rosa) orientando os participantes na abertura das atividades da oficina · Projeto Brinkantes (2025)"
+          "caption": "Jeferson Leandro do Carmo (Palhaço Chorelly, camiseta rosa) orientando os participantes na abertura das atividades da oficina · Projeto Brinkantes (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/projeto-brinkantes/foto-03.webp",
-          "caption": "Jeferson Leandro do Carmo (Palhaço Chorelly, camiseta azul) e Romário da Silva Ferreira (Palhaço Fofoquynha, camisa cinza) na coordenação da oficina com equipamentos circenses · Projeto Brinkantes (2025)"
+          "caption": "Jeferson Leandro do Carmo (Palhaço Chorelly, camiseta azul) e Romário da Silva Ferreira (Palhaço Fofoquynha, camisa cinza) na coordenação da oficina com equipamentos circenses · Projeto Brinkantes (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/projeto-brinkantes/foto-04.webp",
-          "caption": "Oficineiro Jeferson Leandro do Carmo (Palhaço Chorelly, camiseta rosa) auxiliando participante nos primeiros passos na perna de pau · Projeto Brinkantes (2025)"
+          "caption": "Oficineiro Jeferson Leandro do Carmo (Palhaço Chorelly, camiseta rosa) auxiliando participante nos primeiros passos na perna de pau · Projeto Brinkantes (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/projeto-brinkantes/foto-05.webp",
-          "caption": "Oficineiro Jeferson Leandro do Carmo (Palhaço Chorelly, camiseta amarela Brinkantes) acompanhando prática de equilíbrio na perna de pau alta · Projeto Brinkantes (2025)"
+          "caption": "Oficineiro Jeferson Leandro do Carmo (Palhaço Chorelly, camiseta amarela Brinkantes) acompanhando prática de equilíbrio na perna de pau alta · Projeto Brinkantes (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/projeto-brinkantes/foto-06.webp",
-          "caption": "Vivência coletiva de bambolê, pratos chineses e equipamentos circenses na quadra do CAIC · Projeto Brinkantes (2025)"
+          "caption": "Vivência coletiva de bambolê, pratos chineses e equipamentos circenses na quadra do CAIC · Projeto Brinkantes (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/projeto-brinkantes/foto-07.webp",
-          "caption": "Demonstração de malabares com fitas circenses (swing poi) usando colete do Projeto Brinkantes (2025)"
+          "caption": "Demonstração de swing poi com fitas circenses usando colete do Projeto Brinkantes (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/projeto-brinkantes/foto-08.webp",
-          "caption": "Equilíbrio de pratos chineses durante a oficina circense, com pernas de pau e bambolês preparados para a turma · Projeto Brinkantes (2025)"
+          "caption": "Equilíbrio de pratos chineses durante a oficina circense, com pernas de pau e bambolês preparados para a turma · Projeto Brinkantes (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/projeto-brinkantes/foto-09.webp",
-          "caption": "Participantes praticando movimentos com fitas circenses durante a oficina gratuita · Projeto Brinkantes (2025)"
+          "caption": "Participantes praticando movimentos com fitas circenses durante a oficina gratuita · Projeto Brinkantes (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/projeto-brinkantes/foto-10.webp",
-          "caption": "Participante exercitando equilíbrio e autonomia na perna de pau · Projeto Brinkantes (2025)"
+          "caption": "Participante exercitando equilíbrio e autonomia na perna de pau · Projeto Brinkantes (2025) · Registro: Acervo do Projeto"
         }
       ]
     },
@@ -2332,10 +2435,10 @@
       "eixo": "Espetáculos e Circulação",
       "status": "Realizado · 3ª Ed. Aprovada",
       "ano": "2023 a 2027",
-      "edital": "Lei Alcyr Pires Vermelho (01/2023) · Lei Paulo Gustavo (03/2024) · PNAB 2º Ciclo Muriaé (Edital 02/2026: 3ª Edição Circuito Rural)",
-      "resumo": "Espetáculo circense gratuito protagonizado por Romário da Silva Ferreira (Palhaço Fofoquynha), integrante da Trupe Chorelly & Cia, com propostas submetidas como Pessoa Física (CPF) e 3ª edição (Circuito Rural) aprovada no Edital PNAB nº 02/2026 de Muriaé.",
-      "detalhes": "Proposto como Pessoa Física (CPF) por Romário da Silva Ferreira (Palhaço Fofoquynha), integrante da Trupe Chorelly & Cia e fundador da Associação Arte para Todos, o espetáculo já realizou duas temporadas gratuitas em CRAS de bairros periféricos e distritos rurais de Muriaé/MG (2023 e 2024/2025), com direção artística e equipe da própria Trupe. A 3ª edição (Circuito Rural) foi aprovada no Chamamento Público nº 02/2026 da PNAB 2º Ciclo Muriaé (Área 2: Distritos e Comunidades Rurais), prevendo 4 apresentações gratuitas com vivência tátil após o espetáculo em escolas rurais (Novo Horizonte, Sofocó, Vermelho II e Divisório) entre fevereiro e março de 2027. A Associação Arte para Todos não é a proponente jurídica deste projeto.",
-      "ficha": "Proponente (Pessoa Física (CPF)) e Palhaço Fofoquynha: Romário da Silva Ferreira (integrante da Trupe Chorelly & Cia) · Direção Artística, Coordenação de Produção e Artista: Jeferson Leandro do Carmo (Palhaço Chorelly) · Mestre de Pista e Auxiliar de Produção: Andrea de Oliveira Amaral (Tideia) · Assistente de Pista e Auxiliar de Produção: Wantuil Oliveira da Cunha (Daru) · Fotografia e Design Gráfico: Elias Teixeira da Silva.",
+      "edital": "Lei Alcyr Pires Vermelho (01/2023) · Lei Paulo Gustavo (03/2024) · PNAB 2º Ciclo Muriaé (Edital 02/2026 · 3ª Edição Circuito Rural)",
+      "resumo": "Espetáculo circense gratuito em CRAS de bairros periféricos e distritos rurais de Muriaé/MG, com duas temporadas realizadas e 3ª edição (Circuito Rural) aprovada no Edital PNAB nº 02/2026.",
+      "detalhes": "Proposto como Pessoa Física (CPF) por Romário da Silva Ferreira (Palhaço Fofoquynha), integrante da Trupe Chorelly & Cia e fundador da Associação Arte para Todos, o espetáculo já realizou duas temporadas gratuitas em CRAS de bairros periféricos e distritos rurais de Muriaé/MG (2023 e 2024/2025), com direção artística e equipe da própria Trupe. A 3ª edição (Circuito Rural) foi aprovada no Chamamento Público nº 02/2026 da PNAB 2º Ciclo Muriaé (Área 2, Distritos e Comunidades Rurais), prevendo 4 apresentações gratuitas com vivência tátil após o espetáculo em escolas rurais (Novo Horizonte, Sofocó, Vermelho II e Divisório) entre fevereiro e março de 2027. A Associação Arte para Todos não é a proponente jurídica deste projeto.",
+      "ficha": "Proponente (Pessoa Física, CPF) e Palhaço Fofoquynha: Romário da Silva Ferreira (integrante da Trupe Chorelly & Cia) · Direção Artística, Coordenação de Produção e Artista: Jeferson Leandro do Carmo (Palhaço Chorelly) · Mestre de Pista e Auxiliar de Produção: Andrea de Oliveira Amaral (Tideia) · Assistente de Pista e Auxiliar de Produção: Wantuil Oliveira da Cunha (Daru) · Fotografia e Design Gráfico: Elias Teixeira da Silva.",
       "videoUrl": "https://www.instagram.com/fofoquynhaa/",
       "materias": [
         {
@@ -2355,43 +2458,43 @@
       "fotos": [
         {
           "src": "./imagens/projetos/aventuras-de-fofoquynha/foto-01.webp",
-          "caption": "As Aventuras de Fofoquynha · Apresentação gratuita em CRAS de Muriaé/MG: Palhaço Fofoquynha (Romário), equipe e convidados em cena diante da lona circense"
+          "caption": "As Aventuras de Fofoquynha · Apresentação gratuita em CRAS de Muriaé/MG: Palhaço Fofoquynha (Romário), equipe e convidados em cena diante da lona circense · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-de-fofoquynha/foto-02.webp",
-          "caption": "As Aventuras de Fofoquynha: Registro coletivo de encerramento no picadeiro com crianças, famílias e equipe da Trupe Chorelly & Cia em CRAS de Muriaé/MG"
+          "caption": "As Aventuras de Fofoquynha: Registro coletivo de encerramento no picadeiro com crianças, famílias e equipe da Trupe Chorelly & Cia em CRAS de Muriaé/MG · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-de-fofoquynha/foto-03.webp",
-          "caption": "As Aventuras de Fofoquynha: Palhaço Fofoquynha, equipe artística e comunidade ao lado do banner oficial na recepção do CRAS"
+          "caption": "As Aventuras de Fofoquynha: Palhaço Fofoquynha, equipe artística e comunidade ao lado do banner oficial na recepção do CRAS · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-de-fofoquynha/foto-04.webp",
-          "caption": "As Aventuras de Fofoquynha: Plateia reunida com crianças, adolescentes e famílias acompanhando a sessão gratuita no CRAS"
+          "caption": "As Aventuras de Fofoquynha: Plateia reunida com crianças, adolescentes e famílias acompanhando a sessão gratuita no CRAS · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-de-fofoquynha/foto-05.webp",
-          "caption": "As Aventuras de Fofoquynha: Palhaço Fofoquynha com turma de crianças e educadoras durante apresentação comunitária"
+          "caption": "As Aventuras de Fofoquynha: Palhaço Fofoquynha com turma de crianças e educadoras durante apresentação comunitária · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-de-fofoquynha/foto-06.webp",
-          "caption": "As Aventuras de Fofoquynha: Cena interativa no picadeiro diante do painel oficial com o público infantil atento à apresentação"
+          "caption": "As Aventuras de Fofoquynha: Cena interativa no picadeiro diante do painel oficial com o público infantil atento à apresentação · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-de-fofoquynha/foto-07.webp",
-          "caption": "As Aventuras de Fofoquynha: Foto coletiva com crianças, equipe do CRAS e elenco da Trupe Chorelly & Cia após o espetáculo gratuito"
+          "caption": "As Aventuras de Fofoquynha: Foto coletiva com crianças, equipe do CRAS e elenco da Trupe Chorelly & Cia após o espetáculo gratuito · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-de-fofoquynha/foto-08.webp",
-          "caption": "As Aventuras de Fofoquynha: Palhaço Fofoquynha (Romário da Silva Ferreira), Wantuil (Daru) e equipe diante do cenário oficial do projeto"
+          "caption": "As Aventuras de Fofoquynha: Palhaço Fofoquynha (Romário da Silva Ferreira), Wantuil (Daru) e equipe diante do cenário oficial do projeto · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-de-fofoquynha/foto-09.webp",
-          "caption": "As Aventuras de Fofoquynha: Dinâmica cômica e participação direta das crianças no tapete do picadeiro"
+          "caption": "As Aventuras de Fofoquynha: Dinâmica cômica e participação direta das crianças no tapete do picadeiro · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-de-fofoquynha/foto-10.webp",
-          "caption": "As Aventuras de Fofoquynha · Sessão gratuita em CRAS de distrito rural de Muriaé/MG (em parceria com o Desenvolvimento Social): Palhaço Fofoquynha em cena na quadra comunitária"
+          "caption": "As Aventuras de Fofoquynha · Sessão gratuita em CRAS de distrito rural de Muriaé/MG (em parceria com o Desenvolvimento Social): Palhaço Fofoquynha em cena na quadra comunitária · Registro: Acervo do Projeto"
         }
       ]
     },
@@ -2402,8 +2505,8 @@
       "eixo": "Espetáculos e Circulação",
       "status": "Realizado",
       "ano": "2025",
-      "edital": "Edital Estadual PNAB MG nº 10/2024: Circulação de Espetáculos",
-      "resumo": "Circulação regional gratuita e acessível da Trupe Chorelly & Cia em municípios da Zona da Mata mineira (São Geraldo, Laranjal e Palma), realizada em setembro de 2025 com apoio das prefeituras locais.",
+      "edital": "Edital Estadual PNAB MG nº 10/2024 · Circulação de Espetáculos",
+      "resumo": "Circulação regional gratuita e acessível em três municípios da Zona da Mata mineira (São Geraldo, Laranjal e Palma), realizada em setembro de 2025.",
       "detalhes": "Circulação realizada em setembro de 2025 em três municípios da Zona da Mata mineira, com apoio das prefeituras locais e cartas oficiais de agradecimento das Secretarias Municipais de Cultura:\n• 22 de setembro de 2025: Ginásio Poliesportivo Zizim Batalha, em São Geraldo/MG;\n• 23 de setembro de 2025: CEM Norberto Berno, em Laranjal/MG;\n• 24 de setembro de 2025: Quadra Poliesportiva da APAE, em Palma/MG.",
       "ficha": "Realização: Trupe Chorelly & Cia · Direção e Palhaço Chorelly: Jeferson Leandro do Carmo · Elenco e Produção: Romário da Silva Ferreira (Palhaço Fofoquynha), Andrea de Oliveira Amaral (Mestre de Pista Tideia) e equipe técnica · Parceria local com as Prefeituras e Secretarias de Cultura e Educação de São Geraldo, Laranjal e Palma.",
       "videoUrl": "https://www.youtube.com/@chorellyecia9756",
@@ -2412,43 +2515,43 @@
       "fotos": [
         {
           "src": "./imagens/projetos/aventuras-no-picadeiro/foto-01.webp",
-          "caption": "22/09/2025 · Ginásio Poliesportivo Zizim Batalha (São Geraldo/MG): Mestre de Pista Tideia, Palhaço Chorelly e Palhaço Fofoquynha em cena cômica diante da plateia (Aventuras no Picadeiro)"
+          "caption": "22/09/2025 · Ginásio Poliesportivo Zizim Batalha (São Geraldo/MG): Mestre de Pista Tideia, Palhaço Chorelly e Palhaço Fofoquynha em cena cômica diante da plateia (Aventuras no Picadeiro) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-no-picadeiro/foto-02.webp",
-          "caption": "22/09/2025 · Ginásio Poliesportivo Zizim Batalha (São Geraldo/MG): Palhaço Chorelly e Palhaço Fofoquynha conduzindo o espetáculo para o ginásio lotado (Aventuras no Picadeiro)"
+          "caption": "22/09/2025 · Ginásio Poliesportivo Zizim Batalha (São Geraldo/MG): Palhaço Chorelly e Palhaço Fofoquynha conduzindo o espetáculo para o ginásio lotado (Aventuras no Picadeiro) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-no-picadeiro/foto-03.webp",
-          "caption": "22/09/2025 · Ginásio Poliesportivo Zizim Batalha (São Geraldo/MG): Palhaço Chorelly interagindo de perto com os estudantes enquanto o elenco realiza número ao fundo (Aventuras no Picadeiro)"
+          "caption": "22/09/2025 · Ginásio Poliesportivo Zizim Batalha (São Geraldo/MG): Palhaço Chorelly interagindo de perto com os estudantes enquanto o elenco realiza número ao fundo (Aventuras no Picadeiro) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-no-picadeiro/foto-04.webp",
-          "caption": "22/09/2025 · Ginásio Poliesportivo Zizim Batalha (São Geraldo/MG): Registro panorâmico do público reunido na circulação Aventuras no Picadeiro (2025)"
+          "caption": "22/09/2025 · Ginásio Poliesportivo Zizim Batalha (São Geraldo/MG): Registro panorâmico do público reunido na circulação Aventuras no Picadeiro (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-no-picadeiro/foto-05.webp",
-          "caption": "23/09/2025 · CEM Norberto Berno (Laranjal/MG): Vista geral da quadra lotada de estudantes acompanhando o espetáculo Aventuras no Picadeiro (2025)"
+          "caption": "23/09/2025 · CEM Norberto Berno (Laranjal/MG): Vista geral da quadra lotada de estudantes acompanhando o espetáculo Aventuras no Picadeiro (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-no-picadeiro/foto-06.webp",
-          "caption": "23/09/2025 · CEM Norberto Berno (Laranjal/MG): Palhaço Chorelly e Mestre de Pista Tideia recebendo crianças no picadeiro em momento interativo · Aventuras no Picadeiro (2025)"
+          "caption": "23/09/2025 · CEM Norberto Berno (Laranjal/MG): Palhaço Chorelly e Mestre de Pista Tideia recebendo crianças no picadeiro em momento interativo · Aventuras no Picadeiro (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-no-picadeiro/foto-07.webp",
-          "caption": "23/09/2025 · CEM Norberto Berno (Laranjal/MG): Plateia reunida assistindo à apresentação gratuita da Trupe Chorelly & Cia · Aventuras no Picadeiro (2025)"
+          "caption": "23/09/2025 · CEM Norberto Berno (Laranjal/MG): Plateia reunida assistindo à apresentação gratuita da Trupe Chorelly & Cia · Aventuras no Picadeiro (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-no-picadeiro/foto-08.webp",
-          "caption": "24/09/2025 · Quadra Poliesportiva da APAE (Palma/MG): Palhaço Chorelly, Mestre de Pista Tideia e Palhaço Fofoquynha no picadeiro durante a circulação Aventuras no Picadeiro (2025)"
+          "caption": "24/09/2025 · Quadra Poliesportiva da APAE (Palma/MG): Palhaço Chorelly, Mestre de Pista Tideia e Palhaço Fofoquynha no picadeiro durante a circulação Aventuras no Picadeiro (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-no-picadeiro/foto-09.webp",
-          "caption": "24/09/2025 · Quadra Poliesportiva da APAE (Palma/MG): Vista da plateia e registro audiovisual do espetáculo gratuito da Trupe Chorelly & Cia · Aventuras no Picadeiro (2025)"
+          "caption": "24/09/2025 · Quadra Poliesportiva da APAE (Palma/MG): Vista da plateia e registro audiovisual do espetáculo gratuito da Trupe Chorelly & Cia · Aventuras no Picadeiro (2025) · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/aventuras-no-picadeiro/foto-10.webp",
-          "caption": "24/09/2025 · Quadra Poliesportiva da APAE (Palma/MG): Interação coletiva do Palhaço Chorelly com as crianças no picadeiro · Aventuras no Picadeiro (2025)"
+          "caption": "24/09/2025 · Quadra Poliesportiva da APAE (Palma/MG): Interação coletiva do Palhaço Chorelly com as crianças no picadeiro · Aventuras no Picadeiro (2025) · Registro: Acervo do Projeto"
         }
       ]
     },
@@ -2459,9 +2562,9 @@
       "eixo": "Espetáculos e Circulação",
       "status": "Realizado · 6ª Ed. Aprovada",
       "ano": "2020 a 2027",
-      "edital": "Lei Alcyr Pires Vermelho · Lei Aldir Blanc · Lei Paulo Gustavo (4º Lugar MG) · PNAB 2º Ciclo Muriaé (Edital 02/2026: 6ª Edição)",
-      "resumo": "Série de espetáculos gratuitos da Trupe Chorelly & Cia em escolas públicas, periferias, distritos rurais e cidades vizinhas, com a 6ª edição aprovada no Edital PNAB nº 02/2026 de Muriaé (Proponente PF: Jeferson Leandro do Carmo).",
-      "detalhes": "Série continuada da Trupe Chorelly & Cia com mais de 25 apresentações gratuitas realizadas entre 2020 e 2025 (alcançando o 4º lugar estadual na Lei Paulo Gustavo MG), sob proponência de Pessoa Física (CPF) de Jeferson Leandro do Carmo, fundador da Trupe. A 6ª edição foi aprovada no Chamamento Público nº 02/2026 da PNAB 2º Ciclo Muriaé (Área 1: Periferias), prevendo 3 apresentações gratuitas na Obra Unida Lar Ozanam, no Coletivo Diversidade Muriaé (Bairro Safira) e no Centro Cultural e Memorial Padre Thiago (Bairro Vale Verde) entre fevereiro e março de 2027. A Associação Arte para Todos não é a proponente jurídica deste projeto.",
+      "edital": "Lei Alcyr Pires Vermelho · Lei Aldir Blanc · Lei Paulo Gustavo (4º Lugar MG) · PNAB 2º Ciclo Muriaé (Edital 02/2026 · 6ª Edição)",
+      "resumo": "Série continuada de espetáculos gratuitos em escolas públicas, periferias, distritos rurais e cidades vizinhas, com mais de 25 apresentações realizadas e 6ª edição aprovada na PNAB 02/2026.",
+      "detalhes": "Série continuada da Trupe Chorelly & Cia com mais de 25 apresentações gratuitas realizadas entre 2020 e 2025 (alcançando o 4º lugar estadual na Lei Paulo Gustavo MG), sob proponência de Pessoa Física (CPF) de Jeferson Leandro do Carmo, fundador da Trupe. A 6ª edição foi aprovada no Chamamento Público nº 02/2026 da PNAB 2º Ciclo Muriaé (Área 1, Periferias), prevendo 3 apresentações gratuitas na Obra Unida Lar Ozanam, no Coletivo Diversidade Muriaé (Bairro Safira) e no Centro Cultural e Memorial Padre Thiago (Bairro Vale Verde) entre fevereiro e março de 2027. A Associação Arte para Todos não é a proponente jurídica deste projeto.",
       "ficha": "Direção e Palhaço: Jeferson Leandro do Carmo · Elenco e Produção: Romário da Silva Ferreira, Andrea de Oliveira Amaral, Cláudia Rosângela Silva · Fotografia e Vídeo: Elias Teixeira da Silva.",
       "videoUrl": "https://www.youtube.com/watch?v=_xx_6iL0d40",
       "materias": [
@@ -2482,43 +2585,43 @@
       "fotos": [
         {
           "src": "./imagens/projetos/show-do-chorelly/foto-01.webp",
-          "caption": "Show do Chorelly: Escola Municipal Profª Maria Quitéria Perez Schelb (Bairro Alterosa, Muriaé/MG) · Lei Municipal Alcyr Pires Vermelho"
+          "caption": "Show do Chorelly: Escola Municipal Profª Maria Quitéria Perez Schelb (Bairro Alterosa, Muriaé/MG) · Lei Municipal Alcyr Pires Vermelho · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/show-do-chorelly/foto-02.webp",
-          "caption": "Show do Chorelly · Escola Municipal Alzira Chaves Lacerda (Bairro Bom Pastor, Muriaé/MG): Palhaço Chorelly em apresentação para os estudantes · Lei Municipal Alcyr Pires Vermelho"
+          "caption": "Show do Chorelly · Escola Municipal Alzira Chaves Lacerda (Bairro Bom Pastor, Muriaé/MG): Palhaço Chorelly em apresentação para os estudantes · Lei Municipal Alcyr Pires Vermelho · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/show-do-chorelly/foto-03.webp",
-          "caption": "Show do Chorelly · Escola Municipal Profª Edmen Macedo Germano de Alvarenga (Bairro Dornelas II, Muriaé/MG): montagem do picadeiro e recepção das crianças · Lei Municipal Alcyr Pires Vermelho"
+          "caption": "Show do Chorelly · Escola Municipal Profª Edmen Macedo Germano de Alvarenga (Bairro Dornelas II, Muriaé/MG): montagem do picadeiro e recepção das crianças · Lei Municipal Alcyr Pires Vermelho · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/show-do-chorelly/foto-04.webp",
-          "caption": "Show do Chorelly · Escola Municipal Profª Elza Rogério (Bairro Gaspar, Muriaé/MG): bastidores e preparação da lona e figurinos pela Trupe Chorelly & Cia · Lei Municipal Alcyr Pires Vermelho"
+          "caption": "Show do Chorelly · Escola Municipal Profª Elza Rogério (Bairro Gaspar, Muriaé/MG): bastidores e preparação da lona e figurinos pela Trupe Chorelly & Cia · Lei Municipal Alcyr Pires Vermelho · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/show-do-chorelly/foto-05.webp",
-          "caption": "Show do Chorelly · Escola Municipal Maria do Carmo Cerqueira Castro (Bairro Joanópolis, Muriaé/MG): espetáculo gratuito no pátio da escola · Lei Municipal Alcyr Pires Vermelho"
+          "caption": "Show do Chorelly · Escola Municipal Maria do Carmo Cerqueira Castro (Bairro Joanópolis, Muriaé/MG): espetáculo gratuito no pátio da escola · Lei Municipal Alcyr Pires Vermelho · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/show-do-chorelly/foto-06.webp",
-          "caption": "Show do Chorelly · Escola Municipal Profª Maria Amélia Meireles Calais (Distrito de Belisário, Muriaé/MG): registro coletivo do elenco, educadores e estudantes · Lei Municipal Alcyr Pires Vermelho"
+          "caption": "Show do Chorelly · Escola Municipal Profª Maria Amélia Meireles Calais (Distrito de Belisário, Muriaé/MG): registro coletivo do elenco, educadores e estudantes · Lei Municipal Alcyr Pires Vermelho · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/show-do-chorelly/foto-07.webp",
-          "caption": "Show do Chorelly · Escola Municipal Antônio Fortini (Comunidade Rural São João do Glória, Muriaé/MG): Palhaço Chorelly em interação com os alunos · Lei Municipal Alcyr Pires Vermelho"
+          "caption": "Show do Chorelly · Escola Municipal Antônio Fortini (Comunidade Rural São João do Glória, Muriaé/MG): Palhaço Chorelly em interação com os alunos · Lei Municipal Alcyr Pires Vermelho · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/show-do-chorelly/foto-08.webp",
-          "caption": "Show do Chorelly · Escola Municipal Dejanira Passoni de Oliveira (Distrito de Macuco, Muriaé/MG): elenco da Trupe Chorelly & Cia com famílias e crianças no picadeiro · Lei Municipal Alcyr Pires Vermelho"
+          "caption": "Show do Chorelly · Escola Municipal Dejanira Passoni de Oliveira (Distrito de Macuco, Muriaé/MG): elenco da Trupe Chorelly & Cia com famílias e crianças no picadeiro · Lei Municipal Alcyr Pires Vermelho · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/show-do-chorelly/foto-09.webp",
-          "caption": "Show do Chorelly · Escola Municipal Sylla de Ururahy Macêdo (Distrito de Pirapanema, Muriaé/MG): estudantes, equipe escolar e Trupe Chorelly & Cia reunidos após a apresentação · Lei Municipal Alcyr Pires Vermelho"
+          "caption": "Show do Chorelly · Escola Municipal Sylla de Ururahy Macêdo (Distrito de Pirapanema, Muriaé/MG): estudantes, equipe escolar e Trupe Chorelly & Cia reunidos após a apresentação · Lei Municipal Alcyr Pires Vermelho · Registro: Acervo do Projeto"
         },
         {
           "src": "./imagens/projetos/show-do-chorelly/foto-10.webp",
-          "caption": "Show do Chorelly · Escola Municipal Ermyro Teixeira Siqueira (Distrito de Vermelho, Muriaé/MG): quadra cheia celebrando o espetáculo gratuito · Lei Municipal Alcyr Pires Vermelho"
+          "caption": "Show do Chorelly · Escola Municipal Ermyro Teixeira Siqueira (Distrito de Vermelho, Muriaé/MG): quadra cheia celebrando o espetáculo gratuito · Lei Municipal Alcyr Pires Vermelho · Registro: Acervo do Projeto"
         }
       ]
     },
@@ -2529,10 +2632,10 @@
       "eixo": "Espetáculos e Circulação",
       "status": "Em Breve",
       "ano": "2026 a 2027 (Aprovado)",
-      "edital": "Edital 01/2026: Lei Municipal de Incentivo à Cultura Alcyr Pires Vermelho (Muriaé/MG)",
-      "resumo": "Projeto aprovado na Lei Municipal de Incentivo à Cultura Alcyr Pires Vermelho (Edital 01/2026: Muriaé/MG), sob proponência de pessoa física de Jeferson Leandro do Carmo, levando espetáculos gratuitos para bairros de Muriaé.",
-      "detalhes": "Contemplado pela Lei Municipal de Incentivo à Cultura Alcyr Pires Vermelho (Edital 01/2026: FMC/FUNDARTE Muriaé), com proposta apresentada como pessoa física por Jeferson Leandro do Carmo (fundador da Associação Arte para Todos). Prevê apresentações gratuitas em quadras e bairros de Muriaé/MG (Santa Terezinha, Planalto, São Cristóvão e Barra), mantendo a gratuidade e a acessibilidade. A Associação Arte para Todos não é a proponente jurídica deste projeto; ele integra o portfólio e a caminhada coletiva de seus fundadores na Trupe Chorelly & Cia.",
-      "ficha": "Proponente (Pessoa Física (CPF)), Direção e Palhaço Chorelly: Jeferson Leandro do Carmo · Produção e Palhaço Fofoquynha: Romário da Silva Ferreira · Assistente de Pista e Auxiliar de Produção: Cláudia Rosângela Silva (Kakau) · Equipe técnica local.",
+      "edital": "Edital 01/2026 · Lei Municipal de Incentivo à Cultura Alcyr Pires Vermelho (Muriaé/MG)",
+      "resumo": "Projeto aprovado no Edital 01/2026 da Lei Municipal Alcyr Pires Vermelho, levando apresentações gratuitas para quadras e bairros de Muriaé/MG.",
+      "detalhes": "Contemplado pela Lei Municipal de Incentivo à Cultura Alcyr Pires Vermelho (Edital 01/2026 · FMC/FUNDARTE Muriaé), com proposta apresentada como pessoa física por Jeferson Leandro do Carmo (fundador da Associação Arte para Todos). Prevê apresentações gratuitas em quadras e bairros de Muriaé/MG (Santa Terezinha, Planalto, São Cristóvão e Barra), mantendo a gratuidade e a acessibilidade. A Associação Arte para Todos não é a proponente jurídica deste projeto; ele integra o portfólio e a caminhada coletiva de seus fundadores na Trupe Chorelly & Cia.",
+      "ficha": "Proponente (Pessoa Física, CPF), Direção e Palhaço Chorelly: Jeferson Leandro do Carmo · Produção e Palhaço Fofoquynha: Romário da Silva Ferreira · Assistente de Pista e Auxiliar de Produção: Cláudia Rosângela Silva (Kakau) · Equipe técnica local.",
       "videoUrl": "",
       "materias": [],
       "logo": "./imagens/projetos/trupe-no-bairro-2027/logo.webp",
@@ -2551,10 +2654,10 @@
       "eixo": "Inclusão Social",
       "status": "Em Breve",
       "ano": "2026 a 2027 (Aprovado)",
-      "edital": "Edital Estadual PNAB MG nº 04/2026: Execução Cultural (SECULT/MG)",
-      "resumo": "Projeto de manutenção e fortalecimento da estrutura itinerante da Trupe Chorelly & Cia, aprovado no Edital Estadual PNAB MG nº 04/2026 sob proponência de pessoa física de Jeferson Leandro do Carmo.",
-      "detalhes": "Aprovado no Edital de Chamamento Público Estadual PNAB MG nº 04/2026 (Política Nacional Aldir Blanc: SECULT/MG), com proposta apresentada como pessoa física por Jeferson Leandro do Carmo (fundador da Associação Arte para Todos). O projeto viabiliza a manutenção contínua da estrutura itinerante da Trupe Chorelly & Cia: figurinos, cenografia, acervo circense, equipamentos técnicos e ações inclusivas gratuitas. A Associação Arte para Todos não é a proponente jurídica deste edital; o trabalho compõe o currículo coletivo de seus fundadores.",
-      "ficha": "Proponente (Pessoa Física (CPF)), Direção e Palhaço Chorelly: Jeferson Leandro do Carmo · Equipe artística, técnica e de produção da Trupe Chorelly & Cia.",
+      "edital": "Edital Estadual PNAB MG nº 04/2026 · Execução Cultural (SECULT/MG)",
+      "resumo": "Projeto aprovado no Edital Estadual PNAB MG nº 04/2026 voltado à manutenção de figurinos, cenografia, estrutura itinerante e ações inclusivas gratuitas.",
+      "detalhes": "Aprovado no Edital de Chamamento Público Estadual PNAB MG nº 04/2026 (Política Nacional Aldir Blanc · SECULT/MG), com proposta apresentada como pessoa física por Jeferson Leandro do Carmo (fundador da Associação Arte para Todos). O projeto viabiliza a manutenção contínua da estrutura itinerante da Trupe Chorelly & Cia: figurinos, cenografia, acervo circense, equipamentos técnicos e ações inclusivas gratuitas. A Associação Arte para Todos não é a proponente jurídica deste edital; o trabalho compõe o currículo coletivo de seus fundadores.",
+      "ficha": "Proponente (Pessoa Física, CPF), Direção e Palhaço Chorelly: Jeferson Leandro do Carmo · Equipe artística, técnica e de produção da Trupe Chorelly & Cia.",
       "videoUrl": "",
       "materias": [],
       "logo": "",
@@ -2573,17 +2676,17 @@
       "eixo": "Oficinas e Formação",
       "status": "Em Breve",
       "ano": "2027 (Aprovado)",
-      "edital": "Edital 01/2026: Lei Municipal de Incentivo à Cultura Alcyr Pires Vermelho (Muriaé/MG)",
-      "resumo": "Oficinas formativas gratuitas de artes circenses (120h) e apresentação de culminância no Bairro Santa Terezinha, no CRAS / Centro Social Urbano (CSU), aprovadas pelo Município de Muriaé via Lei Alcyr Pires Vermelho (Edital 01/2026).",
+      "edital": "Edital 01/2026 · Lei Municipal de Incentivo à Cultura Alcyr Pires Vermelho (Muriaé/MG)",
+      "resumo": "120 horas de oficinas formativas gratuitas de artes circenses e culminância aberta à comunidade no CRAS / Centro Social Urbano (Bairro Santa Terezinha), aprovadas na Lei Alcyr Pires Vermelho.",
       "detalhes": "Projeto aprovado pelo Município de Muriaé por meio do Edital nº 01/2026 da Lei Municipal de Incentivo à Cultura Alcyr Pires Vermelho (FMC/FUNDARTE), submetido como Pessoa Física (CPF) por Romário da Silva Ferreira, integrante da Trupe Chorelly & Cia e fundador da Associação Arte para Todos. Oferece 120 horas de oficinas formativas gratuitas de circo (equilíbrio, bambolê, swing poi, palhaçaria e expressão corporal para 40 alunos divididos em dois turnos) e culminância aberta à comunidade no CRAS / Centro Social Urbano (CSU) do Bairro Santa Terezinha, em Muriaé/MG, com equipe da Trupe Chorelly & Cia. A Associação Arte para Todos não é a proponente jurídica deste edital.",
-      "ficha": "Proponente (Pessoa Física (CPF)), Produtor Cultural e Monitor: Romário da Silva Ferreira (Palhaço Fofoquynha) · Oficineiro Central e Curador: Jeferson Leandro do Carmo (Palhaço Chorelly) · Monitora: Andrea de Oliveira Amaral (Tideia) · Auxiliar de Oficineiro: Wantuil Oliveira da Cunha (Daru) · Fotografia e Design: Elias Teixeira da Silva.",
+      "ficha": "Proponente (Pessoa Física, CPF), Produtor Cultural e Monitor: Romário da Silva Ferreira (Palhaço Fofoquynha) · Oficineiro Central e Curador: Jeferson Leandro do Carmo (Palhaço Chorelly) · Monitora: Andrea de Oliveira Amaral (Tideia) · Auxiliar de Oficineiro: Wantuil Oliveira da Cunha (Daru) · Fotografia e Design: Elias Teixeira da Silva.",
       "videoUrl": "",
       "materias": [],
       "logo": "",
       "fotos": [
         {
           "src": "./imagens/projetos/brinkantes-santa-terezinha/em-breve.webp",
-          "caption": "Em breve · Projeto Brinkantes · Oficinas Formativas e Culminância no CRAS / Centro Social Urbano (Bairro Santa Terezinha: Muriaé/MG) · Edital 01/2026 Lei Alcyr Pires Vermelho",
+          "caption": "Em breve · Projeto Brinkantes · Oficinas Formativas e Culminância no CRAS / Centro Social Urbano (Bairro Santa Terezinha, Muriaé/MG) · Edital 01/2026 Lei Alcyr Pires Vermelho",
           "isPlaceholder": true
         }
       ]
@@ -2595,10 +2698,10 @@
       "eixo": "Oficinas e Formação",
       "status": "Em Breve",
       "ano": "2027 (Aprovado)",
-      "edital": "Edital Estadual PNAB MG nº 04/2026: Execução Cultural (Categoria 3 · Subcategoria 3.4: Mostras e Festivais de Circo: SECULT/MG)",
-      "resumo": "2ª edição do Festival Circense Brinkantes aprovada no Edital Estadual PNAB MG nº 04/2026 (Categoria 3: Mostras e Festivais de Circo), com ações formativas gratuitas no CRAS do Bairro do Porto e culminância no Teatro Municipal Belmira Vilas Boas.",
-      "detalhes": "Projeto aprovado no Edital de Chamamento Público Estadual PNAB MG nº 04/2026: Execução Cultural (Categoria 3: Mostras, Festivais e Encontros · Subcategoria 3.4: Mostras e Festivais de Circo: SECULT/MG), submetido como Pessoa Física (CPF) por Romário da Silva Ferreira, integrante da Trupe Chorelly & Cia e fundador da Associação Arte para Todos. Contempla ações formativas gratuitas no CRAS do Bairro do Porto (60h para 4 turmas / 108 alunos), cortejo cultural, exposição, roda de conversa e espetáculo de culminância no Teatro Municipal Belmira Vilas Boas, em Muriaé/MG, com curadoria e equipe da Trupe Chorelly & Cia. A Associação Arte para Todos não é a proponente jurídica deste edital.",
-      "ficha": "Proponente (Pessoa Física (CPF)), Oficineiro e Monitor: Romário da Silva Ferreira (Palhaço Fofoquynha) · Curador e Oficineiro Central: Jeferson Leandro do Carmo (Palhaço Chorelly) · Monitora: Andrea de Oliveira Amaral (Tideia) · Captação de Imagens e Vídeos: Elias Teixeira da Silva.",
+      "edital": "Edital Estadual PNAB MG nº 04/2026 · Execução Cultural (Categoria 3 · Subcategoria 3.4 · Mostras e Festivais de Circo · SECULT/MG)",
+      "resumo": "2ª edição do Festival Circense Brinkantes aprovada no Edital Estadual PNAB MG nº 04/2026 (Cat. 3.4), com ações formativas no CRAS do Porto e culminância no Teatro Municipal Belmira Vilas Boas.",
+      "detalhes": "Projeto aprovado no Edital de Chamamento Público Estadual PNAB MG nº 04/2026 · Execução Cultural (Categoria 3: Mostras, Festivais e Encontros · Subcategoria 3.4: Mostras e Festivais de Circo · SECULT/MG), submetido como Pessoa Física (CPF) por Romário da Silva Ferreira, integrante da Trupe Chorelly & Cia e fundador da Associação Arte para Todos. Contempla ações formativas gratuitas no CRAS do Bairro do Porto (60h para 4 turmas / 108 alunos), cortejo cultural, exposição, roda de conversa e espetáculo de culminância no Teatro Municipal Belmira Vilas Boas, em Muriaé/MG, com curadoria e equipe da Trupe Chorelly & Cia. A Associação Arte para Todos não é a proponente jurídica deste edital.",
+      "ficha": "Proponente (Pessoa Física, CPF), Oficineiro e Monitor: Romário da Silva Ferreira (Palhaço Fofoquynha) · Curador e Oficineiro Central: Jeferson Leandro do Carmo (Palhaço Chorelly) · Monitora: Andrea de Oliveira Amaral (Tideia) · Captação de Imagens e Vídeos: Elias Teixeira da Silva.",
       "videoUrl": "",
       "materias": [],
       "logo": "",
@@ -2617,17 +2720,17 @@
       "eixo": "Espetáculos e Circulação",
       "status": "Em Breve",
       "ano": "2027 (Aprovado)",
-      "edital": "Edital FEC 09/2026: Circula Minas (6º Lugar Estadual)",
-      "resumo": "Projeto aprovado em 6º lugar estadual no Edital FEC 09/2026: Circula Minas (SECULT/MG), sob proponência de pessoa física de Romário da Silva Ferreira, levando um circuito rural gratuito para Barão do Monte Alto/MG e seus distritos.",
+      "edital": "Edital FEC 09/2026 · Circula Minas (6º Lugar Estadual)",
+      "resumo": "Circuito rural gratuito aprovado em 6º lugar estadual no Edital FEC 09/2026 (Circula Minas), com apresentações em Barão do Monte Alto/MG e contrapartida em Muriaé.",
       "detalhes": "Contemplado em 6º lugar estadual pelo Fundo Estadual de Cultura de Minas Gerais: Edital FEC 09/2026 (Circula Minas · Protocolo 2026.2609.0260), submetido como Pessoa Física (CPF) por Romário da Silva Ferreira, integrante da Trupe Chorelly & Cia e fundador da Associação Arte para Todos. Prevê 4 apresentações gratuitas em escolas municipais de Barão do Monte Alto/MG e oficina + roda de conversa de contrapartida em Muriaé/MG, com direção artística e equipe da Trupe Chorelly & Cia. A Associação Arte para Todos não é a proponente jurídica deste edital.",
-      "ficha": "Proponente (Pessoa Física (CPF)), Coordenação Geral e Palhaço Fofoquynha: Romário da Silva Ferreira · Direção Artística e Atuação: Jeferson Leandro do Carmo (Palhaço Chorelly) · Mestre de Pista e Assistência de Produção: Andrea de Oliveira Amaral (Tideia) · Gestão Executiva: Mariah Freitas e Menezes.",
+      "ficha": "Proponente (Pessoa Física, CPF), Coordenação Geral e Palhaço Fofoquynha: Romário da Silva Ferreira · Direção Artística e Atuação: Jeferson Leandro do Carmo (Palhaço Chorelly) · Mestre de Pista e Assistência de Produção: Andrea de Oliveira Amaral (Tideia) · Gestão Executiva: Mariah Freitas e Menezes.",
       "videoUrl": "",
       "materias": [],
       "logo": "",
       "fotos": [
         {
           "src": "./imagens/projetos/onde-o-circo-faz-morada/em-breve.webp",
-          "caption": "Em breve · Onde o Circo Faz Morada · Circuito Rural em Barão do Monte Alto/MG e distritos (6º lugar no Edital FEC 09/2026: Circula Minas)",
+          "caption": "Em breve · Onde o Circo Faz Morada · Circuito Rural em Barão do Monte Alto/MG e Muriaé (6º lugar no Edital FEC 09/2026 · Circula Minas)",
           "isPlaceholder": true
         }
       ]
@@ -2639,8 +2742,8 @@
       "eixo": "Espetáculos e Circulação",
       "status": "Em Breve",
       "ano": "2027 (Aprovado)",
-      "edital": "Edital FEC 08/2026: Minas em Cena / Palco Minas (1º Lugar Estadual · Prot. 2026.2608.0096)",
-      "resumo": "Projeto aprovado em 1º lugar estadual no Edital FEC 08/2026: Minas em Cena (SECULT/MG), voltado à estruturação e fortalecimento da Trupe Chorelly & Cia, com espetáculo gratuito, 2 oficinas e roda de conversa em Patrocínio do Muriaé/MG.",
+      "edital": "Edital FEC 08/2026 · Minas em Cena / Palco Minas (1º Lugar Estadual · Prot. 2026.2608.0096)",
+      "resumo": "Projeto aprovado em 1º lugar estadual no Edital FEC 08/2026 (Minas em Cena), prevendo estruturação técnica, espetáculo gratuito, duas oficinas e roda de conversa em Patrocínio do Muriaé/MG.",
       "detalhes": "Contemplado em 1º lugar estadual pelo Fundo Estadual de Cultura de Minas Gerais: Edital FEC 08/2026 (Minas em Cena / Palco Minas · Protocolo 2026.2608.0096), com foco na estruturação, manutenção de figurinos/acervo, ensaios e fortalecimento da Trupe Chorelly & Cia (constituindo a exceção entre as propostas individuais em CPF de seu fundador Jeferson Leandro do Carmo). A cidade contemplada é Patrocínio do Muriaé/MG, que receberá espetáculo gratuito na Praça Getúlio Vargas, duas oficinas de iniciação circense e roda de conversa. A Associação Arte para Todos não é a proponente jurídica deste edital.",
       "ficha": "Coordenação Geral, Direção Artística e Palhaço Chorelly: Jeferson Leandro do Carmo (Trupe Chorelly & Cia, exceção às inscrições individuais em CPF) · Produção Cultural, Atuação e Monitoria: Romário da Silva Ferreira (Palhaço Fofoquynha) · Mestre de Pista e Assistência de Produção: Andrea de Oliveira Amaral (Tideia) · Gestão Executiva e Administrativa: Mariah Freitas e Menezes.",
       "videoUrl": "",
@@ -2649,7 +2752,7 @@
       "fotos": [
         {
           "src": "./imagens/projetos/a-praca-e-o-picadeiro/em-breve.webp",
-          "caption": "Em breve · A Praça é o Picadeiro · Estruturação da Trupe Chorelly & Cia, espetáculo gratuito e oficinas em Patrocínio do Muriaé/MG (1º lugar no Edital FEC 08/2026: Minas em Cena)",
+          "caption": "Em breve · A Praça é o Picadeiro · Espetáculo gratuito e oficinas em Patrocínio do Muriaé/MG (1º lugar no Edital FEC 08/2026 · Minas em Cena)",
           "isPlaceholder": true
         }
       ]
@@ -2665,7 +2768,7 @@
       "area": "Diretoria & Artístico",
       "drt": "DRT 0007202/MG e DRT 0014395/MG · Conselho de Cultura",
       "resumo": "Artista circense, palhaço, diretor, produtor cultural, graduando em Licenciatura em Teatro (UniCesumar) e Mestre da Cultura Popular (FUNDARTE/2026), com 26 anos de atuação contínua desde 2000. Fundador da Trupe Chorelly & Cia (2014), Presidente da Associação Arte para Todos e membro do Conselho Municipal de Políticas Culturais de Muriaé.",
-      "bioCompleta": "Trajetória e Cultura Popular (desde 2000, com 26 anos contínuos): Jeferson Leandro do Carmo, conhecido artisticamente como Palhaço Chorelly, atua continuamente em Minas Gerais desde 2000 na interseção entre a cultura popular tradicional, a palhaçaria clássica e o circo e teatro. Consagrado palhaço de Folia de Reis em 24/12/2000 e mestre folião desde 2002, mantém viva essa manifestação até hoje, além de trajetória em quadrilha de salão e escolas de samba (intérprete de samba na Unidos do São Joaquim e homenageado como Destaque do Carnaval 2023 pela Unidos do Santa Terezinha).\nCircos de Lona e Trupe Chorelly & Cia: Construiu sua formação prática na tradição do circo popular com atuação em circos de lona tradicionais, entre eles Richard Circus (2005 a 2016), Circo Troy, Circo Belga, Circo Wolver e Circo Pantanal, levando espetáculos a diversos municípios mineiros. Em outubro de 2014 fundou a Trupe Chorelly & Cia, trupe de circo e teatro certificada como Ponto de Cultura (Edital nº 05/2026: Cultura Viva), voltada à comicidade, circulação de espetáculos e formação de novos artistas.\nGestão Institucional, Conselho e Formação: Presidente da Associação Arte para Todos (CNPJ 63.312.820/0001-39, Utilidade Pública Municipal pela Lei nº 7.809/2026), graduando em Licenciatura em Teatro (UniCesumar, início em 2026) e membro atual do Conselho Municipal de Políticas Culturais de Muriaé (cadeira de Artes Cênicas / Manifestação Circense e Tradicional). Detentor dos registros profissionais DRT 0007202/MG e DRT 0014395/MG (Palhaço, Diretor, Técnico em Espetáculo e Mestre de Pista).\nPrincipais Projetos e Aprovações em Editais:\n• Circulando Sob Lona (2008 a 2016): oficineiro e palhaço em projeto aprovado pelo Cena Minas e pela Lei Municipal Alcyr Pires Vermelho.\n• Chorelly: Alegria Pura (2018): primeira montagem autoral no Teatro Municipal Belmira Vilas Boas (direção e produção).\n• Show do Chorelly & Cia (2021 a 2025): circulação gratuita financiada pelo Fundo Municipal de Cultura e pela Lei Paulo Gustavo (4º lugar estadual em Minas Gerais).\n• Circo da Inclusão: A Magia de Chorelly em Movimento (PNAB 2024/2025): mais de 800 pessoas atendidas em Muriaé, incluindo APAE Muriaé e rede pública.\n• Aventuras no Picadeiro (PNAB Estadual MG nº 10/2024): circulação gratuita e acessível por São Geraldo, Laranjal e Palma.\n• Circuito Conexão Periferia (PNAB Municipal): apresentações em distritos rurais e escolas públicas de Muriaé.\n• Picadeiro da Alegria (2025 a 2026): 1º lugar estadual em Minas Gerais no Edital FEC 08/2025: Minas em Cena.\nDireção, Formação de Artistas e Ação Social: Atuou como diretor artístico de As Aventuras de Fofoquynha (2023 a 2025, espetáculo proposto como Pessoa Física por Romário da Silva Ferreira) e oficineiro central do Projeto Brinkantes (PNAB Multilinguagens, 2025), conduzindo oficinas gratuitas de palhaçaria, perna de pau, bambolê, swing poi e iniciação circense, além da formação do Palhaço Fofoquynha e mentoria em produção cultural. Realiza ações filantrópicas e recreativas na APAE Muriaé, Casa de Apoio da Fundação Cristiano Varela (Hospital do Câncer de Muriaé), Lar Ozanan, Casa Lar, CRAS, Festa da Criança no Horto Florestal (desde 2013), projeto Prazer em Conhecer, Prazer em Ler (Biblioteca Municipal, 2016), Família na Praça (2022), Virada Cultural (2022), Feira Evaldo Calcagno (2022), lançamento do livro sobre Domingos Montagner (2022) e 13º Encontro Internacional de Palhaços em Mariana/MG (2025).\nReconhecimento Institucional: Reconhecido como Mestre da Cultura Popular pela FUNDARTE (03/03/2026), com cartas de reconhecimento da Secretaria Municipal de Educação de Muriaé, APAE Muriaé, Cia Richard Circus e Prefeituras de São Geraldo, Laranjal e Palma.",
+      "bioCompleta": "Trajetória e Cultura Popular (desde 2000, com 26 anos contínuos): Jeferson Leandro do Carmo, conhecido artisticamente como Palhaço Chorelly, atua continuamente em Minas Gerais desde 2000 na interseção entre a cultura popular tradicional, a palhaçaria clássica, o circo e o teatro. Consagrado palhaço de Folia de Reis em 24/12/2000 e mestre folião desde 2002, mantém viva essa manifestação até hoje, além de trajetória em quadrilha de salão e escolas de samba (intérprete de samba na Unidos do São Joaquim e homenageado como Destaque do Carnaval 2023 pela Unidos do Santa Terezinha).\nCircos de Lona e Trupe Chorelly & Cia: Construiu sua formação prática na tradição do circo popular com atuação em circos de lona tradicionais, entre eles Richard Circus (2005 a 2016), Circo Troy, Circo Belga, Circo Wolver e Circo Pantanal, levando espetáculos a diversos municípios mineiros. Em outubro de 2014 fundou a Trupe Chorelly & Cia, trupe de circo e teatro certificada como Ponto de Cultura (Edital nº 05/2026: Cultura Viva), voltada à comicidade, circulação de espetáculos e formação de novos artistas.\nGestão Institucional, Conselho e Formação: Presidente da Associação Arte para Todos (CNPJ 63.312.820/0001-39, Utilidade Pública Municipal pela Lei nº 7.809/2026), graduando em Licenciatura em Teatro (UniCesumar, início em 2026) e membro atual do Conselho Municipal de Políticas Culturais de Muriaé (cadeira de Artes Cênicas / Manifestação Circense e Tradicional). Detentor dos registros profissionais DRT 0007202/MG e DRT 0014395/MG (Palhaço, Diretor, Técnico em Espetáculo e Mestre de Pista).\nPrincipais Projetos e Aprovações em Editais:\n• Circulando Sob Lona (2008 a 2016): oficineiro e palhaço em projeto aprovado pelo Cena Minas e pela Lei Municipal Alcyr Pires Vermelho.\n• Chorelly: Alegria Pura (2018): primeira montagem autoral no Teatro Municipal Belmira Vilas Boas (direção e produção).\n• Show do Chorelly & Cia (2021 a 2025): circulação gratuita financiada pelo Fundo Municipal de Cultura e pela Lei Paulo Gustavo (4º lugar estadual em Minas Gerais).\n• Circo da Inclusão: A Magia de Chorelly em Movimento (PNAB 2024/2025): mais de 800 pessoas atendidas em Muriaé, incluindo APAE Muriaé e rede pública.\n• Aventuras no Picadeiro (PNAB Estadual MG nº 10/2024): circulação gratuita e acessível por São Geraldo, Laranjal e Palma.\n• Circuito Conexão Periferia (PNAB Municipal): apresentações em distritos rurais e escolas públicas de Muriaé.\n• Picadeiro da Alegria (2025 a 2026): 1º lugar estadual em Minas Gerais no Edital FEC 08/2025: Minas em Cena.\nDireção, Formação de Artistas e Ação Social: Atuou como diretor artístico de As Aventuras de Fofoquynha (2023 a 2025, espetáculo proposto como Pessoa Física por Romário da Silva Ferreira) e oficineiro central do Projeto Brinkantes (PNAB Multilinguagens, 2025), conduzindo oficinas gratuitas de palhaçaria, perna de pau, bambolê, swing poi e iniciação circense, além da formação do Palhaço Fofoquynha e mentoria em produção cultural. Realiza ações filantrópicas e recreativas na APAE Muriaé, Casa de Apoio da Fundação Cristiano Varela (Hospital do Câncer de Muriaé), Lar Ozanan, Casa Lar, CRAS, Festa da Criança no Horto Florestal (desde 2013), projeto Prazer em Conhecer, Prazer em Ler (Biblioteca Municipal, 2016), Família na Praça (2022), Virada Cultural (2022), Feira Evaldo Calcagno (2022), lançamento do livro sobre Domingos Montagner (2022) e 13º Encontro Internacional de Palhaços em Mariana/MG (2025).\nReconhecimento Institucional: Reconhecido como Mestre da Cultura Popular pela FUNDARTE (03/03/2026), com cartas de reconhecimento da Secretaria Municipal de Educação de Muriaé, APAE Muriaé, Cia Richard Circus e Prefeituras de São Geraldo, Laranjal e Palma.",
       "foto": "./imagens/equipe/jeferson.webp",
       "telefone": "(32) 98810 9756",
       "whatsapp": "5532988109756",
@@ -3180,27 +3283,6 @@
       "entrada": "Gratuita"
     },
     {
-      "id": "ag-trupe-bairro",
-      "data": "Em breve · 2027",
-      "titulo": "A Trupe no Bairro (Edital 01/2026 · Lei Alcyr Pires Vermelho)",
-      "local": "Quadras e bairros de Muriaé/MG (Santa Terezinha, Planalto, São Cristóvão e Barra)",
-      "entrada": "Gratuita"
-    },
-    {
-      "id": "ag-manutencao",
-      "data": "Em breve · 2026 a 2027",
-      "titulo": "Circo da Inclusão · Manutenção da Trupe Itinerante de Chorelly (PNAB MG 04/2026)",
-      "local": "Manutenção da estrutura itinerante e ações inclusivas · Muriaé/MG",
-      "entrada": "Gratuita"
-    },
-    {
-      "id": "ag-brink-st",
-      "data": "Mar a Jun/2027",
-      "titulo": "Projeto Brinkantes · Oficinas Formativas e Culminância (Lei Alcyr Pires Vermelho 01/2026)",
-      "local": "CRAS / Centro Social Urbano (CSU) · Bairro Santa Terezinha, Muriaé/MG",
-      "entrada": "Gratuita"
-    },
-    {
       "id": "ag-fest-brink-2",
       "data": "Fev a Jun/2027",
       "titulo": "2º Festival Circense Brinkantes (Edital Estadual PNAB MG 04/2026 · Cat. 3.4)",
@@ -3215,10 +3297,10 @@
       "entrada": "Gratuita"
     },
     {
-      "id": "ag-fec-praca",
-      "data": "Nov/2027",
-      "titulo": "A Praça é o Picadeiro (1º lugar FEC 08/2026 · Minas em Cena)",
-      "local": "Praça Getúlio Vargas · Patrocínio do Muriaé/MG (Espetáculo gratuito, 2 oficinas e roda)",
+      "id": "ag-brink-st",
+      "data": "Mar a Jun/2027",
+      "titulo": "Projeto Brinkantes · Oficinas Formativas e Culminância (Lei Alcyr Pires Vermelho 01/2026)",
+      "local": "CRAS / Centro Social Urbano (CSU) · Bairro Santa Terezinha, Muriaé/MG",
       "entrada": "Gratuita"
     },
     {
@@ -3227,6 +3309,27 @@
       "titulo": "1ª Assembleia Geral Ordinária Associação Arte para Todos (Prestação de Contas 2026)",
       "local": "Sede Administrativa Associação Arte para Todos / Formato Híbrido",
       "entrada": "Associados"
+    },
+    {
+      "id": "ag-fec-praca",
+      "data": "Nov/2027",
+      "titulo": "A Praça é o Picadeiro (1º lugar FEC 08/2026 · Minas em Cena)",
+      "local": "Praça Getúlio Vargas · Patrocínio do Muriaé/MG (Espetáculo gratuito, 2 oficinas e roda)",
+      "entrada": "Gratuita"
+    },
+    {
+      "id": "ag-manutencao",
+      "data": "2026 a 2027 (a definir)",
+      "titulo": "Circo da Inclusão · Manutenção da Trupe Itinerante de Chorelly (PNAB MG 04/2026)",
+      "local": "Manutenção da estrutura itinerante e ações inclusivas · Muriaé/MG",
+      "entrada": "Gratuita"
+    },
+    {
+      "id": "ag-trupe-bairro",
+      "data": "2027 (a definir)",
+      "titulo": "A Trupe no Bairro (Edital 01/2026 · Lei Alcyr Pires Vermelho)",
+      "local": "Quadras e bairros de Muriaé/MG (Santa Terezinha, Planalto, São Cristóvão e Barra)",
+      "entrada": "Gratuita"
     }
   ],
   "governanca": {
@@ -3282,7 +3385,7 @@
     },
     {
       "q": "A Associação Arte para Todos é a proponente dos projetos culturais exibidos no site?",
-      "a": "Não. A Associação Arte para Todos (CNPJ 63.312.820/0001-39, fundada em outubro de 2025) não é a proponente jurídica de nenhum dos projetos culturais listados neste portal. Romário da Silva Ferreira (integrante da Trupe Chorelly & Cia) inscreveu todas as suas propostas como Pessoa Física (CPF); Jeferson Leandro do Carmo (fundador da Trupe Chorelly & Cia) também atuou como Pessoa Física (CPF) em seus projetos, com exceção do Edital FEC 08/2026: Minas em Cena (A Praça é o Picadeiro), aprovado para estruturação e fortalecimento da Trupe. Como ambos são os fundadores da Associação, todo esse acervo integra o currículo cultural que deu origem à formalização da entidade."
+      "a": "Não. A Associação Arte para Todos (CNPJ 63.312.820/0001-39) não é a proponente jurídica de nenhum dos projetos listados neste portal. Romário da Silva Ferreira é o proponente (Pessoa Física, CPF) de todas as edições do Projeto Brinkantes, do 2º Festival Circense Brinkantes, de As Aventuras de Fofoquynha e de Onde o Circo Faz Morada; Jeferson Leandro do Carmo é o proponente dos demais projetos (em Pessoa Física, com exceção do Edital FEC 08/2026 Minas em Cena, A Praça é o Picadeiro). Como ambos são fundadores da Associação, todo esse acervo integra o currículo histórico da entidade."
     },
     {
       "id": "faq-4",
@@ -3291,7 +3394,7 @@
     },
     {
       "q": "Qual é a relação do Projeto Brinkantes e de As Aventuras de Fofoquynha com a Trupe Chorelly & Cia?",
-      "a": "Romário da Silva Ferreira (Palhaço Fofoquynha), proponente de todas as edições do Projeto Brinkantes, do 2º Festival Circense Brinkantes, de As Aventuras de Fofoquynha e de Onde o Circo Faz Morada, pertence à Trupe Chorelly & Cia e é fundador/tesoureiro da Associação Arte para Todos. Suas propostas foram protocoladas em editais como Pessoa Física (CPF), mas integram a atuação artística, pedagógica e a equipe da Trupe Chorelly & Cia em Muriaé e região."
+      "a": "Romário da Silva Ferreira (Palhaço Fofoquynha) pertence à Trupe Chorelly & Cia e é fundador e tesoureiro da Associação Arte para Todos. Suas propostas em editais foram submetidas como Pessoa Física (CPF), atuando em sintonia com a equipe artística e técnica da trupe em Muriaé e região."
     }
   ],
   "adminConfig": {
@@ -3306,7 +3409,27 @@
     "titulo2": "Palco de Partilha",
     "credito": "Trilha oficial da Associação Arte para Todos · Ciranda de Todos & Palco de Partilha",
     "volume": 0.45
-  }
+  },
+  "contratacaoParticular": [
+    {
+      "tag": "Escolas Particulares & Festas",
+      "title": "Espetáculos Cômicos e Circenses",
+      "desc": "Apresentações alegres, interativas e adequadas a todas as idades para escolas particulares, festas infantis, clubes, datas comemorativas e eventos comunitários.",
+      "cta": "Orçamento de Espetáculo"
+    },
+    {
+      "tag": "Vivências Práticas",
+      "title": "Oficinas Circenses Privativas",
+      "desc": "Oficinas lúdicas e seguras de palhaçaria, perna de pau, bambolê, swing poi e jogos teatrais para colônias de férias, projetos pedagógicos e encontros familiares.",
+      "cta": "Orçamento de Oficina"
+    },
+    {
+      "tag": "Empresas, Prefeituras & Instituições",
+      "title": "Eventos Corporativos e Culturais",
+      "desc": "Programação sob medida para feiras culturais, semanas temáticas, aniversários de cidade e ações institucionais em Muriaé e região, com estrutura própria e emissão de nota fiscal.",
+      "cta": "Solicitar Proposta"
+    }
+  ]
 };
     /*__CMS_DATA_END__*/
 
@@ -3583,7 +3706,7 @@
       document.getElementById('card-up').textContent = o.utilidadePublica;
       document.getElementById('card-endereco').textContent = o.endereco;
       document.getElementById('card-atuacao').textContent = o.atuacaoLocal;
-      document.getElementById('quem-somos-intro').textContent = o.introQuemSomos;
+      document.getElementById('quem-somos-intro').innerHTML = String(o.introQuemSomos || '').split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('');
 
       const heroBox = document.getElementById('hero-visual-box');
       const oldImg = heroBox.querySelector('img');
@@ -3594,9 +3717,9 @@
         img.src = o.heroImage;
         img.alt = 'Imagem de capa Associação Arte para Todos e Trupe Chorelly & Cia';
         heroBox.prepend(img);
-        hint.textContent = 'Espetáculos de circo e teatro e oficinas circenses · Muriaé/MG';
+        hint.textContent = 'Espetáculos circenses, teatro e oficinas · Muriaé/MG';
       } else {
-        hint.textContent = 'Espetáculos de circo e teatro e oficinas circenses · Muriaé/MG';
+        hint.textContent = 'Espetáculos circenses, teatro e oficinas · Muriaé/MG';
       }
 
       document.getElementById('metrics-grid').innerHTML = state.metrics.map(m => `
@@ -3646,6 +3769,7 @@
       document.getElementById('link-tt-trupe').href = o.tiktok;
       document.getElementById('link-ig1-trupe').href = o.romarioIg1;
       document.getElementById('link-ig2-trupe').href = o.romarioIg2;
+      const tt2 = document.getElementById('link-tt2-trupe'); if (tt2 && o.romarioTiktok) tt2.href = o.romarioTiktok;
       document.getElementById('contact-yt').href = o.youtube;
       document.getElementById('contact-tt').href = o.tiktok;
       document.getElementById('contact-ig1').href = o.romarioIg1;
@@ -3762,11 +3886,25 @@
     }
 
     let activeGalleryFilter = 'Todos';
+    let galleryVisibleCount = 8;
     let mergedGalleryCache = [];
 
     function setGalleryFilter(album) {
       activeGalleryFilter = album;
+      galleryVisibleCount = 8;
       renderGeneralGallery();
+    }
+
+    function showMoreGalleryPhotos(step) {
+      galleryVisibleCount += step;
+      renderGeneralGallery();
+    }
+
+    function resetGalleryPhotos() {
+      galleryVisibleCount = 8;
+      renderGeneralGallery();
+      const el = document.getElementById('galeria-geral');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function openMergedGalleryLightbox(idx) {
@@ -3783,38 +3921,52 @@
 
     function renderGeneralGallery() {
       const box = document.getElementById('general-gallery-container');
-      const items = [];
+      const albumGroups = [];
 
-      // Reúne fotos da Galeria Geral + fotos dos Projetos sem duplicar base64
-      (state.galeriaGeral || []).forEach(f => {
-        if (f && f.src) items.push({ src: f.src, caption: f.caption || 'Registro fotográfico', album: 'Bastidores e Outros' });
-      });
+      const generalPhotos = (state.galeriaGeral || []).filter(f => f && f.src).map(f => ({
+        src: f.src, caption: f.caption || 'Registro fotográfico · Acervo do Projeto', album: 'Bastidores e Outros'
+      }));
+      if (generalPhotos.length) albumGroups.push({ name: 'Bastidores e Outros', items: generalPhotos });
+
+      const shortAlbumMap = {
+        'picadeiro-da-alegria': 'Picadeiro da Alegria (2026)',
+        'circo-da-inclusao': 'Circo da Inclusão (2025)',
+        'projeto-brinkantes': 'Projeto Brinkantes (2025)',
+        'aventuras-de-fofoquynha': 'As Aventuras de Fofoquynha',
+        'aventuras-no-picadeiro': 'Aventuras no Picadeiro (2025)',
+        'show-do-chorelly': 'Show do Chorelly & Cia'
+      };
       (state.projetos || []).forEach(p => {
-        const shortAlbumMap = {
-          'picadeiro-da-alegria': 'Picadeiro da Alegria (2026)',
-          'circo-da-inclusao': 'Circo da Inclusão (2025)',
-          'projeto-brinkantes': 'Projeto Brinkantes (2025)',
-          'aventuras-de-fofoquynha': 'As Aventuras de Fofoquynha',
-          'aventuras-no-picadeiro': 'Aventuras no Picadeiro (2025)',
-          'show-do-chorelly': 'Show do Chorelly & Cia'
-        };
         const shortAlbum = shortAlbumMap[p.id] || p.titulo;
-        (p.fotos || []).forEach(f => {
-          if (f && f.src && !f.isPlaceholder) items.push({ src: f.src, caption: f.caption || p.titulo, album: shortAlbum });
-        });
+        const photos = (p.fotos || []).filter(f => f && f.src && !f.isPlaceholder).map(f => ({
+          src: f.src, caption: f.caption || p.titulo, album: shortAlbum
+        }));
+        if (photos.length) albumGroups.push({ name: shortAlbum, items: photos });
       });
 
-      if (!items.length) {
+      if (!albumGroups.length) {
         box.innerHTML = `<div class="card"><p>Novos registros fotográficos de apresentações, oficinas e bastidores serão publicados em breve nesta galeria.</p></div>`;
         return;
       }
 
-      const albums = ['Todos', ...Array.from(new Set(items.map(i => i.album)))];
+      const albums = ['Todos', ...albumGroups.map(g => g.name)];
       if (!albums.includes(activeGalleryFilter)) activeGalleryFilter = 'Todos';
 
-      mergedGalleryCache = activeGalleryFilter === 'Todos'
-        ? items
-        : items.filter(i => i.album === activeGalleryFilter);
+      if (activeGalleryFilter === 'Todos') {
+        const interleaved = [];
+        const maxLen = Math.max(...albumGroups.map(g => g.items.length));
+        for (let i = 0; i < maxLen; i++) {
+          albumGroups.forEach(g => { if (g.items[i]) interleaved.push(g.items[i]); });
+        }
+        mergedGalleryCache = interleaved;
+      } else {
+        const found = albumGroups.find(g => g.name === activeGalleryFilter);
+        mergedGalleryCache = found ? found.items : [];
+      }
+
+      const total = mergedGalleryCache.length;
+      const visibleItems = mergedGalleryCache.slice(0, galleryVisibleCount);
+      const remaining = total - visibleItems.length;
 
       const filterHtml = albums.length > 2
         ? `<div class="filter-bar" role="tablist" aria-label="Filtrar galeria por projeto" style="margin-bottom:16px;">${albums.map(al => `
@@ -3822,12 +3974,28 @@
           `).join('')}</div>`
         : '';
 
-      box.innerHTML = `${filterHtml}<div class="gallery-grid">${mergedGalleryCache.map((f, idx) => `
+      let moreBarHtml = '';
+      if (total > 8) {
+        const btns = [];
+        if (remaining > 0) {
+          btns.push(`<button class="btn btn-primary btn-sm" type="button" onclick="showMoreGalleryPhotos(8)">Ver mais fotos (+${Math.min(8, remaining)})</button>`);
+          btns.push(`<button class="btn btn-outline btn-sm" type="button" onclick="showMoreGalleryPhotos(${remaining})">Ver todas (${total})</button>`);
+        }
+        if (visibleItems.length > 8) {
+          btns.push(`<button class="btn btn-outline btn-sm" type="button" onclick="resetGalleryPhotos()">Mostrar menos</button>`);
+        }
+        moreBarHtml = `<div class="gallery-more-bar">
+          <div class="gallery-count-txt">Exibindo ${visibleItems.length} de ${total} imagens</div>
+          ${btns.join('')}
+        </div>`;
+      }
+
+      box.innerHTML = `${filterHtml}<div class="gallery-grid">${visibleItems.map((f, idx) => `
         <button type="button" class="gallery-item" onclick="openMergedGalleryLightbox(${idx})" aria-label="Ampliar foto: ${esc(f.caption)}">
           <img src="${f.src}" alt="${esc(f.caption)}" loading="lazy" />
           <div class="gallery-caption">${esc(f.caption)}</div>
         </button>
-      `).join('')}</div>`;
+      `).join('')}</div>${moreBarHtml}`;
     }
 
     function renderTeam() {
@@ -3922,12 +4090,12 @@
           <caption class="sr-only">Atos societários e estatuto da Associação Arte para Todos</caption><thead><tr><th scope="col">Documento</th><th scope="col">Tipo / Data</th><th scope="col">Status</th><th scope="col">PDF</th></tr></thead>
           <tbody>${rows.map(d => `
             <tr>
-              <td><strong>${esc(d.titulo)}</strong><div style="font-size:0.8rem; color:var(--ink-soft); margin-top:4px;">${esc(d.obs || '')}</div></td>
-              <td>${esc(d.tipo)}<br><small>${esc(d.data)}</small></td>
-              <td>${transpBadge(d.status)}</td>
-              <td>${d.url ? `<a class="btn btn-outline btn-sm" href="${esc(d.url)}" target="_blank" rel="noopener">Abrir PDF</a>` : '<span style="font-size:0.78rem; color:var(--ink-soft);">Em publicação</span>'}</td>
+              <td data-label="Documento"><strong>${esc(d.titulo)}</strong><div style="font-size:0.8rem; color:var(--ink-soft); margin-top:4px;">${esc(d.obs || '')}</div></td>
+              <td data-label="Tipo / Data">${esc(d.tipo)} · <small>${esc(d.data)}</small></td>
+              <td data-label="Status">${transpBadge(d.status)}</td>
+              <td data-label="Arquivo PDF">${d.url ? `<a class="btn btn-outline btn-sm" href="${esc(d.url)}" target="_blank" rel="noopener">Abrir PDF</a>` : '<span style="font-size:0.78rem; color:var(--ink-soft);">Em publicação</span>'}</td>
             </tr>
-          `).join('') || '<tr><td colspan="4">Nenhum documento encontrado.</td></tr>'}</tbody>
+          `).join('') || '<tr><td colspan="4" data-label="Resultado">Nenhum documento encontrado.</td></tr>'}</tbody>
         </table>`;
       } else if (activeTranspTab === 'certidoes') {
         const rows = state.transparencia.certidoes.filter(c => JSON.stringify(c).toLowerCase().includes(q));
@@ -3935,29 +4103,29 @@
           <caption class="sr-only">Certidões Negativas de Débito (CNDs) da Associação Arte para Todos</caption><thead><tr><th scope="col">Órgão / Certidão</th><th scope="col">Emissão</th><th scope="col">Validade</th><th scope="col">Status</th><th scope="col">PDF</th></tr></thead>
           <tbody>${rows.map(c => `
             <tr>
-              <td><strong>${esc(c.orgao)}</strong></td>
-              <td>${esc(c.emissao)}</td>
-              <td>${esc(c.validade)}</td>
-              <td>${transpBadge(c.status)}</td>
-              <td>${c.url ? `<a class="btn btn-outline btn-sm" href="${esc(c.url)}" target="_blank" rel="noopener">Baixar CND</a>` : '<span style="font-size:0.78rem; color:var(--ink-soft);">Em atualização</span>'}</td>
+              <td data-label="Órgão / Certidão"><strong>${esc(c.orgao)}</strong></td>
+              <td data-label="Emissão">${esc(c.emissao)}</td>
+              <td data-label="Validade">${esc(c.validade)}</td>
+              <td data-label="Status">${transpBadge(c.status)}</td>
+              <td data-label="Arquivo PDF">${c.url ? `<a class="btn btn-outline btn-sm" href="${esc(c.url)}" target="_blank" rel="noopener">Baixar CND</a>` : '<span style="font-size:0.78rem; color:var(--ink-soft);">Em atualização</span>'}</td>
             </tr>
-          `).join('') || '<tr><td colspan="5">Nenhuma certidão encontrada.</td></tr>'}</tbody>
+          `).join('') || '<tr><td colspan="5" data-label="Resultado">Nenhuma certidão encontrada.</td></tr>'}</tbody>
         </table>`;
       } else if (activeTranspTab === 'parcerias') {
         const rows = state.transparencia.parcerias.filter(p => JSON.stringify(p).toLowerCase().includes(q));
-        box.innerHTML = `<div class="lgpd-note" style="margin:12px 14px 4px; border-radius:10px;">
-          <strong>Nota de Transparência (Trajetória dos Fundadores × CNPJ da Associação):</strong> Os editais culturais abaixo pertencem à trajetória da <strong>Trupe Chorelly &amp; Cia</strong> e de seus integrantes/fundadores e foram propostos como <strong>Pessoa Física (CPF)</strong> por Romário da Silva Ferreira e por Jeferson Leandro do Carmo (com exceção do <em>Edital FEC 08/2026 · Minas em Cena / A Praça é o Picadeiro</em>). A <strong>Associação Arte para Todos (CNPJ 63.312.820/0001-39)</strong> não é a proponente jurídica de nenhum desses instrumentos.
+        box.innerHTML = `<div class="lgpd-note" style="margin:0 0 12px; border-radius:10px;">
+          <strong>Nota de Transparência:</strong> Os editais culturais abaixo integram a trajetória dos fundadores (Romário da Silva Ferreira e Jeferson Leandro do Carmo). A <strong>Associação Arte para Todos (CNPJ 63.312.820/0001-39)</strong> não é a proponente jurídica de nenhum desses instrumentos.
         </div><table>
           <caption class="sr-only">Parcerias culturais, editais e instrumentos da Associação Arte para Todos</caption><thead><tr><th scope="col">Edital / Instrumento</th><th scope="col">Objeto</th><th scope="col">Parceiro / Órgão</th><th scope="col">Vigência</th><th scope="col">Status</th></tr></thead>
           <tbody>${rows.map(p => `
             <tr>
-              <td><strong>${esc(p.instrumento)}</strong></td>
-              <td>${esc(p.objeto)}</td>
-              <td>${esc(p.parceiro)}</td>
-              <td>${esc(p.vigencia)}</td>
-              <td>${transpBadge(p.status)}</td>
+              <td data-label="Edital / Instrumento"><strong>${esc(p.instrumento)}</strong></td>
+              <td data-label="Objeto">${esc(p.objeto)}</td>
+              <td data-label="Parceiro / Órgão">${esc(p.parceiro)}</td>
+              <td data-label="Vigência">${esc(p.vigencia)}</td>
+              <td data-label="Status">${transpBadge(p.status)}</td>
             </tr>
-          `).join('') || '<tr><td colspan="5">Nenhuma parceria encontrada.</td></tr>'}</tbody>
+          `).join('') || '<tr><td colspan="5" data-label="Resultado">Nenhuma parceria encontrada.</td></tr>'}</tbody>
         </table>`;
       } else if (activeTranspTab === 'relatorios') {
         const rows = state.transparencia.relatorios.filter(r => JSON.stringify(r).toLowerCase().includes(q));
@@ -3965,12 +4133,12 @@
           <caption class="sr-only">Relatórios anuais e prestações de contas da Associação Arte para Todos</caption><thead><tr><th scope="col">Relatório / Prestação de Contas</th><th scope="col">Exercício</th><th scope="col">Status</th><th scope="col">Arquivo</th></tr></thead>
           <tbody>${rows.map(r => `
             <tr>
-              <td><strong>${esc(r.titulo)}</strong></td>
-              <td>${esc(r.exercicio)}</td>
-              <td>${transpBadge(r.status)}</td>
-              <td>${r.url ? `<a class="btn btn-outline btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir</a>` : '<span style="font-size:0.78rem; color:var(--ink-soft);">Sob demanda</span>'}</td>
+              <td data-label="Relatório"><strong>${esc(r.titulo)}</strong></td>
+              <td data-label="Exercício">${esc(r.exercicio)}</td>
+              <td data-label="Status">${transpBadge(r.status)}</td>
+              <td data-label="Arquivo">${r.url ? `<a class="btn btn-outline btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir</a>` : '<span style="font-size:0.78rem; color:var(--ink-soft);">Sob demanda</span>'}</td>
             </tr>
-          `).join('') || '<tr><td colspan="4">Nenhum relatório encontrado.</td></tr>'}</tbody>
+          `).join('') || '<tr><td colspan="4" data-label="Resultado">Nenhum relatório encontrado.</td></tr>'}</tbody>
         </table>`;
       } else {
         const rows = state.comparativoEstatuto.filter(c => JSON.stringify(c).toLowerCase().includes(q));
@@ -3978,9 +4146,9 @@
           <caption class="sr-only">Comparativo entre o Estatuto Social de 2025 e o Estatuto Consolidado de 2026</caption><thead><tr><th scope="col">Tema</th><th scope="col">Estatuto Originário (Out/2025)</th><th scope="col">Estatuto Consolidado (05/12/2026)</th></tr></thead>
           <tbody>${rows.map(c => `
             <tr>
-              <td><strong>${esc(c.tema)}</strong></td>
-              <td style="color:var(--ink-soft);">${esc(c.antigo)}</td>
-              <td><strong>${esc(c.novo)}</strong></td>
+              <td data-label="Tema"><strong>${esc(c.tema)}</strong></td>
+              <td data-label="Estatuto Originário (Out/2025)" style="color:var(--ink-soft);">${esc(c.antigo)}</td>
+              <td data-label="Estatuto Consolidado (05/12/2026)"><strong>${esc(c.novo)}</strong></td>
             </tr>
           `).join('')}</tbody>
         </table>`;
@@ -4017,9 +4185,27 @@
       `).join('');
     }
 
+    function renderPrivateHiring() {
+      const box = document.getElementById('hire-grid');
+      if (!box) return;
+      const items = state.contratacaoParticular || [];
+      const waDigits = (state.org && state.org.whatsappDigits) || '5532988109756';
+      box.innerHTML = items.map(item => `
+        <article class="hire-card">
+          <div class="hire-tag">${esc(item.tag)}</div>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.desc)}</p>
+          <div style="padding-top:6px;">
+            <a class="btn btn-wa btn-sm" href="https://wa.me/${esc(waDigits)}?text=${encodeURIComponent('Olá! Gostaria de solicitar um orçamento para: ' + item.title)}" target="_blank" rel="noopener">${WA_ICON} ${esc(item.cta || 'Pedir Orçamento')}</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
     function renderAll() {
       renderHeroAndOrg();
       renderProjects();
+      renderPrivateHiring();
       renderGeneralGallery();
       renderTeam();
       renderPressAndAgenda();
@@ -4385,7 +4571,7 @@
       if (fav) fav.setAttribute('href', '');
 
       // Clear dynamically rendered DOM containers so base64 images are NEVER duplicated outside DEFAULT_DATA
-      ['brand-logo-org','brand-logo-trupe','slot-logo-org','slot-logo-trupe','metrics-grid','frentes-grid','governanca-grid','projects-grid','general-gallery-container','team-grid','imprensa-grid','agenda-list','reconhecimentos-list','faq-list','transp-content','cms-proj-list','cms-galeria-list','cms-team-list','cms-faq-list','cp-fotos-preview'].forEach(id => {
+      ['brand-logo-org','brand-logo-trupe','slot-logo-org','slot-logo-trupe','metrics-grid','frentes-grid','governanca-grid','projects-grid','hire-grid','general-gallery-container','team-grid','imprensa-grid','agenda-list','reconhecimentos-list','faq-list','transp-content','cms-proj-list','cms-galeria-list','cms-team-list','cms-faq-list','cp-fotos-preview'].forEach(id => {
         const el = clone.querySelector('#' + id);
         if (el) el.innerHTML = '';
       });
@@ -4803,11 +4989,11 @@
       reader.readAsText(file);
     });
     document.getElementById('btn-reset-all').addEventListener('click', () => {
-      if (!confirm('Restaurar o conteúdo original da versão 7.1?')) return;
+      if (!confirm('Restaurar o conteúdo original da versão 7.2?')) return;
       localStorage.removeItem(STORAGE_KEY);
       state = deepClone(DEFAULT_DATA);
       renderAll(); fillCMSForms(); updateStorageMeter();
-      showToast('Padrão v7.1 restaurado.');
+      showToast('Padrão v7.2 restaurado.');
     });
 
     /* ===== ANIMAÇÃO DOS DOIS PALHAÇOS · SOMENTE 1 NO TOPO (COM PAUSA ABNT NBR 17225) ===== */
@@ -5075,6 +5261,18 @@
         btnMusicPanel.focus();
       }
     });
+
+
+    // Botão Voltar ao Topo
+    const btnBackTop = document.getElementById('btn-back-top');
+    if (btnBackTop) {
+      window.addEventListener('scroll', () => {
+        btnBackTop.classList.toggle('show', window.scrollY > 420);
+      }, { passive: true });
+      btnBackTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     document.getElementById('footer-year').textContent = new Date().getFullYear();
     initVisitorTheme();
