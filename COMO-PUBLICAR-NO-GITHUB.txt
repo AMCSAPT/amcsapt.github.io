@@ -1,0 +1,22 @@
+COMO PUBLICAR A VERSÃO 7.0 (SUPER LEVE) NO GITHUB PAGES (amcsapt.github.io)
+===========================================================================
+
+1. Extraia (descompacte) este arquivo ZIP em uma pasta no seu computador ou celular.
+2. Você verá os seguintes itens prontos:
+   - index.html (agora com ~120 KB — mais de 35x mais leve!)
+   - robots.txt e sitemap.xml
+   - pasta imagens/ (com todas as 91 imagens organizadas em subpastas)
+   - pasta docs/transparencia/ (pronta para receber seus PDFs)
+   (A sua pasta audio/ com as músicas já está no GitHub — não precisa apagar nem reenviar!)
+
+3. NO COMPUTADOR (mais rápido e prático):
+   - Abra https://github.com/AMCSAPT/amcsapt.github.io
+   - Clique em 'Add file' > 'Upload files'
+   - Arraste de uma só vez: index.html, robots.txt, sitemap.xml, a pasta imagens/ e a pasta docs/
+     (O GitHub preserva automaticamente todas as subpastas ao arrastar a pasta imagens/ inteira!)
+   - Escreva no commit: 'Atualização v7.0 - Site leve com pasta imagens externa'
+   - Clique em 'Commit changes'.
+
+4. Aguarde 1 a 2 minutos e acesse https://amcsapt.github.io/
+   - A barra de armazenamento do CMS (Aba 8) vai cair de ~98% para menos de 2%!
+   - Ao compartilhar o link no WhatsApp, a capa oficial (og-capa.jpg) aparecerá automaticamente.
