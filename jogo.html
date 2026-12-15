@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>A Grande Turnê Mágica do Picadeiro · Show do Chorelly &amp; Cia | Associação Arte para Todos</title>
   <meta name="description" content="Jogo oficial em alta resolução estilo cinema de animação do Show do Chorelly &amp; Cia. Todos os 20 personagens em movimento, diálogos interativos, 3 fases Pixar, poderes e Desfile Final." />
   <link rel="canonical" href="https://amcsapt.github.io/jogo.html" />
@@ -101,26 +101,26 @@
       flex-direction: column;
       gap: 9px;
     }
-    .theater-stage.expanded {
-      position: fixed !important;
-      inset: 0 !important;
-      z-index: 9999 !important;
-      border-radius: 0 !important;
-      border: 0 !important;
-      padding: 6px !important;
-      background: #050812 !important;
-      justify-content: space-between !important;
-      overflow-y: auto !important;
+    .btn-exit-expand {
+      display: none;
+      position: absolute;
+      top: max(8px, env(safe-area-inset-top));
+      right: max(10px, env(safe-area-inset-right));
+      z-index: 60;
+      padding: 6px 12px;
+      min-height: 34px;
+      border-radius: 999px;
+      border: 1.5px solid #FEF08A;
+      background: rgba(15, 23, 42, 0.92);
+      color: #FFFDF7;
+      font-weight: 800;
+      font-size: 0.76rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
     }
-    .theater-stage.expanded .canvas-viewport {
-      flex: 1 1 auto;
-      display: flex; align-items: center; justify-content: center;
-      max-height: 72vh;
-    }
-    .theater-stage.expanded canvas {
-      max-height: 72vh;
-      width: auto !important;
-      max-width: 100% !important;
+    .theater-stage.expanded .btn-exit-expand {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .canvas-viewport {
@@ -132,12 +132,44 @@
       border: 2px solid rgba(246, 195, 67, 0.55);
       background: #0A0E1F;
       touch-action: none;
+      -webkit-touch-callout: none;
       box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+      margin: 0 auto;
     }
     .canvas-viewport canvas {
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    .theater-stage.expanded {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      z-index: 9999 !important;
+      border-radius: 0 !important;
+      border: 0 !important;
+      padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)) !important;
+      background: #050812 !important;
+      justify-content: center !important;
+      align-items: center !important;
+      overflow: hidden !important;
+      gap: 8px !important;
+    }
+    .theater-stage.expanded .canvas-viewport {
+      width: min(calc(100vw - 16px), calc((100vh - 156px) * 16 / 9));
+      width: min(calc(100dvw - 16px), calc((100dvh - 156px) * 16 / 9));
+      height: min(calc(100vh - 156px), calc((100vw - 16px) * 9 / 16));
+      height: min(calc(100dvh - 156px), calc((100dvw - 16px) * 9 / 16));
+      max-width: 100%;
+      aspect-ratio: 16 / 9;
+      flex: 0 0 auto;
+    }
+    .theater-stage.expanded .dialogue-strip,
+    .theater-stage.expanded .controls-bar {
+      width: min(100%, 1180px);
     }
 
     /* Overlay Screens */
@@ -302,15 +334,114 @@
     .kbd-hint { font-size: 0.73rem; color: var(--ink-soft); text-align: center; }
     .footer-info { text-align: center; font-size: 0.75rem; color: var(--ink-soft); }
 
+    @media (pointer: coarse) {
+      .kbd-hint { display: none !important; }
+      .overlay { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(7, 10, 22, 0.93); }
+      .controls-bar { touch-action: none; }
+      .t-btn { touch-action: none; -webkit-touch-callout: none; }
+    }
+
     @media (max-width: 760px) {
-      .canvas-viewport { aspect-ratio: 16 / 10; }
+      .canvas-viewport { aspect-ratio: 16 / 9; }
       .story-box { flex-direction: column; text-align: center; gap: 10px; }
       .hero-grid { grid-template-columns: repeat(2, 1fr); }
-      .kbd-hint { display: none; }
+      .kbd-hint { display: none !important; }
       .t-btn { min-width: 46px; height: 50px; padding: 0 8px; }
       .t-btn.talk { min-width: 68px; }
       .t-btn.jump { min-width: 72px; }
       .t-btn.power { min-width: 86px; }
+    }
+
+    /* Celular deitado (Android e iOS): jogo 16:9 grande + controles sobrepostos */
+    @media (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
+      .top-ribbon, .footer-info { display: none; }
+      .app-shell { padding: 4px; gap: 4px; max-width: 100%; }
+      .topbar { padding: 4px 8px; border-radius: 10px; gap: 6px; }
+      .brand p, .brand-logos { display: none; }
+      .brand h1 { font-size: 0.82rem; }
+      .ui-btn { padding: 4px 8px; min-height: 28px; font-size: 0.71rem; }
+
+      .theater-stage {
+        position: relative;
+        padding: 0;
+        border: 0;
+        border-radius: 10px;
+        background: #050812;
+        align-items: center;
+        justify-content: center;
+        height: calc(100vh - 48px);
+        height: calc(100dvh - 48px);
+        overflow: hidden;
+      }
+      .theater-stage.expanded {
+        height: 100vh !important;
+        height: 100dvh !important;
+        padding: 0 !important;
+      }
+      .theater-stage .canvas-viewport {
+        width: min(calc(100vw - 8px), calc((100vh - 50px) * 16 / 9));
+        width: min(calc(100dvw - 8px), calc((100dvh - 50px) * 16 / 9));
+        height: min(calc(100vh - 50px), calc((100vw - 8px) * 9 / 16));
+        height: min(calc(100dvh - 50px), calc((100dvw - 8px) * 9 / 16));
+        border-radius: 0;
+        border-width: 1px;
+      }
+      .theater-stage.expanded .canvas-viewport {
+        width: min(100vw, calc(100vh * 16 / 9));
+        width: min(100dvw, calc(100dvh * 16 / 9));
+        height: min(100vh, calc(100vw * 9 / 16));
+        height: min(100dvh, calc(100dvw * 9 / 16));
+        border-radius: 0;
+        border-width: 0;
+      }
+      .dialogue-strip {
+        position: absolute;
+        left: 50%;
+        bottom: max(6px, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        width: min(40vw, 350px);
+        padding: 4px 8px;
+        gap: 6px;
+        border-radius: 12px;
+        background: rgba(13, 21, 42, 0.86);
+        z-index: 15;
+      }
+      .d-avatar { width: 30px; height: 30px; }
+      .d-speaker { font-size: 0.6rem; }
+      .d-text { font-size: 0.69rem; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      #btn-replay-line, #btn-pause { padding: 3px 7px; min-height: 26px; font-size: 0.66rem; }
+
+      .controls-bar {
+        position: absolute;
+        left: max(8px, env(safe-area-inset-left));
+        right: max(8px, env(safe-area-inset-right));
+        bottom: max(6px, env(safe-area-inset-bottom));
+        z-index: 25;
+        pointer-events: none;
+        width: auto !important;
+      }
+      .pad-left, .pad-right { pointer-events: auto; opacity: 0.86; gap: 5px; }
+      .t-btn { min-width: 44px; height: 44px; font-size: 0.86rem; border-radius: 12px; padding: 0 6px; }
+      .t-btn.talk { min-width: 56px; }
+      .t-btn.jump { min-width: 62px; }
+      .t-btn.power { min-width: 68px; }
+
+      .theater-stage[data-mode="select"] .controls-bar,
+      .theater-stage[data-mode="story"] .controls-bar,
+      .theater-stage[data-mode="finale"] .controls-bar,
+      .theater-stage[data-mode="select"] .dialogue-strip,
+      .theater-stage[data-mode="story"] .dialogue-strip { display: none; }
+
+      .overlay { justify-content: flex-start; padding: 8px 12px; }
+      .select-header p { font-size: 0.72rem; }
+      .hero-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0; }
+      .hero-card { padding: 5px 4px; gap: 2px; }
+      .hero-thumb { width: 44px; height: 48px; }
+      .story-box { flex-direction: row; padding: 10px 14px; gap: 12px; }
+      .story-portrait { width: 74px; height: 86px; }
+    }
+    @media (pointer: coarse) and (orientation: landscape) and (max-width: 700px) {
+      .d-avatar { display: none; }
     }
   </style>
 </head>
@@ -329,7 +460,9 @@
         </div>
       </div>
       <div class="top-btns">
-        <a href="./index.html" class="ui-btn">← Voltar ao Portal</a>
+        <a href="./index.html" class="ui-btn">← Portal</a>
+        <a href="./caca-ao-tesouro.html" class="ui-btn">🗺️ Caça ao Tesouro</a>
+        <a href="./sete-erros.html" class="ui-btn">🔍 7 Erros</a>
         <button type="button" class="ui-btn on" id="btn-voice" aria-pressed="true">🗣️ Vozes: Ligadas</button>
         <button type="button" class="ui-btn" id="btn-music" aria-pressed="false">🎵 Música: Desligada</button>
         <button type="button" class="ui-btn on" id="btn-sfx" aria-pressed="true">🔔 Efeitos: Ligados</button>
@@ -338,7 +471,8 @@
       </div>
     </header>
 
-    <main class="theater-stage" id="theater-stage">
+    <main class="theater-stage" id="theater-stage" data-mode="select">
+      <button type="button" class="btn-exit-expand" id="btn-exit-expand" aria-label="Sair da Tela Cheia">✕ Sair Tela Cheia</button>
       <div class="canvas-viewport" id="canvas-viewport">
         <canvas id="game-canvas" width="1280" height="720" aria-label="Palco cinematográfico em alta resolução do jogo A Grande Turnê Mágica do Picadeiro"></canvas>
 
@@ -649,7 +783,7 @@
             bgmGain = ctx.createGain(); bgmGain.gain.value = 0.24; bgmGain.connect(master);
             sfxGain = ctx.createGain(); sfxGain.gain.value = 0.48; sfxGain.connect(master);
           }
-          if (ctx.state === 'suspended') ctx.resume();
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
           return true;
         }
 
@@ -784,7 +918,8 @@
             b.setAttribute('aria-pressed', sfxOn ? 'true' : 'false');
             b.textContent = sfxOn ? '🔔 Efeitos: Ligados' : '🔕 Efeitos: Mudo';
           },
-          sfx, playLaugh, playApplause, playFirework
+          sfx, playLaugh, playApplause, playFirework,
+          unlock() { if (ensure() && ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); }
         };
       })();
 
@@ -794,15 +929,51 @@
       /* ============================================================================
          4. RENDERIZADOR PIXAR 2.5D UNIFICADO (TODOS OS 20 PERSONAGENS ANIMADOS!)
          ============================================================================ */
+      // Compatibilidade para celulares Android antigos e iOS Safari < 15.4
+      if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+          const rad = Math.min(Array.isArray(r) ? r[0] : (r || 0), w / 2, h / 2);
+          this.moveTo(x + rad, y);
+          this.arcTo(x + w, y, x + w, y + h, rad);
+          this.arcTo(x + w, y + h, x, y + h, rad);
+          this.arcTo(x, y + h, x, y, rad);
+          this.arcTo(x, y, x + w, y, rad);
+          this.closePath();
+          return this;
+        };
+      }
+
+      const isTouchMobile = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      const lowEndMobile = isTouchMobile && (
+        (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+      );
+      const USE_GLOW_BLUR = !isTouchMobile; // PC mantém 100% dos brilhos originais
+
+      // Desbloqueio de Web Audio no iOS Safari / Android no primeiro toque
+      function unlockMobileAudio() {
+        SoundEngine.unlock();
+        document.removeEventListener('pointerdown', unlockMobileAudio);
+        document.removeEventListener('touchstart', unlockMobileAudio);
+      }
+      document.addEventListener('pointerdown', unlockMobileAudio, { passive: true });
+      document.addEventListener('touchstart', unlockMobileAudio, { passive: true });
+
       const W = 1280, H = 720, GROUND_Y = 620;
       const canvas = document.getElementById('game-canvas');
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = isTouchMobile ? (lowEndMobile ? 0.85 : 1) : Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { alpha: false });
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
+      ctx.imageSmoothingQuality = isTouchMobile ? 'medium' : 'high';
+
+      const vignetteGrad = ctx.createRadialGradient(W / 2, H * 0.45, W * 0.25, W / 2, H * 0.5, W * 0.72);
+      vignetteGrad.addColorStop(0, 'rgba(0,0,0,0)');
+      vignetteGrad.addColorStop(1, 'rgba(8,10,22,0.40)');
+      const floorGradCache = {};
 
       function makePortraitCanvas(charId, frameIdx = 0, size = 120) {
         const c = document.createElement('canvas');
@@ -830,10 +1001,14 @@
 
       function drawSoftShadow(cx, groundY, radiusX, alpha = 0.40) {
         ctx.save();
-        const g = ctx.createRadialGradient(cx, groundY, 2, cx, groundY, radiusX);
-        g.addColorStop(0, `rgba(0, 0, 0, ${alpha})`);
-        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = g;
+        if (isTouchMobile) {
+          ctx.fillStyle = `rgba(0, 0, 0, ${(alpha * 0.65).toFixed(2)})`;
+        } else {
+          const g = ctx.createRadialGradient(cx, groundY, 2, cx, groundY, radiusX);
+          g.addColorStop(0, `rgba(0, 0, 0, ${alpha})`);
+          g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = g;
+        }
         ctx.beginPath();
         ctx.ellipse(cx, groundY, radiusX, Math.max(7, radiusX * 0.22), 0, 0, Math.PI * 2);
         ctx.fill();
@@ -862,7 +1037,7 @@
         ctx.translate(cx, bottomY);
         if (tilt) ctx.rotate(tilt);
         if (!facingRight) ctx.scale(-1, 1);
-        if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 24; }
+        if (glow && USE_GLOW_BLUR) { ctx.shadowColor = glow; ctx.shadowBlur = 24; }
         ctx.drawImage(sheet, col * info.cw, r * info.ch, info.cw, info.ch, -w / 2, -h + (6 / info.ch) * h, w, h);
         ctx.restore();
       }
@@ -875,7 +1050,7 @@
         ctx.globalAlpha = alpha;
         ctx.translate(cx, cy);
         if (rot) ctx.rotate(rot);
-        if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 20; }
+        if (glow && USE_GLOW_BLUR) { ctx.shadowColor = glow; ctx.shadowBlur = 20; }
         ctx.drawImage(im, -targetW / 2, -targetH / 2, targetW, targetH);
         ctx.restore();
       }
@@ -969,7 +1144,7 @@
           ctx.translate(-tailX, -(by + bh));
 
           // Soft shadow + warm cream Pixar bubble
-          ctx.shadowColor = 'rgba(0, 0, 0, 0.45)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
+          if (USE_GLOW_BLUR) { ctx.shadowColor = 'rgba(0, 0, 0, 0.45)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5; }
           const bg = ctx.createLinearGradient(bx, by, bx, by + bh);
           bg.addColorStop(0, 'rgba(20, 32, 64, 0.95)');
           bg.addColorStop(1, 'rgba(11, 18, 38, 0.97)');
@@ -1235,7 +1410,7 @@
       let checkpoint = null;
       let particles = [], waves = [], fireworks = [];
       let finaleActors = [];
-      let dustMotes = Array.from({ length: 42 }, (_, i) => ({
+      let dustMotes = Array.from({ length: isTouchMobile ? (lowEndMobile ? 14 : 22) : 42 }, (_, i) => ({
         x: Math.random() * W, y: 40 + Math.random() * (H - 140),
         r: 1.5 + (i % 4) * 0.9, spx: 0.22 + (i % 5) * 0.14, spy: -0.14 - (i % 3) * 0.08, phase: i * 0.7
       }));
@@ -1305,7 +1480,10 @@
 
       function spawnConfetti(x, y, count = 26, spread = 8) {
         const cols = ['#F6C343', '#FEF08A', '#E11D48', '#22B8CF', '#2CC973', '#C084FC', '#FFFFFF'];
-        for (let i = 0; i < count; i++) {
+        const maxP = isTouchMobile ? 65 : 280;
+        const n = isTouchMobile ? Math.max(4, Math.ceil(count * 0.5)) : count;
+        if (particles.length > maxP) particles.splice(0, particles.length - maxP);
+        for (let i = 0; i < n; i++) {
           const a = Math.random() * Math.PI * 2;
           const sp = 2 + Math.random() * spread;
           particles.push({
@@ -1322,8 +1500,10 @@
         const cols = ['#F6C343', '#FB7185', '#38BDF8', '#4ADE80', '#E879F9', '#FEF08A'];
         const baseColor = cols[Math.floor(Math.random() * cols.length)];
         SoundEngine.playFirework();
-        for (let i = 0; i < 44; i++) {
-          const a = (i / 44) * Math.PI * 2 + (Math.random() - 0.5) * 0.1;
+        const fwCount = isTouchMobile ? 22 : 44;
+        if (isTouchMobile && fireworks.length > 75) fireworks.splice(0, fireworks.length - 75);
+        for (let i = 0; i < fwCount; i++) {
+          const a = (i / fwCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.1;
           const sp = 2.6 + Math.random() * 6.0;
           fireworks.push({
             x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
@@ -1699,13 +1879,14 @@
         if (player.shieldTimer > 0) player.shieldTimer--;
         if (player.invuln > 0) player.invuln--;
 
-        const pwrBtn = document.getElementById('pad-power');
-        pwrBtn.classList.toggle('cooling', player.powerCd > 0);
-        document.getElementById('pad-power-lbl').textContent = player.powerCd > 0 ? Math.ceil(player.powerCd / 60) + 's' : 'Pronto!';
+        const isCooling = player.powerCd > 0;
+        const pwrTxt = isCooling ? Math.ceil(player.powerCd / 60) + 's' : 'Pronto!';
+        if (isCooling !== uiCache.pwrCooling) { uiCache.pwrCooling = isCooling; uiCache.pwrBtn.classList.toggle('cooling', isCooling); }
+        if (pwrTxt !== uiCache.pwrTxt) { uiCache.pwrTxt = pwrTxt; uiCache.pwrLbl.textContent = pwrTxt; }
 
         // Highlight Talk button when near an NPC or animal
-        const nearFriend = findNearestTalkable(220);
-        document.getElementById('pad-talk').classList.toggle('near', !!nearFriend);
+        const isNear = !!findNearestTalkable(220);
+        if (isNear !== uiCache.nearTalk) { uiCache.nearTalk = isNear; uiCache.talkBtn.classList.toggle('near', isNear); }
 
         player.squashX += (1 - player.squashX) * 0.18;
         player.squashY += (1 - player.squashY) * 0.18;
@@ -1984,16 +2165,15 @@
             }
             ctx.restore();
           }
-          const vig = ctx.createRadialGradient(W / 2, H * 0.45, W * 0.25, W / 2, H * 0.5, W * 0.72);
-          vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(8,10,22,0.40)');
-          ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = vignetteGrad; ctx.fillRect(0, 0, W, H);
         } else {
           ctx.fillStyle = '#151B33'; ctx.fillRect(0, 0, W, H);
         }
 
         // Volumetric golden cinema spotlights
         ctx.save();
-        for (let i = 0; i < 3; i++) {
+        const beamCount = lowEndMobile ? 2 : 3;
+        for (let i = 0; i < beamCount; i++) {
           const sx = W * (0.2 + i * 0.3);
           const sway = Math.sin(t * (0.6 + i * 0.14) + i * 2.1) * 115;
           const beam = ctx.createLinearGradient(sx, 0, sx + sway, H * 0.9);
@@ -2077,7 +2257,7 @@
         for (const f of fireworks) {
           ctx.save();
           ctx.globalAlpha = Math.max(0, f.life / f.maxLife);
-          ctx.shadowColor = f.color; ctx.shadowBlur = 16;
+          if (USE_GLOW_BLUR) { ctx.shadowColor = f.color; ctx.shadowBlur = 16; }
           ctx.fillStyle = f.color;
           ctx.beginPath(); ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
@@ -2150,11 +2330,17 @@
         ctx.save();
         ctx.translate(-camX, 0);
 
-        // Foreground Stage Floor
-        const fg = ctx.createLinearGradient(0, GROUND_Y - 12, 0, H);
-        fg.addColorStop(0, curLevel.floorTop);
-        fg.addColorStop(0.45, curLevel.floorMid);
-        fg.addColorStop(1, curLevel.floorBot);
+        const visMin = camX - 220, visMax = camX + W + 220;
+
+        // Foreground Stage Floor (gradiente em cache)
+        let fg = floorGradCache[curLevel.bgKey];
+        if (!fg) {
+          fg = ctx.createLinearGradient(0, GROUND_Y - 12, 0, H);
+          fg.addColorStop(0, curLevel.floorTop);
+          fg.addColorStop(0.45, curLevel.floorMid);
+          fg.addColorStop(1, curLevel.floorBot);
+          floorGradCache[curLevel.bgKey] = fg;
+        }
         ctx.fillStyle = fg;
         ctx.fillRect(camX - 60, GROUND_Y, W + 120, H - GROUND_Y);
 
@@ -2170,12 +2356,14 @@
 
         // Pixar 3D Platforms
         for (const pl of curLevel.platforms) {
+          if (pl.x + pl.w < visMin || pl.x > visMax) continue;
           drawSoftShadow(pl.x + pl.w / 2, GROUND_Y + 4, pl.w * 0.34, 0.24);
           drawProp('prop_platform', pl.x + pl.w / 2, pl.y + 42, pl.w + 22, 134, { glow: 'rgba(246, 195, 67, 0.35)' });
         }
 
         // Overhead Abaixar Beams
         for (const bm of beams) {
+          if (bm.x + bm.w < visMin || bm.x > visMax) continue;
           ctx.fillStyle = '#4C1D95';
           ctx.fillRect(bm.x, bm.y, 12, GROUND_Y - bm.y);
           ctx.fillRect(bm.x + bm.w - 12, bm.y, 12, GROUND_Y - bm.y);
@@ -2191,6 +2379,7 @@
 
         // Pixar 3D Spring Trampolines
         for (const tr of trampolines) {
+          if (tr.x < visMin || tr.x > visMax) continue;
           const sqY = tr.bounce > 0 ? 1 - Math.sin(tr.bounce * 0.35) * 0.18 : 1;
           const sqX = tr.bounce > 0 ? 1 + Math.sin(tr.bounce * 0.35) * 0.12 : 1;
           drawSoftShadow(tr.x, GROUND_Y + 4, 58, 0.38);
@@ -2199,6 +2388,7 @@
 
         // Stage NPCs (Tideia & Kakau Silva moving & looking at the Hero!)
         for (const n of stageNpcs) {
+          if (n.x < visMin || n.x > visMax) continue;
           const isSp = actD && actD.speakerId === n.key;
           const dist = player ? Math.abs(player.x - n.x) : 999;
           let fr = 0;
@@ -2219,11 +2409,11 @@
         }
 
         // Inclusive Checkpoint (Vô Joaquim & Vó Aurora with 3 animated poses!)
-        if (checkpoint) {
+        if (checkpoint && checkpoint.x >= visMin && checkpoint.x <= visMax) {
           ctx.save();
           ctx.strokeStyle = checkpoint.reached ? '#4ADE80' : '#F6C343';
           ctx.lineWidth = 5;
-          ctx.shadowColor = checkpoint.reached ? '#4ADE80' : '#F6C343'; ctx.shadowBlur = 14;
+          if (USE_GLOW_BLUR) { ctx.shadowColor = checkpoint.reached ? '#4ADE80' : '#F6C343'; ctx.shadowBlur = 14; }
           ctx.beginPath(); ctx.arc(checkpoint.x, GROUND_Y, 102, Math.PI, 0); ctx.stroke();
           ctx.shadowBlur = 0;
 
@@ -2247,7 +2437,7 @@
 
         // Animated Animals (walking/trotting/flapping/cheering!)
         for (const a of animals) {
-          if (a.key === 'arara' && a.rescued) continue;
+          if ((a.key === 'arara' && a.rescued) || a.x < visMin || a.x > visMax) continue;
           const isSp = actD && actD.speakerId === a.key;
           const dist = player ? Math.abs(player.x - a.x) : 999;
           let fr = 0;
@@ -2276,7 +2466,7 @@
 
         // Pixar 3D Collectibles
         for (const c of collectibles) {
-          if (c.got) continue;
+          if (c.got || c.x < visMin || c.x > visMax) continue;
           const bob = Math.sin(t * 1.45 + c.x * 0.02) * 8;
           const sz = c.kind === 'star' ? 54 : 68;
           const rot = c.kind === 'ticket' ? Math.sin(t + c.x * 0.01) * 0.16 : 0;
@@ -2285,7 +2475,7 @@
 
         // Pixar 3D Hazards
         for (const hz of hazards) {
-          if (!hz.active) continue;
+          if (!hz.active || hz.x < visMin || hz.x > visMax) continue;
           if (hz.kind === 'wind') {
             const bob = Math.sin(t * 2.8 + hz.x * 0.02) * 8;
             drawSoftShadow(hz.x, GROUND_Y + 4, 34, 0.34);
@@ -2299,6 +2489,7 @@
 
         // Finish Stage Golden Portal + Animated Pequeno Maestro!
         const gx = curLevel.length;
+        if (gx >= visMin - 160 && gx <= visMax + 160) {
         ctx.save();
         const portalGrad = ctx.createRadialGradient(gx, GROUND_Y - 125, 16, gx, GROUND_Y - 125, 145);
         portalGrad.addColorStop(0, 'rgba(254, 240, 138, 0.78)');
@@ -2314,6 +2505,7 @@
           facingRight: player ? player.x >= gx + 58 : false, glow: '#FEF08A'
         });
         ctx.restore();
+        }
 
         // Arara Jóia Active Companion (3-frame wing flap!)
         if (hasArara && player) {
@@ -2332,7 +2524,7 @@
             if (aura) {
               ctx.save();
               ctx.strokeStyle = aura; ctx.lineWidth = 3.5;
-              ctx.shadowColor = aura; ctx.shadowBlur = 18;
+              if (USE_GLOW_BLUR) { ctx.shadowColor = aura; ctx.shadowBlur = 18; }
               ctx.beginPath(); ctx.arc(player.x, player.y - 76, 84 + Math.sin(t * 4) * 5, 0, Math.PI * 2); ctx.stroke();
               ctx.restore();
             }
@@ -2403,7 +2595,7 @@
           ctx.fillStyle = '#FEF08A';
           ctx.font = '900 78px Cinzel Decorative, Georgia, serif';
           ctx.textAlign = 'center';
-          ctx.shadowColor = '#E11D48'; ctx.shadowBlur = 24;
+          if (USE_GLOW_BLUR) { ctx.shadowColor = '#E11D48'; ctx.shadowBlur = 24; }
           ctx.fillText(countdownStage > 0 ? String(countdownStage) : 'SHOW!', W / 2, H / 2 - 102);
           ctx.shadowBlur = 0;
         }
@@ -2422,7 +2614,42 @@
         }
       }
 
-      function mainLoop() { updateGame(); renderGame(); requestAnimationFrame(mainLoop); }
+      const uiCache = {
+        pwrBtn: document.getElementById('pad-power'),
+        pwrLbl: document.getElementById('pad-power-lbl'),
+        talkBtn: document.getElementById('pad-talk'),
+        pwrCooling: null,
+        pwrTxt: '',
+        nearTalk: null,
+        stageMode: ''
+      };
+
+      const FIXED_STEP = 1000 / 60;
+      let lastFrameTime = performance.now();
+      let accumulator = 0;
+
+      function mainLoop(now) {
+        if (stageEl && uiCache.stageMode !== mode) {
+          uiCache.stageMode = mode;
+          stageEl.dataset.mode = mode;
+        }
+        if (document.visibilityState !== 'hidden') {
+          const ts = now || performance.now();
+          const dt = Math.min(Math.max(0, ts - lastFrameTime), 100);
+          lastFrameTime = ts;
+          accumulator += dt;
+          let steps = 0;
+          while (accumulator >= FIXED_STEP && steps < 3) {
+            updateGame();
+            accumulator -= FIXED_STEP;
+            steps++;
+          }
+          renderGame();
+        } else {
+          lastFrameTime = now || performance.now();
+        }
+        requestAnimationFrame(mainLoop);
+      }
 
       /* ============================================================================
          12. CONTROLES (TECLADO, TOQUE, CLIQUE NOS PERSONAGENS, TELA CHEIA E FOTO)
@@ -2542,19 +2769,40 @@
         this.textContent = paused ? '▶ Continuar' : '⏸ Pausar';
       };
 
+      function releaseTouchKeys() {
+        keys.TL = keys.TR = keys.TD = keys.TJ = false;
+        ['pad-left','pad-right','pad-down','pad-jump'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove('down');
+        });
+      }
+      window.addEventListener('blur', releaseTouchKeys);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) releaseTouchKeys(); });
+
       let expanded = false;
       const stageEl = document.getElementById('theater-stage');
-      function toggleExpand() {
+      async function toggleExpand() {
         expanded = !expanded;
         stageEl.classList.toggle('expanded', expanded);
         document.body.style.overflow = expanded ? 'hidden' : '';
         document.getElementById('btn-expand').textContent = expanded ? '✕ Sair Tela Cheia' : '⛶ Tela Cheia';
         try {
-          if (expanded && stageEl.requestFullscreen) stageEl.requestFullscreen().catch(() => {});
-          else if (!expanded && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+          if (expanded && stageEl.requestFullscreen) {
+            await stageEl.requestFullscreen();
+            if (isTouchMobile && screen.orientation && screen.orientation.lock) {
+              screen.orientation.lock('landscape').catch(() => {});
+            }
+          } else if (!expanded && document.fullscreenElement && document.exitFullscreen) {
+            if (screen.orientation && screen.orientation.unlock) {
+              try { screen.orientation.unlock(); } catch (_) {}
+            }
+            await document.exitFullscreen();
+          }
         } catch (e) {}
       }
       document.getElementById('btn-expand').onclick = toggleExpand;
+      const exitExpandBtn = document.getElementById('btn-exit-expand');
+      if (exitExpandBtn) exitExpandBtn.onclick = toggleExpand;
       document.addEventListener('fullscreenchange', () => {
         if (!document.fullscreenElement && expanded) toggleExpand();
       });
