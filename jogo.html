@@ -711,33 +711,57 @@
       let cachedPtVoices = [];
       let speechTimer = null;
 
+      function isPtPtVoice(v) {
+        const lang = (v && v.lang ? v.lang : '').toLowerCase().replace('_', '-');
+        const meta = (((v && v.name) || '') + ' ' + ((v && v.voiceURI) || '')).toLowerCase();
+        if (lang === 'pt-pt' || lang.startsWith('pt-pt-')) return true;
+        if (/portugal|pt-pt|pt_pt|\bduarte\b|\braquel\b|\bjoana\b|\btiago\b|\bcatarina\b|\bhelia\b|\bin[eê]s\b|\bcristiano\b/.test(meta)) return true;
+        return false;
+      }
+
+      function isPtBrVoice(v) {
+        if (!v || isPtPtVoice(v)) return false;
+        const lang = (v.lang || '').toLowerCase().replace('_', '-');
+        const meta = ((v.name || '') + ' ' + (v.voiceURI || '')).toLowerCase();
+        if (lang === 'pt-br' || lang.startsWith('pt-br-')) return true;
+        if (lang === 'pt' && /brasil|brazil/.test(meta)) return true;
+        return false;
+      }
+
+      function isRoboticVoice(v) {
+        const n = ((v && v.name ? v.name : '') + ' ' + (v && v.voiceURI ? v.voiceURI : '')).toLowerCase();
+        return /espeak|eloquence|compact|robot|\beddy\b|\breed\b|\bflo\b|\bsandy\b|\bshelley\b|\bgrandpa\b|\bgrandma\b|\brocko\b/.test(n);
+      }
+
       function scorePtVoice(v) {
         const n = (v.name || '').toLowerCase();
-        const lang = (v.lang || '').toLowerCase();
+        const lang = (v.lang || '').toLowerCase().replace('_', '-');
         let s = 0;
-        if (lang.includes('pt-br') || lang.includes('pt_br')) s += 50;
-        else if (lang.startsWith('pt')) s += 20;
+        if (lang === 'pt-br' || lang.startsWith('pt-br-')) s += 100;
+        if (/brasil|brazil/.test(n)) s += 20;
         if (/natural|neural|online|premium|enhanced|siri/.test(n)) s += 45;
-        if (/google/.test(n)) s += 30;
+        if (/google/.test(n)) s += 35;
         if (/microsoft/.test(n)) s += 25;
-        if (/luciana|felipe|francisca|antonio|thalita|fabio|brenda|humberto|donato|leila|leticia|giovanna|yara|valerio|daniel|maria/.test(n)) s += 20;
-        if (/espeak|eloquence|compact|robot/.test(n)) s -= 40;
+        if (/luciana|felipe|francisca|antonio|thalita|fabio|brenda|humberto|donato|leila|leticia|giovanna|yara|valerio|daniel|maria|nicolau|julio|elza|manuela|ptd|pte|afs|ptb|ptc/.test(n)) s += 20;
+        if (isRoboticVoice(v)) s -= 60;
         return s;
       }
 
       function classifyVoiceGender(v) {
         const n = ((v.name || '') + ' ' + (v.voiceURI || '')).toLowerCase();
-        if (/antonio|daniel|felipe|fabio|humberto|donato|valerio|nicolau|julio|duarte|tiago|eddy|reed|grandpa|male|masculin|ptd|pte/.test(n)) return 'm';
-        if (/francisca|maria|luciana|thalita|brenda|giovanna|leila|leticia|manuela|yara|elza|fernanda|raquel|joana|flo|sandy|shelley|grandma|female|feminin|afs|ptb|ptc/.test(n)) return 'f';
+        if (/antonio|daniel|felipe|fabio|humberto|donato|valerio|nicolau|julio|bruno|carlos|ricardo|thiago|lucas|pedro|male|masculin|ptd|pte|brm/.test(n)) return 'm';
+        if (/francisca|maria|luciana|thalita|brenda|giovanna|leila|leticia|manuela|yara|elza|camila|vitoria|vitória|female|feminin|afs|ptb|ptc|brf/.test(n)) return 'f';
         return 'u';
       }
 
       function refreshPtVoices() {
         if (!('speechSynthesis' in window)) return;
         const all = window.speechSynthesis.getVoices() || [];
-        const pt = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('pt'));
-        pt.sort((a, b) => scorePtVoice(b) - scorePtVoice(a));
-        cachedPtVoices = pt;
+        let br = all.filter(isPtBrVoice);
+        const naturalBr = br.filter(v => !isRoboticVoice(v));
+        if (naturalBr.length) br = naturalBr;
+        br.sort((a, b) => scorePtVoice(b) - scorePtVoice(a));
+        cachedPtVoices = br;
       }
       if ('speechSynthesis' in window) {
         refreshPtVoices();
@@ -763,6 +787,7 @@
           .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
           .replace(/&/g, ' e ')
           .replace(/AMCSAPT/g, 'Associação Arte para Todos')
+          .replace(/\bFofoquynha\b/gi, 'Fofoquinha')
           .replace(/!{2,}/g, '!')
           .replace(/\?{2,}/g, '?')
           .replace(/\s+/g, ' ')
