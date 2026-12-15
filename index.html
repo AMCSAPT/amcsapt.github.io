@@ -1127,7 +1127,7 @@
           <a href="#galeria-geral">Galeria</a>
           <a href="#equipe">Equipe</a>
           <a href="#contratacao">Contratar</a>
-          <a href="./jogos.html">Jogos</a>
+          <a href="./jogo.html">Jogos</a>
           <a href="#imprensa">Imprensa</a>
           <a href="#transparencia">Transparência</a>
           <a href="#contato" class="nav-cta">Contato &amp; Orçamentos</a>
@@ -1141,7 +1141,7 @@
         <a href="#projetos">Espetáculos e Oficinas</a>
         <a href="#contratacao">Shows e Oficinas Particulares</a>
         <a href="#galeria-geral">Galeria de Imagens</a>
-        <a href="./jogos.html">Jogos no Picadeiro (5 Jogos)</a>
+        <a href="./jogo.html">Jogo Oficial: A Grande Turnê Mágica</a>
         <a href="#equipe">Equipe &amp; Contabilidade</a>
         <a href="#imprensa">Imprensa, Releases e Agenda</a>
         <a href="#faq">Perguntas Frequentes</a>
@@ -1329,10 +1329,10 @@
 
         <div class="games-promo-box" aria-label="Espaço Jogos no Picadeiro">
           <div style="flex:1; min-width:240px;">
-            <span class="eyebrow warm" style="margin-bottom:8px;">Novo · Crianças e Adultos · 5 Jogos Interativos</span>
-            <h3 style="margin:0 0 6px; font-family:var(--font-display); font-size:1.3rem;">Jogos no Picadeiro com Chorelly &amp; Fofoquynha</h3>
-            <p style="margin:0 0 12px; font-size:0.9rem; color:var(--ink-soft);">Divirta se em alta resolução com <strong>Super Picadeiro (1 ou 2 jogadores)</strong>, Memória, Pega Estrelas, Quiz Cultural e Palavra Secreta, cada um com trilha musical própria e sem anúncios.</p>
-            <a href="./jogos.html" class="btn btn-accent btn-sm">🎮 Abrir os 5 Jogos Agora</a>
+            <span class="eyebrow warm" style="margin-bottom:8px;">Novo · Jogo Oficial Pixar · Crianças e Adultos</span>
+            <h3 style="margin:0 0 6px; font-family:var(--font-display); font-size:1.3rem;">A Grande Turnê Mágica do Picadeiro</h3>
+            <p style="margin:0 0 12px; font-size:0.9rem; color:var(--ink-soft);">Jogue em alta resolução com <strong>todos os 20 personagens animados em estilo Pixar</strong>: Chorelly, Fofoquynha, Cláudia, Kakau Silva, Tideia, Vô Joaquim, Vó Aurora, crianças e 8 animais amigos, com diálogos interativos, poderes, 3 fases e Desfile Final!</p>
+            <a href="./jogo.html" class="btn btn-accent btn-sm">🎪 Jogar A Grande Turnê Mágica</a>
           </div>
           <div class="games-promo-art" aria-hidden="true">
             <img src="./imagens/temas/palhaco-chorelly.png" alt="" loading="lazy" />
@@ -1549,7 +1549,7 @@
             <a href="#projetos">Espetáculos e Oficinas</a>
         <a href="#contratacao">Shows e Oficinas Particulares</a>
             <a href="#galeria-geral">Galeria de Imagens</a>
-        <a href="./jogos.html">Jogos no Picadeiro (5 Jogos)</a>
+        <a href="./jogo.html">Jogo Oficial: A Grande Turnê Mágica</a>
             <a href="#equipe">Equipe &amp; Contabilidade</a>
             <a href="#imprensa">Matérias na Imprensa</a>
             <a href="#faq">Perguntas Frequentes</a>
@@ -1571,7 +1571,7 @@
 
       <div class="footer-bottom">
         <span id="secret-admin-trigger" title="Direitos institucionais">© <span id="footer-year">2026</span> Associação Arte para Todos · Associação Movimento Cultural &amp; Social Arte para Todos.</span>
-        <span>Portal Estático · ABNT NBR 17225 · WCAG AA · VLibras · Versão <span id="footer-ver">7.3</span></span>
+        <span>Portal Estático · ABNT NBR 17225 · WCAG AA · VLibras · Versão <span id="footer-ver">7.4</span></span>
       </div>
     </div>
   </footer>
@@ -2149,7 +2149,7 @@
   </script>
 
   <script id="app-script">
-    const STORAGE_KEY = 'arte_para_todos_portal_v7_3';
+    const STORAGE_KEY = 'arte_para_todos_portal_v7_4';
     const VISITOR_THEME_KEY = 'arte_para_todos_visitor_theme_v5';
     const VISITOR_CLOWNS_KEY = 'arte_para_todos_visitor_clowns_v5';
     const ADMIN_SESSION_KEY = 'arte_para_todos_admin_session_v5';
@@ -2157,8 +2157,8 @@
     /*__CMS_DATA_START__*/
     const DEFAULT_DATA = {
   "meta": {
-    "version": "7.3",
-    "updatedAt": "2026-12-14",
+    "version": "7.4",
+    "updatedAt": "2026-12-15",
     "siteUrl": "https://amcsapt.github.io/"
   },
   "org": {
@@ -5014,11 +5014,11 @@
       reader.readAsText(file);
     });
     document.getElementById('btn-reset-all').addEventListener('click', () => {
-      if (!confirm('Restaurar o conteúdo original da versão 7.3?')) return;
+      if (!confirm('Restaurar o conteúdo original da versão 7.4?')) return;
       localStorage.removeItem(STORAGE_KEY);
       state = deepClone(DEFAULT_DATA);
       renderAll(); fillCMSForms(); updateStorageMeter();
-      showToast('Padrão v7.3 restaurado.');
+      showToast('Padrão v7.4 restaurado.');
     });
 
     /* ===== ANIMAÇÃO DOS DOIS PALHAÇOS · SOMENTE 1 NO TOPO (COM PAUSA ABNT NBR 17225) ===== */

@@ -1,0 +1,14 @@
+COMO PUBLICAR A VERSÃO 7.4 (PORTAL + JOGO OFICIAL PIXAR) NO GITHUB PAGES
+========================================================================
+
+OPÇÃO RÁPIDA (se você já subiu a pasta imagens/ e audio/ anteriormente):
+1. Abra https://github.com/AMCSAPT/amcsapt.github.io
+2. Clique em 'Add file' > 'Upload files'.
+3. Arraste estes 3 arquivos para a raiz do repositório: index.html, jogo.html e sitemap.xml
+4. Clique em 'Commit changes' e aguarde 1 a 2 minutos.
+5. Acesse https://amcsapt.github.io/ e https://amcsapt.github.io/jogo.html
+
+IMPORTANTE:
+- NÃO apague a pasta audio/ nem o arquivo googleb3df6648d2604157.html.
+- O jogo.html já contém todas as 33 artes Pixar (92 quadros de animação dos 20 personagens,
+  3 cenários HD e 8 itens 3D) embutidas: funciona direto no celular e no computador!

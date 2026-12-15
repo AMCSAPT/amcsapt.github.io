@@ -1,0 +1,12 @@
+PASTA DE DOCUMENTOS DO PORTAL DA TRANSPARÊNCIA — ASSOCIAÇÃO ARTE PARA TODOS
+===========================================================================
+
+Coloque aqui os PDFs públicos (já revisados e SEM CPF, RG ou endereço residencial privado de terceiros — LGPD):
+- estatuto-consolidado-2026.pdf
+- ata-age-2026.pdf
+- lei-municipal-7809-2026-utilidade-publica.pdf
+- cnpj-associacao.pdf
+- cnd-federal.pdf / cnd-estadual.pdf / cnd-municipal.pdf / crf-fgts.pdf / cndt.pdf
+
+Depois de subir cada PDF nesta pasta no GitHub, abra o CMS do site (Aba 7 - Transparência) e cole o caminho:
+./docs/transparencia/nome-do-arquivo.pdf
