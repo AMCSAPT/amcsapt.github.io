@@ -1,0 +1,18 @@
+COMO PUBLICAR A VERSÃO 7.7 (PORTAL + 5 JOGOS CULTURAIS + VOZES NATURAIS PT-BR) NO GITHUB PAGES
+===============================================================================================
+
+1. Extraia este arquivo ZIP no seu computador (ou use os arquivos individuais gerados).
+2. Abra https://github.com/AMCSAPT/amcsapt.github.io
+3. Clique em "Add file" > "Upload files".
+4. Arraste estes 7 arquivos diretamente para a RAIZ do repositório (sem criar subpasta):
+   - index.html             (Portal principal atualizado com o Espaço dos 5 Jogos Culturais)
+   - jogo.html              (A Grande Turnê Mágica do Picadeiro · vozes naturais + menu 5 jogos)
+   - caca-ao-tesouro.html   (Caça ao Tesouro Mágico · vozes naturais + menu 5 jogos)
+   - sete-erros.html        (Jogo dos 7 Erros · vozes naturais + menu 5 jogos)
+   - caca-palavras.html     (NOVO: Caça-Palavras Cultural do Picadeiro · 3 fases / 24 palavras)
+   - quiz-cultural.html     (NOVO: Quiz Cultural do Picadeiro · 3 rodadas / 15 perguntas)
+   - sitemap.xml            (Mapa de indexação do Google com o portal + os 5 jogos)
+5. Clique em "Commit changes" e aguarde 1 a 2 minutos para o GitHub Pages atualizar.
+6. NÃO apague as pastas imagens/, docs/ nem o arquivo googleb3df6648d2604157.html.
+7. No Google Search Console (search.google.com/search-console), reenvie sitemap.xml e
+   solicite indexação para caca-palavras.html e quiz-cultural.html.

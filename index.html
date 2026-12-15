@@ -1127,7 +1127,7 @@
           <a href="#galeria-geral">Galeria</a>
           <a href="#equipe">Equipe</a>
           <a href="#contratacao">Contratar</a>
-          <a href="./jogo.html">Jogos</a>
+          <a href="#espaco-jogos">Jogos</a>
           <a href="#imprensa">Imprensa</a>
           <a href="#transparencia">Transparência</a>
           <a href="#contato" class="nav-cta">Contato &amp; Orçamentos</a>
@@ -1141,7 +1141,7 @@
         <a href="#projetos">Espetáculos e Oficinas</a>
         <a href="#contratacao">Shows e Oficinas Particulares</a>
         <a href="#galeria-geral">Galeria de Imagens</a>
-        <a href="./jogo.html">Jogo Oficial: A Grande Turnê Mágica</a>
+        <a href="#espaco-jogos">5 Jogos Oficiais do Picadeiro</a>
         <a href="#equipe">Equipe &amp; Contabilidade</a>
         <a href="#imprensa">Imprensa, Releases e Agenda</a>
         <a href="#faq">Perguntas Frequentes</a>
@@ -1327,12 +1327,18 @@
 
                 <div id="general-gallery-container"></div>
 
-        <div class="games-promo-box" aria-label="Espaço Jogos no Picadeiro">
+        <div class="games-promo-box" id="espaco-jogos" aria-label="Espaço Jogos no Picadeiro">
           <div style="flex:1; min-width:240px;">
-            <span class="eyebrow warm" style="margin-bottom:8px;">Novo · Jogo Oficial Pixar · Crianças e Adultos</span>
-            <h3 style="margin:0 0 6px; font-family:var(--font-display); font-size:1.3rem;">A Grande Turnê Mágica do Picadeiro</h3>
-            <p style="margin:0 0 12px; font-size:0.9rem; color:var(--ink-soft);">Jogue em alta resolução com <strong>todos os 20 personagens animados em estilo Pixar</strong>: Chorelly, Fofoquynha, Cláudia, Kakau Silva, Tideia, Vô Joaquim, Vó Aurora, crianças e 8 animais amigos, com diálogos interativos, poderes, 3 fases e Desfile Final!</p>
-            <a href="./jogo.html" class="btn btn-accent btn-sm">🎪 Jogar A Grande Turnê Mágica</a>
+            <span class="eyebrow warm" style="margin-bottom:8px;">Novo · 5 Jogos Oficiais Gratuitos · Crianças e Adultos</span>
+            <h3 style="margin:0 0 6px; font-family:var(--font-display); font-size:1.3rem;">Espaço Jogos Oficiais do Picadeiro (5 Jogos Culturais)</h3>
+            <p style="margin:0 0 12px; font-size:0.9rem; color:var(--ink-soft);">Divirta-se direto no celular ou computador, sem baixar nada e sem anúncios: <strong>3 aventuras animadas</strong> com todos os 20 personagens da trupe e <strong>2 jogos educativos culturais</strong> (Caça-Palavras e Quiz Cultural sobre circo-teatro, cultura popular e Muriaé/MG)!</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <a href="./jogo.html" class="btn btn-accent btn-sm">🎪 A Grande Turnê Mágica</a>
+              <a href="./caca-ao-tesouro.html" class="btn btn-primary btn-sm">🗺️ Caça ao Tesouro Mágico</a>
+              <a href="./sete-erros.html" class="btn btn-green btn-sm">🔍 Jogo dos 7 Erros</a>
+              <a href="./caca-palavras.html" class="btn btn-outline btn-sm" style="border-color:var(--primary); font-weight:800;">🔤 Caça-Palavras Cultural</a>
+              <a href="./quiz-cultural.html" class="btn btn-outline btn-sm" style="border-color:var(--accent); font-weight:800;">❓ Quiz Cultural</a>
+            </div>
           </div>
           <div class="games-promo-art" aria-hidden="true">
             <img src="./imagens/temas/palhaco-chorelly.png" alt="" loading="lazy" />
@@ -1549,7 +1555,7 @@
             <a href="#projetos">Espetáculos e Oficinas</a>
         <a href="#contratacao">Shows e Oficinas Particulares</a>
             <a href="#galeria-geral">Galeria de Imagens</a>
-        <a href="./jogo.html">Jogo Oficial: A Grande Turnê Mágica</a>
+        <a href="#espaco-jogos">5 Jogos Oficiais do Picadeiro</a>
             <a href="#equipe">Equipe &amp; Contabilidade</a>
             <a href="#imprensa">Matérias na Imprensa</a>
             <a href="#faq">Perguntas Frequentes</a>
@@ -1571,7 +1577,7 @@
 
       <div class="footer-bottom">
         <span id="secret-admin-trigger" title="Direitos institucionais">© <span id="footer-year">2026</span> Associação Arte para Todos · Associação Movimento Cultural &amp; Social Arte para Todos.</span>
-        <span>Portal Estático · ABNT NBR 17225 · WCAG AA · VLibras · Versão <span id="footer-ver">7.4</span></span>
+        <span>Portal Estático · ABNT NBR 17225 · WCAG AA · VLibras · Versão <span id="footer-ver">7.5</span></span>
       </div>
     </div>
   </footer>
@@ -2149,7 +2155,7 @@
   </script>
 
   <script id="app-script">
-    const STORAGE_KEY = 'arte_para_todos_portal_v7_4';
+    const STORAGE_KEY = 'arte_para_todos_portal_v7_5';
     const VISITOR_THEME_KEY = 'arte_para_todos_visitor_theme_v5';
     const VISITOR_CLOWNS_KEY = 'arte_para_todos_visitor_clowns_v5';
     const ADMIN_SESSION_KEY = 'arte_para_todos_admin_session_v5';
@@ -2157,7 +2163,7 @@
     /*__CMS_DATA_START__*/
     const DEFAULT_DATA = {
   "meta": {
-    "version": "7.4",
+    "version": "7.5",
     "updatedAt": "2026-12-15",
     "siteUrl": "https://amcsapt.github.io/"
   },
@@ -5014,11 +5020,11 @@
       reader.readAsText(file);
     });
     document.getElementById('btn-reset-all').addEventListener('click', () => {
-      if (!confirm('Restaurar o conteúdo original da versão 7.4?')) return;
+      if (!confirm('Restaurar o conteúdo original da versão 7.5?')) return;
       localStorage.removeItem(STORAGE_KEY);
       state = deepClone(DEFAULT_DATA);
       renderAll(); fillCMSForms(); updateStorageMeter();
-      showToast('Padrão v7.4 restaurado.');
+      showToast('Padrão v7.5 restaurado.');
     });
 
     /* ===== ANIMAÇÃO DOS DOIS PALHAÇOS · SOMENTE 1 NO TOPO (COM PAUSA ABNT NBR 17225) ===== */
